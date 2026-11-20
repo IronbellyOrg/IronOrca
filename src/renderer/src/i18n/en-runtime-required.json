@@ -3501,6 +3501,32 @@
   "menu": {
     "quitApp": "Quit {{appName}}"
   },
+  "notifications": {
+    "agentStatus": {
+      "failed": "failed",
+      "finished": "finished",
+      "needsInput": "needs input",
+      "stopped": "stopped",
+      "working": "working"
+    },
+    "agentTool": {
+      "input": "Tool input: {{input}}",
+      "using": "Using {{tool}}",
+      "usingWithInput": "Using {{tool}}: {{input}}"
+    },
+    "bell": {
+      "attentionRequested": "Attention requested",
+      "title": "Bell in {{worktree}}"
+    },
+    "taskComplete": {
+      "body": "A coding agent finished working.",
+      "title": "Task complete in {{worktree}}"
+    },
+    "test": {
+      "body": "This is a test notification from Orca."
+    },
+    "workspaceFallback": "workspace"
+  },
   "resourceManager": {
     "pty": {
       "localOwnedCount_one": "{{count}} Orca PTY on this computer",

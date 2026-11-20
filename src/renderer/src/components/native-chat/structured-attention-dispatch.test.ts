@@ -23,7 +23,12 @@ import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../shared/constants'
 beforeEach(() => setPresenceGated(false))
 afterEach(() => setPresenceGated(true))
 
-vi.mock('@/store', () => ({ useAppStore: { getState: () => store.getState() } }))
+vi.mock('@/store', () => ({
+  useAppStore: {
+    getState: () => store.getState(),
+    setState: (...args: Parameters<typeof store.setState>) => store.setState(...args)
+  }
+}))
 vi.mock('@/lib/desktop-notification-sound', () => ({
   playDesktopNotificationSound: vi.fn(async () => false)
 }))
@@ -31,12 +36,14 @@ vi.mock('@/lib/blocked-notification-fallback', () => ({
   showBlockedNotificationFallbackToast: vi.fn()
 }))
 
+import { installBrowserNotificationFixture } from '@/web/preload-api/browser-notification-test-fixture'
+
 const store = createTestStore()
 
 const dispatched: NotificationDispatchRequest[] = []
 const dismissed: { ids: string[]; paneKeys?: string[] }[] = []
 
-const { dispatchStructuredTurnCompletionAttention } =
+const { dispatchStructuredTurnCompletionAttention, dispatchStructuredPromptAttention } =
   await import('./structured-attention-dispatch')
 
 // Worktree ids encode their repo (`repoId::path`); the unread reducer buckets by that prefix.
@@ -181,6 +188,101 @@ describe('dispatchStructuredTurnCompletionAttention', () => {
 
   afterEach(() => {
     vi.unstubAllGlobals()
+  })
+
+  it('delivers structured input and completion to the browser, suppressing read and rebound prompts', async () => {
+    vi.useFakeTimers()
+    const browser = installBrowserNotificationFixture()
+    store.setState({
+      settings: browser.settings,
+      runtimeEnvironments: [
+        {
+          id: 'env-1',
+          name: 'Paired server',
+          createdAt: 1,
+          updatedAt: 1,
+          lastUsedAt: null,
+          runtimeId: null,
+          endpoints: [],
+          preferredEndpointId: 'endpoint'
+        }
+      ]
+    })
+    const paneKey = structuredAgentSessionPaneKey(CHAT_TAB, SESSION)
+    store.setState({
+      agentStatusByPaneKey: {
+        [paneKey]: {
+          state: 'working',
+          prompt: 'review changes',
+          lastAssistantMessage: 'Review ready',
+          updatedAt: Date.now(),
+          stateStartedAt: Date.now(),
+          paneKey,
+          worktreeId: WORKSPACE,
+          agentType: 'claude',
+          stateHistory: []
+        }
+      }
+    })
+    const tab = structuredTab()
+    const prompt = {
+      scope: completion().scope,
+      sessionId: SESSION,
+      promptId: 'prompt-1',
+      raisedAt: 1_800,
+      journalCursor: { epoch: 'journal-1', sequence: 1 }
+    }
+    const target = { kind: 'environment', environmentId: 'env-1' } as const
+    const read = { sessionId: SESSION, observedCursor: prompt.journalCursor }
+    try {
+      dispatchStructuredPromptAttention(tab, prompt, target)
+      await vi.advanceTimersByTimeAsync(0)
+      expect(browser.notifications).toHaveLength(1)
+      expect(browser.notifications[0]).toMatchObject({
+        title: expect.stringContaining('Claude needs input'),
+        options: { body: 'Review ready', tag: agentSessionAttentionKey({ type: 'prompt', prompt }) }
+      })
+      expect(indicators().paneDot).toBe('agent-completion')
+      expect(browser.dispatch.mock.calls[0]?.[0]).toMatchObject({
+        source: 'agent-task-complete',
+        surface: 'agent-session',
+        worktreeId: WORKSPACE,
+        paneKey,
+        notificationSourceId: 'runtime:env-1',
+        executionHost: 'runtime:env-1'
+      })
+
+      const done = completion({ journalCursor: { epoch: 'journal-1', sequence: 2 } })
+      dispatchStructuredTurnCompletionAttention(tab, done, target)
+      await vi.advanceTimersByTimeAsync(0)
+      expect(browser.notifications).toHaveLength(2)
+      expect(browser.notifications[1]).toMatchObject({
+        title: expect.stringContaining('Claude finished'),
+        options: {
+          body: 'Review ready',
+          tag: agentSessionAttentionKey({ type: 'completion', completion: done })
+        }
+      })
+      store.getState().acknowledgeAgents(
+        [paneKey],
+        [
+          {
+            subjectKey: paneKey,
+            structured: { ...read, target, observationKey: 'observed-prompt-1' }
+          }
+        ]
+      )
+      expect(indicators().paneDot).toBeUndefined()
+      await vi.advanceTimersByTimeAsync(6_000)
+      dispatchStructuredPromptAttention(tab, prompt, target, () => read)
+      seed({ sessionId: 'session-2' })
+      dispatchStructuredPromptAttention(tab, { ...prompt, promptId: 'prompt-2' }, target)
+      await vi.advanceTimersByTimeAsync(6_000)
+      expect(browser.notifications).toHaveLength(2)
+      expect(browser.focus).not.toHaveBeenCalled()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('leaves the phone to a local host, which pushed it already, and relays for a remote one', () => {

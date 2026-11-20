@@ -1,3 +1,4 @@
+import * as notificationNavigation from './web-notification-navigation'
 import { subscribeWebWorkspaceSleep } from './web-workspace-sleep-notices'
 import type { AgentSessionAttachmentClipboardTarget } from '../../../../shared/agent-session-attachments'
 import { saveClipboardImageAsWebAgentSessionAttachment } from './web-agent-session-attachment-upload'
@@ -273,8 +274,8 @@ export function createWebUiApi(): NonNullable<Partial<PreloadApi>['ui']> {
     onSplitTerminal: () => noopUnsubscribe,
     onRenameTerminal: () => noopUnsubscribe,
     onSetPaneTitle: () => noopUnsubscribe,
-    onFocusTerminal: () => noopUnsubscribe,
-    onFocusEditorTab: () => noopUnsubscribe,
+    onFocusTerminal: notificationNavigation.subscribeNotificationTerminalFocus,
+    onFocusEditorTab: notificationNavigation.subscribeNotificationEditorFocus,
     onCloseSessionTab: () => noopUnsubscribe,
     onSessionTabCloseRequest: () => noopUnsubscribe,
     respondSessionTabClose: () => {},

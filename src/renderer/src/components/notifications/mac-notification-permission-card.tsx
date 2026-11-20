@@ -71,7 +71,7 @@ export function useMacNotificationPermissionState(
       if (cancelled) {
         return
       }
-      if (status.platform !== 'darwin' || !status.supported) {
+      if (status.browser || status.platform !== 'darwin' || !status.supported) {
         return
       }
       setMacPermissionState('checking')

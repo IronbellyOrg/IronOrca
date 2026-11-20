@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type * as AgentHookCompletionNotifications from '@/hooks/agent-hook-completion-notifications'
 import type { RuntimeMobileSessionTabsResult } from '../../../shared/runtime-types'
 import { makePaneKey } from '../../../shared/stable-pane-id'
 import { toWebTerminalSurfaceTabId } from '../../../shared/terminal-surface-id'
@@ -11,6 +12,8 @@ vi.mock('@/hooks/agent-hook-completion-notifications', () => ({
   observeAgentHookCompletionForNotification: mocks.observeAgentHookCompletionForNotification
 }))
 
+import { installBrowserNotificationFixture } from '@/web/preload-api/browser-notification-test-fixture'
+import { makeWorktree, TEST_REPO } from '@/store/slices/store-test-helpers'
 import { useAppStore } from '@/store'
 import {
   createAgentCompletionCoordinator,
@@ -26,6 +29,10 @@ import { applyWebSessionTabsSnapshot } from './web-session-tabs-sync/snapshot-ap
 import { applyWebSessionTabsStorePatch } from './web-session-tabs-sync/store-patch'
 import { decideWebSessionTabsSnapshot } from './web-session-tabs-sync/tracking-decisions'
 import { resetWebSessionTabsSnapshotFreshnessForTests } from './web-session-tabs-sync/tracking-lifecycle'
+
+const actual = await vi.importActual<typeof AgentHookCompletionNotifications>(
+  '@/hooks/agent-hook-completion-notifications'
+)
 
 const ENVIRONMENT_ID = 'web-env-1'
 const WORKTREE_ID = 'repo::/worktree'
@@ -102,6 +109,57 @@ describe('paired session-tab agent completion notifications', () => {
     resetRendererOwnedAgentStatusPanesForTests()
     vi.unstubAllGlobals()
     vi.useRealTimers()
+  })
+
+  it('delivers an accepted host completion through the real observation lane to the browser once', async () => {
+    vi.setSystemTime(NOW)
+    const browser = installBrowserNotificationFixture()
+    useAppStore.setState({
+      settings: browser.settings,
+      repos: [TEST_REPO],
+      worktreesByRepo: {
+        [TEST_REPO.id]: [
+          makeWorktree({ id: WORKTREE_ID, repoId: TEST_REPO.id, displayName: 'Review workspace' })
+        ]
+      }
+    })
+    actual.resetAgentHookCompletionNotificationCoordinators()
+    mocks.observeAgentHookCompletionForNotification.mockImplementation(
+      actual.observeAgentHookCompletionForNotification
+    )
+    try {
+      applySnapshot(makeAgentSnapshot(0, NOW - 1_000, NOW - 1_000, 'done', NOW - 2_000), false)
+      await vi.advanceTimersByTimeAsync(1_500)
+      expect(browser.notifications).toHaveLength(0)
+      applySnapshot(makeAgentSnapshot(1, NOW), false)
+      await vi.advanceTimersByTimeAsync(1_500)
+      expect(browser.notifications).toHaveLength(0)
+
+      applySnapshot(makeAgentSnapshot(2, NOW + 2_000, NOW + 2_000), true)
+      await vi.advanceTimersByTimeAsync(1_500)
+      expect(browser.notifications).toHaveLength(1)
+      expect(browser.notifications[0]).toMatchObject({
+        title: expect.stringContaining('Review workspace - Claude finished'),
+        options: { body: 'Claude finished.', tag: expect.any(String) }
+      })
+      expect(browser.dispatch.mock.calls[0]?.[0]).toMatchObject({
+        source: 'agent-task-complete',
+        worktreeId: WORKTREE_ID,
+        paneKey: makePaneKey(toWebTerminalSurfaceTabId(HOST_TAB_ID), LEAF_ID)
+      })
+      expect(useAppStore.getState().unreadAgentCompletionPanes).toHaveProperty(
+        makePaneKey(toWebTerminalSurfaceTabId(HOST_TAB_ID), LEAF_ID)
+      )
+      await vi.advanceTimersByTimeAsync(6_000)
+      applySnapshot(makeAgentSnapshot(3, NOW + 3_000, NOW + 2_000, 'done'), true)
+      applySnapshot(makeAgentSnapshot(4, NOW + 4_000, NOW + 2_000, 'done'), false)
+      applySnapshot(makeAgentSnapshot(2, NOW + 2_000, NOW + 2_000), true)
+      await vi.advanceTimersByTimeAsync(6_000)
+      expect(browser.notifications).toHaveLength(1)
+      expect(browser.focus).not.toHaveBeenCalled()
+    } finally {
+      actual.resetAgentHookCompletionNotificationCoordinators()
+    }
   })
 
   it('forwards accepted working snapshots and live statuses', () => {

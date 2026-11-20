@@ -71,6 +71,8 @@ export type NotificationDispatchRequest = {
 
 export type NotificationDispatchResult = {
   delivered: boolean
+  /** Browser acceptance does not confirm that the operating system displayed an alert. */
+  browserAccepted?: boolean
   /** Why delivery was skipped (set when delivered is false); 'blocked-by-system' = macOS would silently swallow it. */
   reason?:
     | 'disabled'
@@ -82,6 +84,10 @@ export type NotificationDispatchResult = {
     | 'not-displayed'
     | 'blocked-by-system'
     | 'invalid-request'
+    | 'insecure-context'
+    | 'permission-default'
+    | 'permission-denied'
+    | 'browser-error'
 }
 
 export type NotificationDismissResult = {
@@ -120,6 +126,10 @@ export type NotificationPermissionStatusResult = {
   supported: boolean
   platform: NodeJS.Platform
   requested: boolean
+  browser?: {
+    secureContext: boolean
+    permission: 'granted' | 'denied' | 'default' | 'unsupported'
+  }
 }
 
 /** macOS permission from authoritative native UNUserNotificationCenter, otherwise weaker delivery probing; awaiting-decision means unanswered dialog. */

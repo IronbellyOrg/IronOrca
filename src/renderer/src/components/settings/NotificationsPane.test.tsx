@@ -52,6 +52,127 @@ describe('NotificationsPane', () => {
     vi.unstubAllGlobals()
   })
 
+  it.each([false, true])(
+    'does not dispatch or prompt when support is absent (browser metadata: %s)',
+    async (browser) => {
+      const notifications = {
+        getPermissionStatus: async () => ({
+          supported: false,
+          platform: 'linux' as const,
+          requested: false,
+          ...(browser ? { browser: { secureContext: false, permission: 'default' as const } } : {})
+        }),
+        dispatch: vi.fn(),
+        requestPermission: vi.fn()
+      }
+      vi.stubGlobal('window', { api: { notifications } })
+
+      expect(
+        await sendNotificationSettingsTestNotification(createSettings().notifications, 50)
+      ).toBe('not-sent')
+      expect(notifications.dispatch).not.toHaveBeenCalled()
+      expect(notifications.requestPermission).not.toHaveBeenCalled()
+      expect(toastError).toHaveBeenCalledWith('Notifications are not supported on this system')
+    }
+  )
+
+  it.each([
+    'accepted',
+    'permission-default',
+    'permission-denied',
+    'browser-error',
+    'disabled'
+  ] as const)('reports browser test outcome honestly: %s', async (outcome) => {
+    const notifications = {
+      getPermissionStatus: async () => ({
+        supported: true,
+        platform: 'darwin',
+        requested: true,
+        browser: { secureContext: true, permission: 'granted' }
+      }),
+      dispatch: vi.fn(async () => ({
+        delivered: false,
+        ...(outcome === 'accepted' ? { browserAccepted: true } : { reason: outcome })
+      })),
+      playSound: vi.fn(),
+      openSystemSettings: vi.fn(),
+      requestPermission: vi.fn()
+    }
+    vi.stubGlobal('window', { api: { notifications } })
+    const settings = createSettings().notifications
+    settings.customSoundId = 'custom'
+    expect(await sendNotificationSettingsTestNotification(settings, 50)).toBe(
+      outcome === 'accepted' ? 'browser-accepted' : 'not-sent'
+    )
+    expect(toastSuccess).not.toHaveBeenCalled()
+    if (outcome === 'accepted') {
+      expect(toastMessage).toHaveBeenCalledWith(
+        'Browser accepted the notification request',
+        expect.objectContaining({
+          description: expect.stringContaining('OS display cannot be confirmed')
+        })
+      )
+    } else {
+      expect(toastError).toHaveBeenCalled()
+    }
+    expect(notifications.playSound).not.toHaveBeenCalled()
+    expect(notifications.openSystemSettings).not.toHaveBeenCalled()
+    expect(notifications.requestPermission).not.toHaveBeenCalled()
+  })
+
+  it.each(['default', 'denied', 'unsupported', 'insecure', 'disabled', 'error'] as const)(
+    'does not prompt or dispatch an ineligible browser test: %s',
+    async (state) => {
+      const notifications = {
+        getPermissionStatus: vi.fn(async () => {
+          if (state === 'error') {
+            throw new Error('unavailable')
+          }
+          return {
+            supported: true,
+            platform: 'darwin',
+            requested: false,
+            browser: {
+              secureContext: state !== 'insecure',
+              permission:
+                state === 'default' || state === 'denied' || state === 'unsupported'
+                  ? state
+                  : 'granted'
+            }
+          }
+        }),
+        dispatch: vi.fn(),
+        requestPermission: vi.fn(),
+        playSound: vi.fn(),
+        openSystemSettings: vi.fn()
+      }
+      vi.stubGlobal('window', { api: { notifications } })
+      const settings = createSettings().notifications
+      settings.enabled = state !== 'disabled'
+      expect(await sendNotificationSettingsTestNotification(settings, 50)).toBe('not-sent')
+      expect(toastError).toHaveBeenCalled()
+      expect(toastSuccess).not.toHaveBeenCalled()
+      expect(notifications.dispatch).not.toHaveBeenCalled()
+      expect(notifications.requestPermission).not.toHaveBeenCalled()
+      expect(notifications.playSound).not.toHaveBeenCalled()
+      expect(notifications.openSystemSettings).not.toHaveBeenCalled()
+    }
+  )
+
+  it('preserves custom desktop sound after native delivery', async () => {
+    const notifications = {
+      getPermissionStatus: async () => ({ supported: true, platform: 'win32', requested: true }),
+      dispatch: async () => ({ delivered: true }),
+      playSound: vi.fn(async () => ({ played: true }))
+    }
+    vi.stubGlobal('window', { api: { notifications } })
+    const settings = createSettings().notifications
+    settings.customSoundId = 'custom'
+    expect(await sendNotificationSettingsTestNotification(settings, 73)).toBe('delivered')
+    expect(notifications.playSound).toHaveBeenCalledWith({ force: true, volume: 73 })
+    expect(toastSuccess).toHaveBeenCalledWith('Test notification sent')
+  })
+
   it('renders built-in notification sound choices in settings', () => {
     const html = renderToStaticMarkup(
       <NotificationsPane settings={createSettings()} updateSettings={vi.fn()} />
