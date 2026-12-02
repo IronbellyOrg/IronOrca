@@ -40,7 +40,7 @@ function getSystemNotificationSettingsCopy(
   return null
 }
 
-type NotificationTestOutcome = 'delivered' | 'not-displayed' | 'not-sent'
+type NotificationTestOutcome = 'delivered' | 'browser-accepted' | 'not-displayed' | 'not-sent'
 
 type SendTestNotificationOptions = {
   /** Inline delivery cards replace ambiguous macOS banner-check toasts that could contradict them. */
@@ -52,52 +52,147 @@ export async function sendNotificationSettingsTestNotification(
   volumeDraft: number,
   options?: SendTestNotificationOptions
 ): Promise<NotificationTestOutcome> {
-  const permissionStatus = await window.api.notifications.getPermissionStatus()
-  if (!permissionStatus.supported) {
+  if (!notificationSettings.enabled) {
     toast.error(
       translate(
-        'auto.components.settings.NotificationsPane.c83b05a055',
-        'Notifications are not supported on this system'
+        'auto.components.settings.NotificationsPane.6fc3781729',
+        'Notifications are disabled'
       )
     )
     return 'not-sent'
   }
-
-  const result = await window.api.notifications.dispatch({
-    source: 'test',
-    requireDisplayConfirmation: true
-  })
-  if (result.delivered) {
-    const soundResult = usesCustomNotificationSound(notificationSettings.customSoundId)
-      ? await window.api.notifications.playSound({
-          force: true,
-          volume: volumeDraft
-        })
-      : null
-    if (soundResult && !soundResult.played) {
+  try {
+    const permissionStatus = await window.api.notifications.getPermissionStatus()
+    if (!permissionStatus.supported) {
       toast.error(
         translate(
-          'auto.components.settings.NotificationsPane.98d70fb261',
-          'Custom notification sound could not be played'
+          'auto.components.settings.NotificationsPane.c83b05a055',
+          'Notifications are not supported on this system'
         )
+      )
+      return 'not-sent'
+    }
+
+    const browser = permissionStatus.browser
+    if (browser && (!browser.secureContext || browser.permission !== 'granted')) {
+      toast.error(
+        !browser.secureContext
+          ? translate(
+              'notifications.browser.insecure',
+              'Browser notifications require a secure connection (HTTPS).'
+            )
+          : browser.permission === 'unsupported'
+            ? translate(
+                'notifications.browser.unsupportedTest',
+                'Notifications are not supported in this browser.'
+              )
+            : browser.permission === 'denied'
+              ? translate(
+                  'notifications.browser.denied',
+                  'Allow notifications for this site in your browser settings, then check OS notification settings and Do Not Disturb.'
+                )
+              : translate(
+                  'notifications.browser.undecidedTest',
+                  'Site permission has not been granted. Use Allow browser notifications to request permission.'
+                )
+      )
+      return 'not-sent'
+    }
+
+    const result = await window.api.notifications.dispatch({
+      source: 'test',
+      requireDisplayConfirmation: true
+    })
+    if (result.browserAccepted) {
+      toast.message(
+        translate('notifications.browser.accepted', 'Browser accepted the notification request'),
+        {
+          description: translate(
+            'notifications.browser.unconfirmed',
+            'OS display cannot be confirmed. Check browser site permissions, OS notification settings and Do Not Disturb if no alert appears.'
+          )
+        }
+      )
+      return 'browser-accepted'
+    }
+    if (permissionStatus.browser) {
+      toast.error(
+        result.reason === 'disabled'
+          ? translate(
+              'auto.components.settings.NotificationsPane.6fc3781729',
+              'Notifications are disabled'
+            )
+          : translate(
+              'notifications.browser.notAccepted',
+              'Browser notification request was not accepted'
+            ),
+        {
+          description: translate(
+            'notifications.browser.testGuidance',
+            'Use Allow browser notifications for undecided permission, or change site permission in your browser settings. Then check OS notification settings and Do Not Disturb.'
+          )
+        }
+      )
+      return 'not-sent'
+    }
+    if (result.delivered) {
+      const soundResult = usesCustomNotificationSound(notificationSettings.customSoundId)
+        ? await window.api.notifications.playSound({
+            force: true,
+            volume: volumeDraft
+          })
+        : null
+      if (soundResult && !soundResult.played) {
+        toast.error(
+          translate(
+            'auto.components.settings.NotificationsPane.98d70fb261',
+            'Custom notification sound could not be played'
+          )
+        )
+        return 'delivered'
+      }
+      if (options?.suppressSystemPermissionToasts) {
+        return 'delivered'
+      }
+      const settingsCopy = getSystemNotificationSettingsCopy(permissionStatus.platform)
+      if (permissionStatus.platform === 'darwin' && settingsCopy) {
+        toast.message(
+          translate(
+            'auto.components.settings.NotificationsPane.7f45542625',
+            'Test notification requested'
+          ),
+          {
+            description: translate(
+              'auto.components.settings.NotificationsPane.115437bc35',
+              'If no macOS banner appeared, enable Allow notifications for Orca.'
+            ),
+            action: {
+              label: translate(
+                'auto.components.settings.NotificationsPane.145227ca2b',
+                'Open Settings'
+              ),
+              onClick: () => {
+                void window.api.notifications.openSystemSettings()
+              }
+            }
+          }
+        )
+        return 'delivered'
+      }
+      toast.success(
+        translate('auto.components.settings.NotificationsPane.d3d54e0915', 'Test notification sent')
       )
       return 'delivered'
     }
-    if (options?.suppressSystemPermissionToasts) {
-      return 'delivered'
-    }
-    const settingsCopy = getSystemNotificationSettingsCopy(permissionStatus.platform)
-    if (permissionStatus.platform === 'darwin' && settingsCopy) {
-      toast.message(
-        translate(
-          'auto.components.settings.NotificationsPane.7f45542625',
-          'Test notification requested'
-        ),
-        {
-          description: translate(
-            'auto.components.settings.NotificationsPane.115437bc35',
-            'If no macOS banner appeared, enable Allow notifications for Orca.'
-          ),
+
+    if (result.reason === 'not-displayed' || result.reason === 'blocked-by-system') {
+      if (options?.suppressSystemPermissionToasts) {
+        return 'not-displayed'
+      }
+      const settingsCopy = getSystemNotificationSettingsCopy(permissionStatus.platform)
+      if (settingsCopy) {
+        toast.error(settingsCopy.failureTitle, {
+          description: settingsCopy.failureDescription,
           action: {
             label: translate(
               'auto.components.settings.NotificationsPane.145227ca2b',
@@ -107,61 +202,40 @@ export async function sendNotificationSettingsTestNotification(
               void window.api.notifications.openSystemSettings()
             }
           }
-        }
-      )
-      return 'delivered'
-    }
-    toast.success(
-      translate('auto.components.settings.NotificationsPane.d3d54e0915', 'Test notification sent')
-    )
-    return 'delivered'
-  }
-
-  if (result.reason === 'not-displayed' || result.reason === 'blocked-by-system') {
-    if (options?.suppressSystemPermissionToasts) {
+        })
+      } else {
+        toast.error(
+          translate(
+            'auto.components.settings.NotificationsPane.0cb93240b8',
+            'System did not show the notification'
+          ),
+          {
+            description: translate(
+              'auto.components.settings.NotificationsPane.4676a95bc3',
+              'Check your desktop notification settings for Orca.'
+            )
+          }
+        )
+      }
       return 'not-displayed'
     }
-    const settingsCopy = getSystemNotificationSettingsCopy(permissionStatus.platform)
-    if (settingsCopy) {
-      toast.error(settingsCopy.failureTitle, {
-        description: settingsCopy.failureDescription,
-        action: {
-          label: translate(
-            'auto.components.settings.NotificationsPane.145227ca2b',
-            'Open Settings'
-          ),
-          onClick: () => {
-            void window.api.notifications.openSystemSettings()
-          }
-        }
-      })
-    } else {
-      toast.error(
-        translate(
-          'auto.components.settings.NotificationsPane.0cb93240b8',
-          'System did not show the notification'
-        ),
-        {
-          description: translate(
-            'auto.components.settings.NotificationsPane.4676a95bc3',
-            'Check your desktop notification settings for Orca.'
-          )
-        }
-      )
-    }
-    return 'not-displayed'
-  }
 
-  toast.error(
-    result.reason === 'disabled'
-      ? translate(
-          'auto.components.settings.NotificationsPane.6fc3781729',
-          'Notifications are disabled'
-        )
-      : translate(
-          'auto.components.settings.NotificationsPane.406feb0aa6',
-          'Test notification was not delivered'
-        )
-  )
-  return 'not-sent'
+    toast.error(
+      result.reason === 'disabled'
+        ? translate(
+            'auto.components.settings.NotificationsPane.6fc3781729',
+            'Notifications are disabled'
+          )
+        : translate(
+            'auto.components.settings.NotificationsPane.406feb0aa6',
+            'Test notification was not delivered'
+          )
+    )
+    return 'not-sent'
+  } catch {
+    toast.error(
+      translate('notifications.test.error', 'Could not request a test notification. Try again.')
+    )
+    return 'not-sent'
+  }
 }

@@ -14,6 +14,8 @@ import { NotificationSoundSection } from './NotificationSoundSection'
 import { PerfNoticeToggles } from './PerfNoticeToggles'
 import { sendNotificationSettingsTestNotification } from '@/components/notifications/notification-test-delivery'
 import { useTranslate } from '@/i18n/use-translate'
+import { BrowserNotificationPermissionCard } from '@/components/notifications/browser-notification-permission-card'
+import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 
 type NotificationVolumeDraftState = {
   sourceVolume: number
@@ -116,16 +118,24 @@ export function NotificationsPane({
 
   return (
     <>
+      <BrowserNotificationPermissionCard />
       {macPermissionState !== null ? (
         <MacNotificationPermissionCard state={macPermissionState} />
       ) : null}
       <SettingsGroup>
         <NotificationSettingToggle
           label={t('auto.components.settings.NotificationsPane.9c41a0d367', 'Enable notifications')}
-          description={t(
-            'auto.components.settings.NotificationsPane.deff6d30da',
-            'Native system notifications for background events.'
-          )}
+          description={
+            isWebClientLocation()
+              ? t(
+                  'notifications.browser.enabledDescription',
+                  'Request browser notifications for background events while this page is open. Site permission is controlled separately.'
+                )
+              : t(
+                  'auto.components.settings.NotificationsPane.deff6d30da',
+                  'Native system notifications for background events.'
+                )
+          }
           checked={notificationSettings.enabled}
           onToggle={() => {
             if (!notificationSettings.enabled) {
@@ -220,14 +230,23 @@ export function NotificationsPane({
           }
         />
 
-        <NotificationSoundSection
-          notificationSettings={notificationSettings}
-          notificationsEnabled={notificationSettings.enabled}
-          volumeDraft={volumeDraft}
-          onVolumeDraftChange={setVolumeDraft}
-          onVolumeCommit={handleVolumeCommit}
-          onUpdateNotificationSettings={updateNotificationSettings}
-        />
+        {isWebClientLocation() ? (
+          <p data-settings-row="" className="py-3 text-settings-detail text-muted-foreground">
+            {t(
+              'notifications.browser.sound',
+              'Browser and OS settings control notification sounds. Custom local-file sounds are not supported in the browser.'
+            )}
+          </p>
+        ) : (
+          <NotificationSoundSection
+            notificationSettings={notificationSettings}
+            notificationsEnabled={notificationSettings.enabled}
+            volumeDraft={volumeDraft}
+            onVolumeDraftChange={setVolumeDraft}
+            onVolumeCommit={handleVolumeCommit}
+            onUpdateNotificationSettings={updateNotificationSettings}
+          />
+        )}
 
         <NotificationSettingToggle
           label={t(

@@ -25155,7 +25155,8 @@
     },
     "test": {
       "title": "Orca notifications are on",
-      "body": "This is a test notification from Orca."
+      "body": "This is a test notification from Orca.",
+      "error": "Could not request a test notification. Try again."
     },
     "workspaceFallback": "workspace",
     "agentTool": {
@@ -25173,6 +25174,26 @@
     "startupRegistration": {
       "title": "Orca is ready to notify you",
       "body": "Allow notifications so Orca can alert you when agents finish or terminals need attention."
+    },
+    "browser": {
+      "insecure": "Browser notifications require a secure connection (HTTPS).",
+      "unsupported": "Notifications are not supported in this browser. Some mobile browsers require support outside this open-page feature.",
+      "granted": "Site permission is allowed. Browser policy, OS notification settings and Do Not Disturb can still prevent alerts.",
+      "denied": "Allow notifications for this site in your browser settings, then check OS notification settings and Do Not Disturb.",
+      "actionUnavailable": "Browser permission control is unavailable. Check notification permission for this site in your browser settings.",
+      "default": "Site permission has not been granted. Allow browser notifications to request alerts while this page is open.",
+      "title": "Browser notification permission",
+      "pending": "Waiting for browser permission…",
+      "allow": "Allow browser notifications",
+      "error": "Could not update browser permission. Check site settings in your browser and try again.",
+      "enabledDescription": "Request browser notifications for background events while this page is open. Site permission is controlled separately.",
+      "sound": "Browser and OS settings control notification sounds. Custom local-file sounds are not supported in the browser.",
+      "unsupportedTest": "Notifications are not supported in this browser.",
+      "undecidedTest": "Site permission has not been granted. Use Allow browser notifications to request permission.",
+      "accepted": "Browser accepted the notification request",
+      "unconfirmed": "OS display cannot be confirmed. Check browser site permissions, OS notification settings and Do Not Disturb if no alert appears.",
+      "notAccepted": "Browser notification request was not accepted",
+      "testGuidance": "Use Allow browser notifications for undecided permission, or change site permission in your browser settings. Then check OS notification settings and Do Not Disturb."
     }
   },
   "sessionSearch": {
