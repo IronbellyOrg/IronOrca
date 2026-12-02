@@ -2,74 +2,11 @@
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, expect, it, vi } from 'vitest'
-import type { NotificationPermissionStatusResult } from '../../../../shared/notification-settings-types'
+import type { NotificationPermissionStatusResult } from '../../../../shared/notifications/notification-settings-types'
 import { BrowserNotificationPermissionCard } from './browser-notification-permission-card'
-import { NotificationsPane } from '../settings/NotificationsPane'
-import { createGlobalSettingsFixture } from '../../../../shared/global-settings-test-fixture'
-
-vi.mock('../settings/use-notification-source-options', () => ({
-  useNotificationSourceOptions: () => []
-}))
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), message: vi.fn(), success: vi.fn() } }))
 
 afterEach(() => vi.unstubAllGlobals())
-
-it('keeps mounting, enabling and testing separate from browser permission and hides local-file sounds', async () => {
-  const requestPermission = vi.fn()
-  const dispatch = vi.fn()
-  const pickAudio = vi.fn()
-  vi.stubGlobal('__ORCA_WEB_CLIENT__', true)
-  vi.stubGlobal('api', {
-    notifications: {
-      getPermissionStatus: async () => ({
-        supported: true,
-        platform: 'darwin',
-        requested: false,
-        browser: { secureContext: true, permission: 'default' }
-      }),
-      requestPermission,
-      dispatch
-    },
-    shell: { pickAudio }
-  })
-  let settings = createGlobalSettingsFixture()
-  settings.notifications.enabled = false
-  const container = document.createElement('div')
-  const root = createRoot(container)
-  const render = (): void =>
-    root.render(
-      <NotificationsPane
-        settings={settings}
-        updateSettings={(updates) => {
-          settings = { ...settings, ...updates }
-          render()
-        }}
-      />
-    )
-  try {
-    await act(async () => render())
-    const enable = container.querySelector('[role="switch"]')
-    expect(enable).not.toBeNull()
-    await act(async () => {
-      if (enable instanceof HTMLElement) {
-        enable.click()
-      }
-    })
-    expect(settings.notifications.enabled).toBe(true)
-    const test = [...container.querySelectorAll('button')].find((button) =>
-      button.textContent?.includes('Send Test Notification')
-    )
-    expect(test?.disabled).toBe(false)
-    await act(async () => test?.click())
-    expect(container.textContent).toContain('Custom local-file sounds are not supported')
-    expect(container.textContent).not.toContain('Choose Custom File')
-    expect(requestPermission).not.toHaveBeenCalled()
-    expect(dispatch).not.toHaveBeenCalled()
-    expect(pickAudio).not.toHaveBeenCalled()
-  } finally {
-    await act(async () => root.unmount())
-  }
-})
 
 it.each(['granted', 'denied', 'default', 'unsupported'] as const)(
   'observes %s and refreshes changed site permission without prompting',

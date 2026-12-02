@@ -1,23 +1,24 @@
 import { z } from 'zod'
+import { lazyZodSchema } from '../../../../shared/schema/lazy-zod-schema'
 import {
   BrowserExtensionApiError,
   defineBrowserExtensionMethod,
   registerBrowserExtensionNamespace,
   type BrowserExtensionCaller
-} from '../browser-extension-namespace-registry'
+} from '../api-runtime/browser-extension-namespace-registry'
 import {
   ContextMenuError,
   type ContextMenuUpdateProperties,
   createContextMenuItem,
   removeContextMenuItem,
   updateContextMenuItem
-} from '../browser-extension-context-menu-model'
+} from '../context-menus/browser-extension-context-menu-model'
 import {
   getBrowserExtensionProfileStateStore,
   type StoredContextMenuItem
-} from '../browser-extension-profile-state-store'
+} from '../profile-storage/browser-extension-profile-state-store'
 
-const idSchema = z.union([z.string(), z.number().int()])
+const idSchema = lazyZodSchema(() => z.union([z.string(), z.number().int()]))
 const menuItemPropertyFields = {
   type: z.enum(['normal', 'checkbox', 'radio', 'separator']),
   title: z.string(),
@@ -29,12 +30,14 @@ const menuItemPropertyFields = {
   documentUrlPatterns: z.array(z.string()),
   targetUrlPatterns: z.array(z.string())
 }
-const createSchema = z
-  .object({ id: idSchema, ...menuItemPropertyFields })
-  .partial()
-  .required({ id: true })
-  .loose()
-const updateSchema = z.object(menuItemPropertyFields).partial().loose()
+const createSchema = lazyZodSchema(() =>
+  z
+    .object({ id: idSchema, ...menuItemPropertyFields })
+    .partial()
+    .required({ id: true })
+    .loose()
+)
+const updateSchema = lazyZodSchema(() => z.object(menuItemPropertyFields).partial().loose())
 
 function editMenus(
   caller: BrowserExtensionCaller,

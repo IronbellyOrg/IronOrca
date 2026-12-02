@@ -3,7 +3,7 @@
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, expect, it, vi } from 'vitest'
-import type { NotificationPermissionStatusResult } from '../../../../shared/notification-settings-types'
+import type { NotificationPermissionStatusResult } from '../../../../shared/notifications/notification-settings-types'
 import { useMacNotificationPermissionState } from './mac-notification-permission-card'
 
 function PermissionState(): React.JSX.Element {
