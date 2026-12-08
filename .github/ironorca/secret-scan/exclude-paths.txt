@@ -1,0 +1,2 @@
+# Fake database password in a connection string used by one relay test (carried over from cloud/.trufflehog-exclude-paths.txt, read only).
+(^|/)cloud/apps/relay/src/postgres-idle-client-error\.test\.ts$

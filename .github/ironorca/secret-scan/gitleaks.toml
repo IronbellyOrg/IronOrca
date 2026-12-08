@@ -1,0 +1,29 @@
+# Whole-repository secret scan configuration for the IronOrca fork (Gitleaks 8.28.0, the version pinned in cloud-verify.yml).
+# Every allowlist below was carried over from cloud/.gitleaks.toml (read only) and keeps its reason in its description.
+# New entries are added only after a person reads the first full scan (artifacts/t11-first-full-scan.md).
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Explicit Relay test signing key, a fake value used by cloud tests"
+regexTarget = "secret"
+regexes = ['''^test-assignment-key-with-at-least-32-bytes$''']
+
+# Fixture lease holders use owner/repo/run_id, which the generic key rule mistakes for a secret.
+[[allowlists]]
+description = "Cloud SQL rollout lease holder keys in the action's unit tests (owner/repo/run_id, not a secret)"
+regexTarget = "secret"
+paths = ['''\.github/actions/cloud-sql-rollout-lease/[a-z-]+\.test\.mjs$''']
+regexes = ['''^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/[0-9]+$''']
+
+# Raw-socket tests use the example base64 nonce of RFC 6455 section 1.3, which triggers the generic key rule.
+[[allowlists]]
+description = "RFC 6455 example Sec-WebSocket-Key in upgrade tests (public specification value)"
+regexTarget = "secret"
+regexes = ['''^dGhlIHNhbXBsZSBub25jZQ==$''']
+
+# The Discord client-secret rule reads a connector env var name in a config error as the secret.
+[[allowlists]]
+description = "Connector Discord env var names (names, not values)"
+regexTarget = "secret"
+regexes = ['''^ORCA_CONNECTOR_DISCORD_[A-Z_]+$''']

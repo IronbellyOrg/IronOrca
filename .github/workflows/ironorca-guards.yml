@@ -1,0 +1,50 @@
+name: IronOrca fork guards
+
+# Checks the fork boundary on pull requests and pushes to aidev02 only (timed or hand-started runs need the default branch).
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
+  push:
+    branches: [aidev02]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ironorca-guards-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  fork-boundary:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the tree and its recent history
+        uses: actions/checkout@v6
+        with:
+          # No blob filter: the guard reads file contents and no credentials are kept for a lazy fetch (UNVERIFIED that a filter would work).
+          fetch-depth: 50
+          persist-credentials: false
+
+      - name: Set up Bun for the guard
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: config/.bun-version
+          no-cache: true
+
+      - name: Check the fork boundary
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PULL_REQUEST_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT_NAME" = pull_request ]; then
+            BASE="$(node config/scripts/git-pull-request-diff-base.mjs "$PULL_REQUEST_BASE_SHA")"
+          else
+            BASE="$PUSH_BEFORE_SHA"
+          fi
+          if [ -n "${BASE//0/}" ] && ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "$BASE"
+          fi
+          bun .github/ironorca/guard/check-fork-boundary.mjs check --base "$BASE" --head HEAD
