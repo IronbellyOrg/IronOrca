@@ -547,7 +547,7 @@ secret_scan:
       - sha256:cdbb7c955abce02001a9f6c9f602fb195b7fadc1e812065883f695d1eeaba854
       - sha256:5dc064868ba7933601b5cbaea6954954d524ddd5dc6222a9667acea70068bf7d
     date: '2026-12-08'
-    report_path: .dev/tasks/to-do/TASK-WF-forkGuardScan2-20261208-182646/artifacts/t11-first-full-scan.md
+    report_path: .dev/tasks/done/TASK-WF-forkGuardScan2-20261208-182646/artifacts/t11-first-full-scan.md
 approved_inherited_edits:
   - path: .github/workflows/ci-closed-pr-caches.yml
     base_blob_id: 37dc522417f6d5d8559545c07beb6b3acb6c7a77
