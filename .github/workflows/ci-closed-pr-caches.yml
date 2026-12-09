@@ -50,6 +50,8 @@ jobs:
               ['pi-owner-runtime', 'pi-owner-runtime.yml'],
               ['git-command-termination', 'git-command-termination-runtime.yml'],
               ['ci-cache-warmup', 'ci-cache-warmup.yml']
+              , ['ironorca-guards', 'ironorca-guards.yml']
+              , ['ironorca-secret-scan', 'ironorca-secret-scan.yml']
             ]
             const stillCurrent = async () => {
               const { data: current } = await github.rest.pulls.get({

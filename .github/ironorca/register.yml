@@ -1,0 +1,591 @@
+schema: ironorca-register/1
+basis:
+  commit: 5fa1a6608658947f5dbe56616fffa93f7802c90e
+  file_count: 120
+  workflow_count: 73
+  read_on: 2026-12-08
+branches:
+  recorded: 2026-12-08
+  main: upstream mirror and default branch; takes no fork commits and holds no fork file
+  aidev02: pull-request base; holds every fork file
+  issue_comment:
+    issue: IronOrca issue 2
+    posted_by: ''
+    posted_on: ''
+    note: Dated comment that the owner or coordinator posts before landing; empty until then.
+rows:
+  - path: .github/CODEOWNERS
+    decision: KEEP
+    qualifier: none
+    reason: Two upstream handles may not review here; a rule that cannot request review is harmless.
+  - path: .github/CONTRIBUTING.md
+    decision: KEEP
+    qualifier: none
+    reason: Contribution guide; stays as upstream has it.
+  - path: .github/ISSUE_TEMPLATE/bug_report.yml
+    decision: KEEP
+    qualifier: none
+    reason: Bug form; its headings are read by issue-os-labeler.yaml.
+  - path: .github/ISSUE_TEMPLATE/config.yml
+    decision: KEEP
+    qualifier: none
+    reason: 'blank_issues_enabled: false; only the three forms can open an issue.'
+  - path: .github/ISSUE_TEMPLATE/feature_request.yml
+    decision: KEEP
+    qualifier: none
+    reason: Feature form; used by the new-issue chooser.
+  - path: .github/ISSUE_TEMPLATE/other.yml
+    decision: KEEP
+    qualifier: none
+    reason: Other form; used by the new-issue chooser (issue 2 of this fork uses its prefix).
+  - path: .github/actions/build-mobile-web-bundle/action.yml
+    decision: KEEP
+    qualifier: none
+    reason: 'No edit needed on our runners: the Blacksmith step skips by runner name and the runner.environment tests switch cache mode by themselves.'
+  - path: .github/actions/cloud-sql-rollout-lease/README.md
+    decision: KEEP
+    qualifier: none
+    reason: No callers in this tree; kept, because deleting would conflict whenever upstream edits it.
+  - path: .github/actions/cloud-sql-rollout-lease/action-contract.test.mjs
+    decision: KEEP
+    qualifier: none
+    reason: A Node test file (23 lines) that only reads the neighbouring `action.yml` as text; it has no trigger, runner or credential of its own.
+  - path: .github/actions/cloud-sql-rollout-lease/action.yml
+    decision: KEEP
+    qualifier: none
+    reason: No callers in this tree; kept, because deleting would conflict whenever upstream edits it.
+  - path: .github/actions/cloud-sql-rollout-lease/gcloud-access-token.mjs
+    decision: KEEP
+    qualifier: none
+    reason: No callers in this tree; kept, because deleting would conflict whenever upstream edits it.
+  - path: .github/actions/cloud-sql-rollout-lease/holder-identity.mjs
+    decision: KEEP
+    qualifier: none
+    reason: No callers in this tree; kept, because deleting would conflict whenever upstream edits it.
+  - path: .github/actions/cloud-sql-rollout-lease/main.mjs
+    decision: KEEP
+    qualifier: none
+    reason: No callers in this tree; kept, because deleting would conflict whenever upstream edits it.
+  - path: .github/actions/cloud-sql-rollout-lease/post.mjs
+    decision: KEEP
+    qualifier: none
+    reason: No callers in this tree; kept, because deleting would conflict whenever upstream edits it.
+  - path: .github/actions/cloud-sql-rollout-lease/renew.mjs
+    decision: KEEP
+    qualifier: none
+    reason: No callers in this tree; kept, because deleting would conflict whenever upstream edits it.
+  - path: .github/actions/cloud-sql-rollout-lease/runner-state.mjs
+    decision: KEEP
+    qualifier: none
+    reason: No callers in this tree; kept, because deleting would conflict whenever upstream edits it.
+  - path: .github/actions/cloud-sql-rollout-lease/storage-lease.mjs
+    decision: KEEP
+    qualifier: none
+    reason: No callers in this tree; kept, because deleting would conflict whenever upstream edits it.
+  - path: .github/actions/cloud-sql-rollout-lease/storage-lease.test.mjs
+    decision: KEEP
+    qualifier: none
+    reason: A Node test file (321 lines) of the lease logic against an in-test fake storage; no real network.
+  - path: .github/actions/download-pinned-orca-release/action.yml
+    decision: KEEP
+    qualifier: none
+    reason: No callers in this tree; kept, because deleting would conflict whenever upstream edits it.
+  - path: .github/actions/install-mobile-dependencies/action.yml
+    decision: KEEP
+    qualifier: none
+    reason: 'No edit needed on our runners: the Blacksmith step skips by runner name and the runner.environment tests switch cache mode by themselves.'
+  - path: .github/actions/install-node-dependencies/action.yml
+    decision: KEEP
+    qualifier: none
+    reason: 'No edit needed on our runners: the Blacksmith step skips by runner name and the runner.environment tests switch cache mode by themselves.'
+  - path: .github/actions/install-signpath-module/action.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: SignPath reads a GitHub artifact id; never edited.
+  - path: .github/actions/prepare-dependency-audit/action.yml
+    decision: KEEP
+    qualifier: none
+    reason: Only dependency-security.yml calls it.
+  - path: .github/actions/prepare-git-compatibility/action.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Composite action that restores or builds a pinned Linux Git binary; the pull-request pipeline uses it.
+  - path: .github/actions/prepare-headless-compiler/action.yml
+    decision: KEEP
+    qualifier: none
+    reason: Linux preparer; two of the five need Docker; no eligible job calls them.
+  - path: .github/actions/prepare-linux-package-fixture/action.yml
+    decision: KEEP
+    qualifier: none
+    reason: Linux preparer; two of the five need Docker; no eligible job calls them.
+  - path: .github/actions/prepare-linux-package-fixture/load-fixture.sh
+    decision: KEEP
+    qualifier: none
+    reason: Linux preparer; two of the five need Docker; no eligible job calls them.
+  - path: .github/actions/prepare-native-runtime/action.yml
+    decision: KEEP
+    qualifier: none
+    reason: 'No edit needed on our runners: the Blacksmith step skips by runner name and the runner.environment tests switch cache mode by themselves.'
+  - path: .github/actions/prepare-orcad-prebuilds/action.yml
+    decision: KEEP
+    qualifier: none
+    reason: Linux preparer; two of the five need Docker; no eligible job calls them.
+  - path: .github/actions/prepare-wayland-clipboard/action.yml
+    decision: KEEP
+    qualifier: none
+    reason: Linux preparer; two of the five need Docker; no eligible job calls them.
+  - path: .github/actions/prepare-wayland-clipboard/build-or-validate.sh
+    decision: KEEP
+    qualifier: none
+    reason: Linux preparer; two of the five need Docker; no eligible job calls them.
+  - path: .github/actions/prepare-windows-agent-hook/action.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Windows-only; Windows hosts stay hosted.
+  - path: .github/actions/prepare-windows-cli-launcher/action.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Windows-only; Windows hosts stay hosted.
+  - path: .github/actions/prepare-xterm-dependencies/action.yml
+    decision: KEEP
+    qualifier: none
+    reason: Linux preparer; two of the five need Docker; no eligible job calls them.
+  - path: .github/actions/restore-pnpm-verification/action.yml
+    decision: KEEP
+    qualifier: none
+    reason: 'No edit needed on our runners: the Blacksmith step skips by runner name and the runner.environment tests switch cache mode by themselves.'
+  - path: .github/actions/setup-pnpm/action.yml
+    decision: KEEP
+    qualifier: none
+    reason: 'No edit needed on our runners: the Blacksmith step skips by runner name and the runner.environment tests switch cache mode by themselves.'
+  - path: .github/actions/setup-wsl-test-runtime/action.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Windows-only; Windows hosts stay hosted.
+  - path: .github/actions/setup-wsl-test-runtime/setup.ps1
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Windows-only; Windows hosts stay hosted.
+  - path: .github/dependabot.yml
+    decision: KEEP
+    qualifier: none
+    reason: One ripgrep entry; more entries would open pull requests against upstream-owned lines.
+  - path: .github/pull_request_template.md
+    decision: KEEP
+    qualifier: none
+    reason: Pull request template; the workflow that checked its Performance section on the old table (pr-description.yml) is not on aidev02.
+  - path: .github/scripts/check-required-pr-context.mjs
+    decision: KEEP
+    qualifier: none
+    reason: Protects the required check "PR checks passed"; the fork guard reuses its injected YAML parser shape.
+  - path: .github/scripts/check-root-directory-entries.mjs
+    decision: KEEP
+    qualifier: none
+    reason: Protects the required check; the fork guard reuses its way of reading git paths as raw bytes.
+  - path: .github/scripts/e2e-with-window-manager.sh
+    decision: KEEP
+    qualifier: none
+    reason: Used by e2e.yml only.
+  - path: .github/scripts/pr-test-loc-summary.mjs
+    decision: KEEP
+    qualifier: none
+    reason: Used by pr-test-loc.yml only.
+  - path: .github/scripts/pr-test-loc-table.mjs
+    decision: KEEP
+    qualifier: none
+    reason: Used by pr-test-loc.yml only.
+  - path: .github/scripts/prepare-ubuntu-apt.sh
+    decision: KEEP
+    qualifier: none
+    reason: Rewrites /etc/apt on the host it runs on; only e2e.yml reaches it and e2e.yml stays hosted.
+  - path: .github/scripts/render-readme-downloads-badge.mjs
+    decision: KEEP
+    qualifier: INERT
+    reason: Its workflow readme-downloads-badge.yml is guarded at :23.
+  - path: .github/workflows/adhoc-mac-build.yml
+    decision: KEEP
+    qualifier: INERT
+    reason: 4 guard lines at :37, :196, :263, :626; every job skips in IronOrca.
+  - path: .github/workflows/agent-state-rules-publish.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: 'Manual publisher with contents: write that overwrites release files in the repository it runs in (--clobber); never moved by this build; whether IronOrca should run it at all is an open owner question. On aidev02 a gate job (the ref must be main) comes before the publish jobs.'
+  - path: .github/workflows/ci-branch-cache-sweep.yml
+    decision: ADAPT
+    qualifier: conditional on the pool exception
+    reason: 'Every 3 hours, Actions cache API only, no repository secret; a candidate for a self-hosted runner only under a later pool exception. Not moved: this build makes no runner change.'
+    state: proposed
+  - path: .github/workflows/ci-cache-warmup-platform-jobs.yml
+    decision: KEEP
+    qualifier: hosted-only; Blacksmith leg observed failing
+    reason: Reusable platform warmers reached from pull_request; carries Blacksmith labels observed failing.
+  - path: .github/workflows/ci-cache-warmup-platforms.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: 'Caller only: calls ci-cache-warmup-platform-jobs.yml on pushes to main and on pull_request.'
+  - path: .github/workflows/ci-cache-warmup.yml
+    decision: KEEP
+    qualifier: hosted-only; Blacksmith leg observed failing
+    reason: Seeds shared caches every 6 hours; job `warm` has a Blacksmith leg (:75) observed failing.
+  - path: .github/workflows/ci-closed-pr-caches.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: 'Trigger is pull_request_target, which the fork guard rules treat as untrusted, and it runs trusted code for fork pull requests; stays hosted. The one inherited edit of this build is approved here: two new entries in its targets list (decision D1, see approved_inherited_edits).'
+  - path: .github/workflows/ci-runner-demand.yml
+    decision: ADAPT
+    qualifier: conditional on the pool exception
+    reason: 'One job, GITHUB_TOKEN only, schedule and manual; its runs-on line would be the first edit point under a later pool exception; also the fleet measuring instrument; its daily runs fire from main (observed). Not moved: this build makes no runner change.'
+    state: proposed
+  - path: .github/workflows/ci-xterm-cache.yml
+    decision: KEEP
+    qualifier: hosted-only; Blacksmith leg observed failing
+    reason: Job `seed` has a Blacksmith leg (:30) observed failing and an arm64 entry that stays hosted by default.
+  - path: .github/workflows/cloud-verify.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Runs on pull_request and push; Docker scans; stays hosted.
+  - path: .github/workflows/computer-e2e.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: 'Stays hosted: it is reached from pull_request, runs on Windows or macOS, sits on a shared line, or is a benchmark whose CPU is part of what it measures. Triggers: pull_request, workflow_dispatch, schedule (cron 0 6 * * *).'
+  - path: .github/workflows/computer-macos-native.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: macOS job; stays hosted.
+  - path: .github/workflows/computer-task-benchmark.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: 'Stays hosted: it is reached from pull_request, runs on Windows or macOS, sits on a shared line, or is a benchmark whose CPU is part of what it measures. Triggers: pull_request, workflow_dispatch.'
+  - path: .github/workflows/daily-mac-build.yml
+    decision: KEEP
+    qualifier: INERT
+    reason: 2 guard lines at :32, :65; every job skips in IronOrca.
+  - path: .github/workflows/dependency-security.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Runs on pull_request and as a release gate; stays hosted.
+  - path: .github/workflows/dev-channel-win-build.yml
+    decision: KEEP
+    qualifier: INERT
+    reason: 1 guard line at :81; every job skips in IronOrca.
+  - path: .github/workflows/dev-channel-win-publish.yml
+    decision: KEEP
+    qualifier: INERT
+    reason: 1 guard line at :29; every job skips in IronOrca.
+  - path: .github/workflows/docs.yml
+    decision: KEEP
+    qualifier: partly INERT
+    reason: Guard at :81 skips production; the `check` job runs on pull_request, so it is tracked per job.
+  - path: .github/workflows/e2e.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Reusable, manual and scheduled; called by pr.yml and layout-owner-e2e.yml; Blacksmith expressions with a hosted fallback; stays hosted.
+  - path: .github/workflows/git-command-termination-runtime.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Windows job started by an outsider's pull request.
+  - path: .github/workflows/golden-e2e-experiment.yml
+    decision: ADAPT
+    qualifier: conditional on the pool exception
+    reason: 'Manual; a candidate for a self-hosted runner only after a clean-state demonstration (it runs sudo apt-get and npm install -g); absent from the upstream default branch on 2026-12-02 (observed). Not moved: this build makes no runner change.'
+    state: proposed
+  - path: .github/workflows/homebrew-bump.yml
+    decision: DROP
+    qualifier: none
+    reason: Proposed disable. Called by the desktop release workflow and run by hand; it makes a token for the upstream owner stablyai and pushes cask changes to stablyai/homebrew-orca (lines 122-163). Disabling removes this fork's Homebrew publishing and manual backfill route, not builds or tests.
+    state: proposed
+  - path: .github/workflows/hourly-mac-build.yml
+    decision: KEEP
+    qualifier: INERT
+    reason: 1 guard line at :32; every job skips in IronOrca.
+  - path: .github/workflows/issue-os-labeler.yaml
+    decision: ADAPT
+    qualifier: conditional on the pool exception; needs a bound on queueable volume first
+    reason: 'Runs on issues events that outsiders can fire; a candidate for a self-hosted runner only if it passes a widened outsider-trigger rule with a bound on queueable volume. Not moved: this build makes no runner change.'
+    state: proposed
+  - path: .github/workflows/layout-owner-e2e.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Manual; only calls e2e.yml, a shared line that stays hosted.
+  - path: .github/workflows/linux-wayland-gpu-sandbox.yml
+    decision: ADAPT
+    qualifier: conditional on the pool exception
+    reason: 'Manual; a candidate for a self-hosted runner only after a clean-state demonstration; absent from the upstream default branch on 2026-12-02 (observed). Not moved: this build makes no runner change.'
+    state: proposed
+  - path: .github/workflows/macos-updater-tests.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: macOS job started by a pull request, limited to updater source paths.
+  - path: .github/workflows/mobile-android-release.yml
+    decision: DROP
+    qualifier: none
+    reason: 'Proposed disable. Starts on Android release tags or by hand; on aidev02 it builds a bundle, can push a tag and create or edit a GitHub release in this repository with contents: write (lines 25-26, 119, 161-195), and a second job uses an upstream bot key to commit to a branch (lines 227-261). The Google Play upload and R2 mirror jobs of the old table exist only on main, not in this version. Disabling removes this whole release pipeline including its GitHub release step; ordinary mobile checks stay.'
+    state: proposed
+  - path: .github/workflows/mobile-ios-release.yml
+    decision: DROP
+    qualifier: none
+    reason: Proposed disable. Starts on iOS release tags or by hand; imports Apple distribution credentials, archives and uploads to TestFlight (lines 79-132), then a second job distributes to external testers (lines 146-184). Disabling removes release archives, uploads and tester distribution through this workflow; ordinary mobile checks stay.
+    state: proposed
+  - path: .github/workflows/mobile.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: arm64 jobs on pull_request and on pushes to main; stays hosted.
+  - path: .github/workflows/node-next-compat.yml
+    decision: ADAPT
+    qualifier: conditional on the pool exception
+    reason: 'Schedule and manual, Linux x64; its runner edits would have to move together or not at all; zero edits while no pool exception is granted. Not moved: this build makes no runner change.'
+    state: proposed
+  - path: .github/workflows/node-server-tests.yml
+    decision: KEEP
+    qualifier: hosted-only; daily schedule observed failing
+    reason: Runs on pull_request, daily and by call; Docker and Blacksmith expressions; shared line, stays hosted.
+  - path: .github/workflows/packaged-browser-e2e.yml
+    decision: KEEP
+    qualifier: none
+    reason: Manual, weekly and callable end-to-end check on a plain hosted Linux label; no caller found and no outsider trigger.
+  - path: .github/workflows/performance-contracts.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Runs on pull_request and on a schedule across Linux, macOS and Windows; stays hosted.
+  - path: .github/workflows/pi-owner-runtime.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: 'Stays hosted: it is reached from pull_request, runs on Windows or macOS, sits on a shared line, or is a benchmark whose CPU is part of what it measures. Triggers: pull_request, workflow_dispatch.'
+  - path: .github/workflows/pi-provider-runtime.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: 'Stays hosted: it is reached from pull_request, runs on Windows or macOS, sits on a shared line, or is a benchmark whose CPU is part of what it measures. Triggers: pull_request.'
+  - path: .github/workflows/pr-test-loc.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Runs on pull_request; stays hosted.
+  - path: .github/workflows/pr.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: 'The pull-request gate: holds the one required job `verify` (`PR checks passed`, :1514-1515) and 16 inline jobs on pull_request; stays hosted.'
+  - path: .github/workflows/preflight-benchmark.yml
+    decision: KEEP
+    qualifier: hosted-only; Blacksmith leg observed failing
+    reason: Runs on pull_request; benchmark whose CPU is what it measures; its `compilers` job carries a Blacksmith label (:21).
+  - path: .github/workflows/preflight-cli-platforms.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Three-platform matrix (Linux, macOS, Windows) started by a pull request.
+  - path: .github/workflows/preflight-critical-path-benchmark.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: 'Stays hosted: it is reached from pull_request, runs on Windows or macOS, sits on a shared line, or is a benchmark whose CPU is part of what it measures. Triggers: pull_request, workflow_dispatch.'
+  - path: .github/workflows/pullfrog.yml
+    decision: KEEP
+    qualifier: hosted-only; disable only on an unapproved provider secret
+    reason: Manual-only (:4-5) and not paused at repository level (no repository variable exists); add no provider credentials.
+  - path: .github/workflows/qualified-orcad-template.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Reusable; called by four release and signing callers and calls node-server-tests.yml; stays hosted.
+  - path: .github/workflows/readme-downloads-badge.yml
+    decision: KEEP
+    qualifier: INERT
+    reason: Guarded at line 23 (github.repository == stablyai/orca), so every job skips in IronOrca; still true on aidev02.
+  - path: .github/workflows/release-cut.yml
+    decision: KEEP
+    qualifier: INERT
+    reason: 1 guard line at :49; every job needs the guarded `cut` (:49), so nothing runs in IronOrca; SignPath needs its jobs hosted and a label change breaks provenance.
+  - path: .github/workflows/release-javascript-benchmark.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: 'Stays hosted: it is reached from pull_request, runs on Windows or macOS, sits on a shared line, or is a benchmark whose CPU is part of what it measures. Triggers: pull_request, workflow_dispatch.'
+  - path: .github/workflows/release-javascript.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Reusable bundle build called by release and signing callers; shared line, stays hosted.
+  - path: .github/workflows/release-mac-build.yml
+    decision: KEEP
+    qualifier: partly INERT
+    reason: Guard at :49 skips the build; `qualification-template` still runs on dispatch, so it is tracked per job.
+  - path: .github/workflows/release-policy.yml
+    decision: KEEP
+    qualifier: INERT
+    reason: 1 guard line at :18; every job skips in IronOrca.
+  - path: .github/workflows/release-ref-validation.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: macOS and Windows matrix started by a pull request; despite the name it only validates and publishes nothing.
+  - path: .github/workflows/ssh-hostile-hosts.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Docker and macOS host matrix started by a pull request.
+  - path: .github/workflows/ssh-windows-hosts.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Windows (x64 and arm64) host matrix started by a pull request.
+  - path: .github/workflows/terminal-ime-e2e.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Reusable terminal input-method check that the pull-request pipeline calls.
+  - path: .github/workflows/terminal-perf.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: 'Manual benchmark: its CPU is part of what it measures, so it stays on the hosted label.'
+  - path: .github/workflows/unit-module-cache-benchmark.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Manual benchmark with arm64 call sites; benchmarks stay hosted.
+  - path: .github/workflows/unit-module-cache.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Manual; its test call is an arm64 line, which stays hosted by default; on aidev02 it also passes a Blacksmith runner label (line 26).
+  - path: .github/workflows/unit-plan.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Reusable; called by pr.yml and others, so its runs-on line is shared and stays hosted.
+  - path: .github/workflows/unit-selection-evidence.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Reusable; advisory comparison called by pr.yml; stays hosted.
+  - path: .github/workflows/unit-tests.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Reusable; called by pr.yml and others, so its runs-on line is shared; only the node-next-compat call site could pass a pool label.
+  - path: .github/workflows/win-crash-survival-e2e.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: 'Stays hosted: Windows jobs install the app and need disposable hosts; the mobile jobs are arm64 or run on pull_request. Triggers: workflow_dispatch.'
+  - path: .github/workflows/win-orcad-serve-switch-e2e.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: 'Stays hosted: Windows jobs install the app and need disposable hosts; the mobile jobs are arm64 or run on pull_request. Triggers: pull_request, workflow_dispatch.'
+  - path: .github/workflows/win-update-e2e.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: 'Stays hosted: Windows jobs install the app and need disposable hosts; the mobile jobs are arm64 or run on pull_request. Triggers: push [branches: Jinwoo-H/windows-update-survival; 2 path patterns], workflow_dispatch.'
+  - path: .github/workflows/win-update-survival-e2e.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: 'Stays hosted: Windows jobs install the app and need disposable hosts; the mobile jobs are arm64 or run on pull_request. Triggers: push [branches: Jinwoo-H/windows-update-survival; 5 path patterns], workflow_dispatch.'
+  - path: .github/workflows/windows-native-preparation-benchmark.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Windows benchmark; stays hosted.
+  - path: .github/workflows/windows-signing-rehearsal.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: 'SignPath rehearsal: every job stays hosted; a label change breaks signing provenance.'
+  - path: .github/workflows/windows-terminal-restart-e2e.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Manual Windows end-to-end check; Windows stays hosted.
+  - path: .github/workflows/windows-typecheck-parity.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: 'Stays hosted: Windows jobs install the app and need disposable hosts; the mobile jobs are arm64 or run on pull_request. Triggers: pull_request, workflow_dispatch.'
+  - path: .github/workflows/windows-wsl-e2e.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: 'Stays hosted: Windows jobs install the app and need disposable hosts; the mobile jobs are arm64 or run on pull_request. Triggers: workflow_dispatch, workflow_call.'
+  - path: .github/workflows/wsl-orcad-e2e-frozen-runner-retry.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: 'Reruns a frozen Windows job after the WSL end-to-end run; it holds `actions: write`, so it stays on a hosted label.'
+  - path: .github/workflows/wsl-orcad-e2e.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Windows WSL2 end-to-end run (plus Linux prep jobs) started by a pull request.
+  - path: .github/workflows/zcode-account-contract.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Only calls zcode-credential-contract.yml, a shared line; stays hosted.
+  - path: .github/workflows/zcode-credential-contract.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: 'Stays hosted: it is reached from pull_request, runs on Windows or macOS, sits on a shared line, or is a benchmark whose CPU is part of what it measures. Triggers: pull_request, workflow_dispatch, workflow_call.'
+  - path: .github/workflows/zcode-transcript-contract.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Three-platform transcript-reader check started by a pull request.
+fork_files:
+  - .github/ironorca/register.yml
+  - .github/ironorca/guard/workflow-reader.mjs
+  - .github/ironorca/guard/fork-file-paths.mjs
+  - .github/ironorca/guard/generate-inherited-file-baseline.mjs
+  - .github/ironorca/guard/inherited-file-baseline.json
+  - .github/ironorca/guard/check-fork-boundary.mjs
+  - config/scripts/ironorca-fork-boundary.test.mjs
+  - .github/workflows/ironorca-guards.yml
+  - .github/workflows/ironorca-secret-scan.yml
+  - .github/ironorca/secret-scan/gitleaks.toml
+  - .github/ironorca/secret-scan/exclude-paths.txt
+  - .github/ironorca/secret-scan/summarize-scan-findings.mjs
+  - config/scripts/ironorca-secret-scan-summary.test.mjs
+secret_scan:
+  mode: report
+  exclusions:
+    - tool: gitleaks
+      file: .github/ironorca/secret-scan/gitleaks.toml
+      entry: allowlist for the exact value test-assignment-key-with-at-least-32-bytes
+      reason: Explicit Relay test signing key, a fake value used by cloud tests.
+    - tool: gitleaks
+      file: .github/ironorca/secret-scan/gitleaks.toml
+      entry: allowlist for owner/repo/run_id values in .github/actions/cloud-sql-rollout-lease/*.test.mjs
+      reason: Fixture lease holders look like generic keys but are owner, repository and run number.
+    - tool: gitleaks
+      file: .github/ironorca/secret-scan/gitleaks.toml
+      entry: allowlist for the exact value dGhlIHNhbXBsZSBub25jZQ==
+      reason: The example Sec-WebSocket-Key nonce of RFC 6455 section 1.3, a public specification value.
+    - tool: gitleaks
+      file: .github/ironorca/secret-scan/gitleaks.toml
+      entry: allowlist for values matching ORCA_CONNECTOR_DISCORD_*
+      reason: Connector Discord env var names in a config error; names, not values.
+    - tool: trufflehog
+      file: .github/ironorca/secret-scan/exclude-paths.txt
+      entry: path cloud/apps/relay/src/postgres-idle-client-error.test.ts
+      reason: A relay test whose connection-string fixture holds the fake password "secret".
+  full_history_local_run:
+    command: 'gitleaks dir . --config .github/ironorca/secret-scan/gitleaks.toml --no-banner --redact --exit-code 2 (tree); gitleaks git <repo> --config .github/ironorca/secret-scan/gitleaks.toml --no-banner --redact --exit-code 2 --log-opts HEAD (history); trufflehog filesystem <tree> and trufflehog git file://<repo> --branch HEAD, both with --no-verification --fail --no-update --json --exclude-paths=.github/ironorca/secret-scan/exclude-paths.txt; scanner programs unpacked from the two image digests (Docker could not run containers, UNVERIFIED), harness ~/ironorca-build-scripts/t11-scan.sh'
+    image_digests:
+      - sha256:cdbb7c955abce02001a9f6c9f602fb195b7fadc1e812065883f695d1eeaba854
+      - sha256:5dc064868ba7933601b5cbaea6954954d524ddd5dc6222a9667acea70068bf7d
+    date: '2026-12-08'
+    report_path: .dev/tasks/to-do/TASK-WF-forkGuardScan2-20261208-182646/artifacts/t11-first-full-scan.md
+approved_inherited_edits:
+  - path: .github/workflows/ci-closed-pr-caches.yml
+    base_blob_id: 37dc522417f6d5d8559545c07beb6b3acb6c7a77
+    approved_blob_ids:
+      - 1d28db8a3b422f657e0cbe5847cdeffd21d4fa44
+    owner_record: 'CLAY''S APPROVAL (8 Dec 2026, 12:42 PM Central), answering "Do you want it built, with the two lines added? Yes: I create the build worktree with a worker. It builds and tests the plan, adds the two lines, opens a pull request through the usual review process, and stops before merging": "1. Yes".'
+required_checks:
+  required: false
+  recorded: 2026-12-08
+  note: The guard and the secret scan are not required checks; a red run does not block merging until the owner separately requires them.
+exposure:
+  state: unknown
+  recorded: 2026-12-07
+  facts:
+    - Fork pull-request approval requires approval for all outside contributors (read-only GitHub read on 7 December 2026).
+    - The repository is public.
+    - Organization runner-group access is unknown; an earlier HTTP 403 is not evidence that access is absent.
+    - A push allowlist from Ryan exists; its contents and its runner-group access were not read.
+coverage:
+  provided:
+    - Register shape, dated branch record and push branches of the fork workflows
+    - Fork-file survival against the manifest and against the base commit
+    - Inventory exactly once for every inherited .github file
+    - Inherited files unchanged against the baseline, with one approved edit
+    - Baseline file unchanged against the base commit
+    - Fork-workflow rules for each ironorca-*.yml
+    - Whole-repository secret scan on pull requests and pushes to aidev02, report-only to start
+  not_provided:
+    - Daily or manual runs (scheduled and manual workflows run only from the default branch, main)
+    - Merge blocking (a red check is not merge protection until the owner requires it)
+    - Tracking issues
+    - Runner edit-point checks
+    - Runner-gate checks
+    - Exposure checks
+    - GitHub-reading checks (upstream basis commit exists, disabled-workflow state, schedule health)
+    - The two-branch identity check
+    - Full-history secret scanning in CI (one local full-history run is recorded instead)
+    - Detection of the guard workflow's own deletion (a check cannot detect its own removal)
+notes:
+  - 'Evidence correction 1: the native-module cache key is cited at .github/actions/prepare-native-runtime/action.yml, not at the output descriptions of .github/actions/install-node-dependencies/action.yml.'
+  - 'Evidence correction 2: the old reason "the layer cannot land on main until OD-2" is an inference, and pr.yml:25 is not a cost premise.'
+  - Rows are seeded from the old decision table, which was based on origin/main; each carried decision was re-checked against aidev02 in artifacts/t4-carried-decision-recheck.md.

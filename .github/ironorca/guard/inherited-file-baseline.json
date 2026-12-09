@@ -1,0 +1,3722 @@
+{
+  "schema": "ironorca-inherited-file-baseline/1",
+  "basis": {
+    "commit": "5fa1a6608658947f5dbe56616fffa93f7802c90e",
+    "fileCount": 120,
+    "workflowCount": 73
+  },
+  "entries": [
+    {
+      "path": ".github/CODEOWNERS",
+      "mode": "100644",
+      "blob": "366407beb7a0cccb88148c9d5c091c32f8b74d77"
+    },
+    {
+      "path": ".github/CONTRIBUTING.md",
+      "mode": "100644",
+      "blob": "f791a59c63eaa240eaa3d4d4dec3c9b019beb124"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "mode": "100644",
+      "blob": "c15f386cf2ae660996915d07e23effcb807f09e6"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "mode": "100644",
+      "blob": "3ba13e0cec6cbbfd462e9ebf529dd2093148cd69"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "mode": "100644",
+      "blob": "632c024d13c585491369ea2a694b026da841127d"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/other.yml",
+      "mode": "100644",
+      "blob": "e5f49b196e24ac7d7ff188ee9c93e5ff56c4678d"
+    },
+    {
+      "path": ".github/actions/build-mobile-web-bundle/action.yml",
+      "mode": "100644",
+      "blob": "f37e23a6ac5616113859749d8efb64eac0c22efa"
+    },
+    {
+      "path": ".github/actions/cloud-sql-rollout-lease/README.md",
+      "mode": "100644",
+      "blob": "97d507591773e95630a807feec17dcd4d1a2be69"
+    },
+    {
+      "path": ".github/actions/cloud-sql-rollout-lease/action-contract.test.mjs",
+      "mode": "100644",
+      "blob": "4acfc3552da9a668d4cb8262e7be4023521d5347"
+    },
+    {
+      "path": ".github/actions/cloud-sql-rollout-lease/action.yml",
+      "mode": "100644",
+      "blob": "afd4b8efee0783fbadf45cefcc5df21cd533da8d"
+    },
+    {
+      "path": ".github/actions/cloud-sql-rollout-lease/gcloud-access-token.mjs",
+      "mode": "100644",
+      "blob": "3ab2b2f46022cf86eb9b4a164c8cf66fd0a86d49"
+    },
+    {
+      "path": ".github/actions/cloud-sql-rollout-lease/holder-identity.mjs",
+      "mode": "100644",
+      "blob": "55fe994350d5660c6db184d2bc382cd956a94886"
+    },
+    {
+      "path": ".github/actions/cloud-sql-rollout-lease/main.mjs",
+      "mode": "100644",
+      "blob": "0a429763a738694a591e12b771990ca3e6639d07"
+    },
+    {
+      "path": ".github/actions/cloud-sql-rollout-lease/post.mjs",
+      "mode": "100644",
+      "blob": "5be970a34b35df15dfc8bd6b9203b5b697034a3d"
+    },
+    {
+      "path": ".github/actions/cloud-sql-rollout-lease/renew.mjs",
+      "mode": "100644",
+      "blob": "b4c8422a2ff9524fa5c3834a72bd2a3754b59521"
+    },
+    {
+      "path": ".github/actions/cloud-sql-rollout-lease/runner-state.mjs",
+      "mode": "100644",
+      "blob": "147ced144f93bc07d9b5bc8bd0b51c0a8a96edfd"
+    },
+    {
+      "path": ".github/actions/cloud-sql-rollout-lease/storage-lease.mjs",
+      "mode": "100644",
+      "blob": "7d8c1f94b5dde51587ff6c65e2b060514c6fb2a7"
+    },
+    {
+      "path": ".github/actions/cloud-sql-rollout-lease/storage-lease.test.mjs",
+      "mode": "100644",
+      "blob": "73d1a1e6e78a04da9afa62682fc84f91ad8dc227"
+    },
+    {
+      "path": ".github/actions/download-pinned-orca-release/action.yml",
+      "mode": "100644",
+      "blob": "b6dbe86aa6c95f8a31971e420e51f524812fdc5d"
+    },
+    {
+      "path": ".github/actions/install-mobile-dependencies/action.yml",
+      "mode": "100644",
+      "blob": "a8219e37cf6ef00345f227ad415e687229078ab5"
+    },
+    {
+      "path": ".github/actions/install-node-dependencies/action.yml",
+      "mode": "100644",
+      "blob": "cff187c9550c3a88bff6505d4427cb33cd65c42a"
+    },
+    {
+      "path": ".github/actions/install-signpath-module/action.yml",
+      "mode": "100644",
+      "blob": "19de4a9409252a1cd5585b2297a44971345e85ac"
+    },
+    {
+      "path": ".github/actions/prepare-dependency-audit/action.yml",
+      "mode": "100644",
+      "blob": "b65813e037310665412cf3f2a62bf335cf7b9597"
+    },
+    {
+      "path": ".github/actions/prepare-git-compatibility/action.yml",
+      "mode": "100644",
+      "blob": "96aa4ef9e15b20b284e36f216a17736a296738e9"
+    },
+    {
+      "path": ".github/actions/prepare-headless-compiler/action.yml",
+      "mode": "100644",
+      "blob": "b6e60d98998604510bb43ed409af8f01257683c0"
+    },
+    {
+      "path": ".github/actions/prepare-linux-package-fixture/action.yml",
+      "mode": "100644",
+      "blob": "146d4c47b25d3e442161749fb9012c4f92f5b220"
+    },
+    {
+      "path": ".github/actions/prepare-linux-package-fixture/load-fixture.sh",
+      "mode": "100755",
+      "blob": "9d76ac92806f4c160046b1aa18a5081f4a74fcb2"
+    },
+    {
+      "path": ".github/actions/prepare-native-runtime/action.yml",
+      "mode": "100644",
+      "blob": "62763c66c7530dede55b9bb34273601077808596"
+    },
+    {
+      "path": ".github/actions/prepare-orcad-prebuilds/action.yml",
+      "mode": "100644",
+      "blob": "126e2b60f40f2162ac5aceb4808fd61e93da59b4"
+    },
+    {
+      "path": ".github/actions/prepare-wayland-clipboard/action.yml",
+      "mode": "100644",
+      "blob": "c3538271420771186a8816c3c567834156e1506c"
+    },
+    {
+      "path": ".github/actions/prepare-wayland-clipboard/build-or-validate.sh",
+      "mode": "100755",
+      "blob": "d71b802edc112971165a1862bd1c9f39eaf0638c"
+    },
+    {
+      "path": ".github/actions/prepare-windows-agent-hook/action.yml",
+      "mode": "100644",
+      "blob": "d06251bfa1dd2d05e23de4cd7871d8dbc8b0e31b"
+    },
+    {
+      "path": ".github/actions/prepare-windows-cli-launcher/action.yml",
+      "mode": "100644",
+      "blob": "5a18dc57a49153f3ddcdbd9a1b1d12748cf40cae"
+    },
+    {
+      "path": ".github/actions/prepare-xterm-dependencies/action.yml",
+      "mode": "100644",
+      "blob": "8fa54bd85ae47991dea1a67abce541773dafd63e"
+    },
+    {
+      "path": ".github/actions/restore-pnpm-verification/action.yml",
+      "mode": "100644",
+      "blob": "fcd428f7c8029fe331f40a181bd2787ae90c7bc2"
+    },
+    {
+      "path": ".github/actions/setup-pnpm/action.yml",
+      "mode": "100644",
+      "blob": "81aaec9135ae08b02ef63f30b9dbd27a18f7c3e5"
+    },
+    {
+      "path": ".github/actions/setup-wsl-test-runtime/action.yml",
+      "mode": "100644",
+      "blob": "f919c2e75bc264d9a19463c86446fd13b5add47e"
+    },
+    {
+      "path": ".github/actions/setup-wsl-test-runtime/setup.ps1",
+      "mode": "100644",
+      "blob": "9547aaa74bdba5fc18d3bf2faaee4513e0897019"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "mode": "100644",
+      "blob": "355c440220f1b5192526e6974e6fa405a7b8e064"
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "mode": "100644",
+      "blob": "b93cceee8581c5ec6cc7796f0415276ef9088fe9"
+    },
+    {
+      "path": ".github/scripts/check-required-pr-context.mjs",
+      "mode": "100644",
+      "blob": "a0f1bd20906f3e7968421c959c744e8d798cba45"
+    },
+    {
+      "path": ".github/scripts/check-root-directory-entries.mjs",
+      "mode": "100644",
+      "blob": "642539d28e1711378643bbba77f22d7057691401"
+    },
+    {
+      "path": ".github/scripts/e2e-with-window-manager.sh",
+      "mode": "100644",
+      "blob": "d431a0398091cb03b0977aff60ba13c172db5be8"
+    },
+    {
+      "path": ".github/scripts/pr-test-loc-summary.mjs",
+      "mode": "100644",
+      "blob": "06e6c535610cbfe2e2d03acb45c0d958cb67643a"
+    },
+    {
+      "path": ".github/scripts/pr-test-loc-table.mjs",
+      "mode": "100644",
+      "blob": "2ea55837de77503d29f52cd098e615c31c0cea87"
+    },
+    {
+      "path": ".github/scripts/prepare-ubuntu-apt.sh",
+      "mode": "100644",
+      "blob": "c179dd4ccf43c3fd591a805e3f2cef2963b8ee3f"
+    },
+    {
+      "path": ".github/scripts/render-readme-downloads-badge.mjs",
+      "mode": "100644",
+      "blob": "9c98bf9229ead3d3421a4451ff7b716eb3bffd3f"
+    },
+    {
+      "path": ".github/workflows/adhoc-mac-build.yml",
+      "mode": "100644",
+      "blob": "fb9cbaff03fec4c3a41417e8a75b63fa028868dc",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": {
+          "group": "adhoc-mac-build-${{ inputs.ref || github.ref_name }}",
+          "cancelInProgress": false
+        },
+        "jobs": [
+          {
+            "id": "resolve-ref",
+            "name": "resolve-ref",
+            "runsOn": "blacksmith-2vcpu-ubuntu-2404",
+            "timeoutMinutes": 5,
+            "permissions": {
+              "contents": "read"
+            },
+            "if": "github.repository == 'stablyai/orca'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "orcad-template-support",
+            "name": "orcad-template-support",
+            "runsOn": "blacksmith-2vcpu-ubuntu-2404",
+            "timeoutMinutes": 5,
+            "permissions": {
+              "contents": "read"
+            },
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "orcad-template",
+            "name": "orcad-template",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read",
+              "actions": "read"
+            },
+            "if": "needs.orcad-template-support.outputs.ships == 'true'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "release-javascript",
+            "name": "release-javascript",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "prepare-adhoc-mac-release",
+            "name": "prepare-adhoc-mac-release",
+            "runsOn": "blacksmith-2vcpu-ubuntu-2404",
+            "timeoutMinutes": 10,
+            "permissions": {
+              "contents": "read"
+            },
+            "if": "!cancelled() && github.repository == 'stablyai/orca' && needs.orcad-template-support.result == 'success' && needs.release-javascript.result == 'success'",
+            "continueOnError": null,
+            "usesSecrets": true
+          },
+          {
+            "id": "build-adhoc-mac-arch",
+            "name": "build-adhoc-mac-arch",
+            "runsOn": "blacksmith-6vcpu-macos-15",
+            "timeoutMinutes": 150,
+            "permissions": {
+              "contents": "read",
+              "actions": "read"
+            },
+            "if": "!cancelled() && github.repository == 'stablyai/orca' && needs.orcad-template-support.result == 'success' && (needs.orcad-template.result == 'success' || needs.orcad-template-support.outputs.ships != 'true') && needs.release-javascript.result == 'success' && needs.prepare-adhoc-mac-release.result == 'success'",
+            "continueOnError": null,
+            "usesSecrets": true
+          },
+          {
+            "id": "build-adhoc-mac",
+            "name": "build-adhoc-mac",
+            "runsOn": "blacksmith-2vcpu-ubuntu-2404",
+            "timeoutMinutes": 35,
+            "permissions": {
+              "contents": "read",
+              "actions": "read"
+            },
+            "if": "always() && needs.prepare-adhoc-mac-release.result == 'success'",
+            "continueOnError": null,
+            "usesSecrets": true
+          },
+          {
+            "id": "build-adhoc-win",
+            "name": "build-adhoc-win",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read",
+              "actions": "read"
+            },
+            "if": "!cancelled() && github.repository == 'stablyai/orca' && needs.orcad-template-support.result == 'success' && needs.release-javascript.result == 'success'",
+            "continueOnError": null,
+            "usesSecrets": true
+          },
+          {
+            "id": "publish-adhoc-win",
+            "name": "publish-adhoc-win",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read",
+              "actions": "read"
+            },
+            "if": "!cancelled() && needs.orcad-template-support.result == 'success' && needs.build-adhoc-win.result == 'success'",
+            "continueOnError": null,
+            "usesSecrets": true
+          }
+        ],
+        "usesSecrets": true
+      }
+    },
+    {
+      "path": ".github/workflows/agent-state-rules-publish.yml",
+      "mode": "100644",
+      "blob": "716c8368fbc651228c8a6e16439314bbe070c2ac",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": {
+          "group": "agent-state-rules-publish",
+          "cancelInProgress": false
+        },
+        "jobs": [
+          {
+            "id": "gate",
+            "name": "gate",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": 30,
+            "permissions": null,
+            "if": "github.ref == 'refs/heads/main' && inputs.action == 'publish-next'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "publish-next",
+            "name": "publish-next",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": 10,
+            "permissions": {
+              "contents": "write"
+            },
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "promote-stable",
+            "name": "promote-stable",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": 10,
+            "permissions": {
+              "contents": "write"
+            },
+            "if": "github.ref == 'refs/heads/main' && inputs.action == 'promote-stable'",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/ci-branch-cache-sweep.yml",
+      "mode": "100644",
+      "blob": "5ac2399386f69ea31db0ed4c81054272a937c879",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["schedule", "workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": {
+          "group": "ci-branch-cache-sweep",
+          "cancelInProgress": false
+        },
+        "jobs": [
+          {
+            "id": "sweep",
+            "name": "sweep",
+            "runsOn": "ubuntu-24.04",
+            "timeoutMinutes": 10,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/ci-cache-warmup-platform-jobs.yml",
+      "mode": "100644",
+      "blob": "91fa1eac53b9c5601b761221511d31b3f9e87b0f",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_call"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": null,
+        "jobs": [
+          {
+            "id": "warm-linux-runtime",
+            "name": "warm-linux-runtime",
+            "runsOn": "${{ matrix.runner }}",
+            "timeoutMinutes": 10,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "warm-macos-runtime",
+            "name": "warm-macos-runtime",
+            "runsOn": "macos-15",
+            "timeoutMinutes": 15,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "warm-windows",
+            "name": "warm-windows",
+            "runsOn": "${{ matrix.os }}",
+            "timeoutMinutes": 20,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "warm-windows-electron",
+            "name": "warm-windows-electron",
+            "runsOn": "windows-2022",
+            "timeoutMinutes": 20,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "warm-linux-electron",
+            "name": "warm-linux-electron",
+            "runsOn": "ubuntu-24.04",
+            "timeoutMinutes": 15,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "warm-mobile-bundle",
+            "name": "warm-mobile-bundle",
+            "runsOn": "ubuntu-24.04-arm",
+            "timeoutMinutes": 15,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "warm-linux-package-fixtures",
+            "name": "warm-linux-package-fixtures",
+            "runsOn": "${{ matrix.runner }}",
+            "timeoutMinutes": 10,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request'",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/ci-cache-warmup-platforms.yml",
+      "mode": "100644",
+      "blob": "b1d6a7c726b0550d8d52ccd757d7862c6093a54a",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["push", "pull_request"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": ["main"],
+        "concurrency": {
+          "group": "ci-cache-warmup-platforms-${{ github.event.pull_request.number || github.ref }}",
+          "cancelInProgress": "${{ github.event_name == 'pull_request' }}"
+        },
+        "jobs": [
+          {
+            "id": "warm-platforms",
+            "name": "warm-platforms",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/ci-cache-warmup.yml",
+      "mode": "100644",
+      "blob": "bebeccef35872416602e12be488025b021e37780",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["schedule", "workflow_dispatch", "push", "pull_request"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": ["main"],
+        "concurrency": {
+          "group": "ci-cache-warmup-${{ github.event.pull_request.number || github.run_id }}",
+          "cancelInProgress": "${{ github.event_name == 'pull_request' }}"
+        },
+        "jobs": [
+          {
+            "id": "warm",
+            "name": "warm",
+            "runsOn": "${{ matrix.runner }}",
+            "timeoutMinutes": 10,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "warm-platforms",
+            "name": "warm-platforms",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/ci-closed-pr-caches.yml",
+      "mode": "100644",
+      "blob": "37dc522417f6d5d8559545c07beb6b3acb6c7a77",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request_target"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": null,
+        "jobs": [
+          {
+            "id": "clean",
+            "name": "clean",
+            "runsOn": "ubuntu-22.04",
+            "timeoutMinutes": 5,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/ci-runner-demand.yml",
+      "mode": "100644",
+      "blob": "f9f063ff37d3bc5afbd727a0e24653b2f10bea0b",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["schedule", "workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": {
+          "group": "ci-runner-demand",
+          "cancelInProgress": false
+        },
+        "jobs": [
+          {
+            "id": "report",
+            "name": "report",
+            "runsOn": "ubuntu-24.04",
+            "timeoutMinutes": 15,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/ci-xterm-cache.yml",
+      "mode": "100644",
+      "blob": "dc0b17bcbcd7b4094c567105c57fadebd078c7aa",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["push", "schedule", "workflow_dispatch"],
+        "hasPathsKey": true,
+        "pullRequestTypes": null,
+        "pushBranches": ["main"],
+        "concurrency": {
+          "group": "xterm-cache-${{ github.event.pull_request.number || github.ref }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "seed",
+            "name": "seed",
+            "runsOn": "${{ matrix.runner }}",
+            "timeoutMinutes": 10,
+            "permissions": null,
+            "if": "github.ref == 'refs/heads/main'",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/cloud-verify.yml",
+      "mode": "100644",
+      "blob": "73417c945a44446f8ed86c583141d4de55eb5213",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request", "push"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": ["main"],
+        "concurrency": {
+          "group": "cloud-verify-${{ github.ref }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "security",
+            "name": "Secret scan",
+            "runsOn": "ubuntu-22.04",
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "build",
+            "name": "build",
+            "runsOn": "ubuntu-22.04",
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "containers",
+            "name": "Container security (${{ matrix.app }})",
+            "runsOn": "ubuntu-22.04",
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "test",
+            "name": "test",
+            "runsOn": "ubuntu-22.04",
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/computer-e2e.yml",
+      "mode": "100644",
+      "blob": "23c7f739b15ef3ed9fd82950fcf47add60b571d9",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request", "workflow_dispatch", "schedule"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "computer-e2e-${{ github.event.pull_request.number || github.ref }}",
+          "cancelInProgress": "${{ github.event_name == 'pull_request' }}"
+        },
+        "jobs": [
+          {
+            "id": "native-smoke",
+            "name": "native-smoke",
+            "runsOn": "${{ matrix.os }}",
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read"
+            },
+            "if": "github.event_name == 'pull_request' && github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "linux",
+            "name": "linux",
+            "runsOn": "ubuntu-22.04",
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "windows",
+            "name": "windows",
+            "runsOn": "windows-latest",
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request'",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/computer-macos-native.yml",
+      "mode": "100644",
+      "blob": "472822d1de24b64712fc7b7fc2a7103fca1364c9",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request", "workflow_dispatch", "schedule"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "computer-macos-native-${{ github.event.pull_request.number || github.ref }}",
+          "cancelInProgress": "${{ github.event_name == 'pull_request' }}"
+        },
+        "jobs": [
+          {
+            "id": "mac-native-owner-smoke",
+            "name": "mac-native-owner-smoke",
+            "runsOn": "macos-15",
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read"
+            },
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/computer-task-benchmark.yml",
+      "mode": "100644",
+      "blob": "baec1d44e878a8f21db221a966743b5c96ab787e",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request", "workflow_dispatch"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "computer-task-benchmark-${{ github.event.pull_request.number || github.ref }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "contract",
+            "name": "contract",
+            "runsOn": "${{ matrix.os }}",
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "linux",
+            "name": "linux",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": 40,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "windows",
+            "name": "windows",
+            "runsOn": "windows-latest",
+            "timeoutMinutes": 40,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/daily-mac-build.yml",
+      "mode": "100644",
+      "blob": "6707a9a77770a9db0d2f529aa604891cf36263a3",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["schedule", "workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": {
+          "group": "daily-mac-build",
+          "cancelInProgress": false
+        },
+        "jobs": [
+          {
+            "id": "resolve-main",
+            "name": "resolve-main",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": 5,
+            "permissions": null,
+            "if": "github.repository == 'stablyai/orca'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "orcad-template",
+            "name": "orcad-template",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read",
+              "actions": "read"
+            },
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "build-daily-mac",
+            "name": "build-daily-mac",
+            "runsOn": "blacksmith-6vcpu-macos-15",
+            "timeoutMinutes": 150,
+            "permissions": null,
+            "if": "github.repository == 'stablyai/orca'",
+            "continueOnError": null,
+            "usesSecrets": true
+          },
+          {
+            "id": "post-daily-e2e",
+            "name": "post-daily-e2e",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": null,
+            "permissions": {
+              "actions": "write"
+            },
+            "if": "${{ needs.build-daily-mac.outputs.published == 'true' && needs.build-daily-mac.outputs.head_sha != '' }}",
+            "continueOnError": null,
+            "usesSecrets": true
+          },
+          {
+            "id": "build-daily-win",
+            "name": "build-daily-win",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read",
+              "actions": "read"
+            },
+            "if": "needs.build-daily-mac.outputs.published == 'true'",
+            "continueOnError": null,
+            "usesSecrets": true
+          }
+        ],
+        "usesSecrets": true
+      }
+    },
+    {
+      "path": ".github/workflows/dependency-security.yml",
+      "mode": "100644",
+      "blob": "e7fc3f27a26f4cd1c4c006502aefc8af65026260",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request", "workflow_call", "workflow_dispatch"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "dependency-security-${{ inputs.ref && github.run_id || github.event.pull_request.number || github.ref }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "javascript",
+            "name": "javascript",
+            "runsOn": "${{ inputs.runner || 'ubuntu-24.04' }}",
+            "timeoutMinutes": 15,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "rust",
+            "name": "rust",
+            "runsOn": "${{ inputs.runner || 'ubuntu-24.04' }}",
+            "timeoutMinutes": 20,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "notify",
+            "name": "notify",
+            "runsOn": "${{ inputs.runner || 'ubuntu-24.04' }}",
+            "timeoutMinutes": 5,
+            "permissions": null,
+            "if": "!cancelled() && github.repository == 'stablyai/orca' && (needs.javascript.outputs.audit_result == 'failure' || needs.rust.outputs.audit_result == 'failure' || needs.javascript.result == 'failure' || needs.rust.result == 'failure')",
+            "continueOnError": null,
+            "usesSecrets": true
+          }
+        ],
+        "usesSecrets": true
+      }
+    },
+    {
+      "path": ".github/workflows/dev-channel-win-build.yml",
+      "mode": "100644",
+      "blob": "a7ae82029809d434a66381ef0bfe4ed5f13a5afc",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_call", "workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": {
+          "group": "dev-channel-win-build-${{ inputs.tag }}",
+          "cancelInProgress": false
+        },
+        "jobs": [
+          {
+            "id": "build-win",
+            "name": "build-win",
+            "runsOn": "${{ inputs.fast_release && 'blacksmith-8vcpu-windows-2025' || 'windows-2022' }}",
+            "timeoutMinutes": 90,
+            "permissions": {
+              "contents": "read",
+              "actions": "read"
+            },
+            "if": "github.repository == 'stablyai/orca'",
+            "continueOnError": null,
+            "usesSecrets": true
+          }
+        ],
+        "usesSecrets": true
+      }
+    },
+    {
+      "path": ".github/workflows/dev-channel-win-publish.yml",
+      "mode": "100644",
+      "blob": "34c28929046883766f34747c1907795818481b61",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_call"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": {
+          "group": "dev-channel-win-publish-${{ inputs.tag }}",
+          "cancelInProgress": false
+        },
+        "jobs": [
+          {
+            "id": "publish-win",
+            "name": "publish-win",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": 165,
+            "permissions": null,
+            "if": "github.repository == 'stablyai/orca'",
+            "continueOnError": null,
+            "usesSecrets": true
+          }
+        ],
+        "usesSecrets": true
+      }
+    },
+    {
+      "path": ".github/workflows/docs.yml",
+      "mode": "100644",
+      "blob": "2c876199f4f8e45eb6fa10feddab6c75c06ee7f7",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["release", "pull_request", "workflow_dispatch"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "${{ github.event_name == 'pull_request' && format('docs-pr-{0}', github.event.pull_request.number) || 'docs-production' }}",
+          "cancelInProgress": "${{ github.event_name == 'pull_request' }}"
+        },
+        "jobs": [
+          {
+            "id": "check",
+            "name": "Build and test",
+            "runsOn": "ubuntu-24.04",
+            "timeoutMinutes": 15,
+            "permissions": null,
+            "if": "github.event_name == 'pull_request' && github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "release_gate",
+            "name": "Authorize release",
+            "runsOn": "ubuntu-24.04",
+            "timeoutMinutes": 5,
+            "permissions": null,
+            "if": "github.repository == 'stablyai/orca' && (github.event_name == 'release' || github.event_name == 'workflow_dispatch')",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "production",
+            "name": "Production",
+            "runsOn": "ubuntu-24.04",
+            "timeoutMinutes": 15,
+            "permissions": null,
+            "if": "(github.event_name == 'release' || github.event_name == 'workflow_dispatch') && needs.release_gate.result == 'success' && needs.release_gate.outputs.deploy == 'true'",
+            "continueOnError": null,
+            "usesSecrets": true
+          }
+        ],
+        "usesSecrets": true
+      }
+    },
+    {
+      "path": ".github/workflows/e2e.yml",
+      "mode": "100644",
+      "blob": "e263d7046a88fabf999a1c3e8fa417b14c3f0dc3",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_call", "workflow_dispatch", "schedule"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": null,
+        "jobs": [
+          {
+            "id": "build",
+            "name": "build e2e app",
+            "runsOn": "${{ inputs.fast_runners && 'blacksmith-8vcpu-ubuntu-2404' || 'ubuntu-24.04' }}",
+            "timeoutMinutes": 15,
+            "permissions": null,
+            "if": "inputs.test_files == '' || github.event_name != 'pull_request' || inputs.needs_build",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "e2e",
+            "name": "e2e ${{ matrix.shard_name }}",
+            "runsOn": "${{ inputs.fast_runners && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-24.04' }}",
+            "timeoutMinutes": 30,
+            "permissions": null,
+            "if": "inputs.test_files == ''",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "changed-e2e",
+            "name": "changed e2e specs (${{ matrix.shard }})",
+            "runsOn": "${{ inputs.fast_runners && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-24.04' }}",
+            "timeoutMinutes": 45,
+            "permissions": null,
+            "if": "inputs.test_files != '' && (github.event_name != 'pull_request' || inputs.run_changed_e2e)",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "ssh-browser-network-route",
+            "name": "ssh browser network route",
+            "runsOn": "${{ inputs.fast_runners && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-24.04' }}",
+            "timeoutMinutes": 15,
+            "permissions": null,
+            "if": "inputs.test_files == '' || contains(inputs.test_files, 'tests/e2e/ssh-browser-network-execution-route.docker.unit.test.ts')",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "orcad-serve-mode-switch",
+            "name": "orca serve Electron/orcad mode switch (D7)",
+            "runsOn": "${{ inputs.fast_runners && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-24.04' }}",
+            "timeoutMinutes": 45,
+            "permissions": null,
+            "if": "inputs.test_files == '' || contains(inputs.test_files, 'tests/e2e/orcad-serve-mode-switch.spec.ts') || contains(inputs.test_files, 'tests/e2e/workspace-layout-oracle-headless.spec.ts')",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "orcad-ssh-docker",
+            "name": "ssh on managed orcad (Docker ${{ matrix.shard }})",
+            "runsOn": "${{ inputs.fast_runners && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-24.04' }}",
+            "timeoutMinutes": 60,
+            "permissions": null,
+            "if": "inputs.test_files == '' || contains(inputs.test_files, 'tests/e2e/ssh-orcad-')",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "orcad-serve-mode-switch-windows",
+            "name": "orca serve on Windows (D7 mode switch, missing AppData)",
+            "runsOn": "windows-2022",
+            "timeoutMinutes": 45,
+            "permissions": null,
+            "if": "inputs.test_files == '' || contains(inputs.test_files, 'tests/e2e/orcad-serve-mode-switch.spec.ts') || contains(inputs.test_files, 'tests/e2e/windows-missing-appdata-startup.spec.ts') || contains(inputs.test_files, 'tests/e2e/file-explorer-copy-file-windows.spec.ts')",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/git-command-termination-runtime.yml",
+      "mode": "100644",
+      "blob": "60f82987909bce3520118484cbe783e38379eb4a",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request", "workflow_dispatch"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "git-command-termination-${{ github.event.pull_request.number || github.run_id }}",
+          "cancelInProgress": "${{ github.event_name == 'pull_request' }}"
+        },
+        "jobs": [
+          {
+            "id": "windows-exit",
+            "name": "windows-exit",
+            "runsOn": "windows-latest",
+            "timeoutMinutes": 20,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/golden-e2e-experiment.yml",
+      "mode": "100644",
+      "blob": "0db2f181e886f2cb3761216e20827692d36b7364",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": null,
+        "jobs": [
+          {
+            "id": "golden-e2e",
+            "name": "golden e2e ${{ matrix.platform }} experiment",
+            "runsOn": "${{ matrix.os }}",
+            "timeoutMinutes": 30,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/homebrew-bump.yml",
+      "mode": "100644",
+      "blob": "717866794f82a7c929bd5c98494dd7c2e299caa4",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_call", "workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": null,
+        "jobs": [
+          {
+            "id": "bump-cask",
+            "name": "bump-cask",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read"
+            },
+            "if": "inputs.tag != '' && startsWith(inputs.tag, 'v')\n",
+            "continueOnError": null,
+            "usesSecrets": true
+          }
+        ],
+        "usesSecrets": true
+      }
+    },
+    {
+      "path": ".github/workflows/hourly-mac-build.yml",
+      "mode": "100644",
+      "blob": "a20d188d1eb51de91346f9f079c6b0992ab3c9a9",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["schedule", "workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": {
+          "group": "hourly-mac-build",
+          "cancelInProgress": false
+        },
+        "jobs": [
+          {
+            "id": "preflight",
+            "name": "preflight",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": 5,
+            "permissions": null,
+            "if": "github.repository == 'stablyai/orca'",
+            "continueOnError": null,
+            "usesSecrets": true
+          },
+          {
+            "id": "orcad-template",
+            "name": "orcad-template",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read",
+              "actions": "read"
+            },
+            "if": "needs.preflight.outputs.should_build == 'true'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "build-hourly-mac",
+            "name": "build-hourly-mac",
+            "runsOn": "blacksmith-6vcpu-macos-15",
+            "timeoutMinutes": 150,
+            "permissions": null,
+            "if": "needs.preflight.outputs.should_build == 'true'",
+            "continueOnError": null,
+            "usesSecrets": true
+          },
+          {
+            "id": "build-hourly-win",
+            "name": "build-hourly-win",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read",
+              "actions": "read"
+            },
+            "if": "needs.build-hourly-mac.outputs.published == 'true'",
+            "continueOnError": null,
+            "usesSecrets": true
+          }
+        ],
+        "usesSecrets": true
+      }
+    },
+    {
+      "path": ".github/workflows/issue-os-labeler.yaml",
+      "mode": "100644",
+      "blob": "cf0ee59a8425454d17f3bc737c583f16800b5a58",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["issues"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": null,
+        "jobs": [
+          {
+            "id": "apply-os-label",
+            "name": "apply-os-label",
+            "runsOn": "ubuntu-slim",
+            "timeoutMinutes": 5,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": true
+          }
+        ],
+        "usesSecrets": true
+      }
+    },
+    {
+      "path": ".github/workflows/layout-owner-e2e.yml",
+      "mode": "100644",
+      "blob": "0a1529d9e720bd572ca573fcb8469510937aaa64",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": {
+          "group": "layout-owner-e2e",
+          "cancelInProgress": false
+        },
+        "jobs": [
+          {
+            "id": "layout_owner_switch_on",
+            "name": "layout owner (switch on)",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read"
+            },
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/linux-wayland-gpu-sandbox.yml",
+      "mode": "100644",
+      "blob": "5ce58c04b846a56b6309c83e63abb6adf94858fc",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": null,
+        "jobs": [
+          {
+            "id": "verify",
+            "name": "wayland terminal input",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": 30,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/macos-updater-tests.yml",
+      "mode": "100644",
+      "blob": "ed7d1595a733dc6918ca2d289f7d0df8c24c8117",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request", "workflow_dispatch"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "macos-updater-${{ github.event.pull_request.number || github.ref }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "updater",
+            "name": "updater",
+            "runsOn": "macos-15",
+            "timeoutMinutes": 20,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/mobile-android-release.yml",
+      "mode": "100644",
+      "blob": "b79a58966c150e1e3fb39a82c2d2dd23cfeaf7b7",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["push", "workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": null,
+        "jobs": [
+          {
+            "id": "android-build",
+            "name": "android-build",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "write"
+            },
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "bump-apk-download",
+            "name": "bump-apk-download",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read"
+            },
+            "if": "needs.android-build.outputs.publish_release == 'true'",
+            "continueOnError": true,
+            "usesSecrets": true
+          }
+        ],
+        "usesSecrets": true
+      }
+    },
+    {
+      "path": ".github/workflows/mobile-ios-release.yml",
+      "mode": "100644",
+      "blob": "2d2ab4d40376eae9ecfadd2ee63e42d7fc4d1e5a",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["push", "workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": null,
+        "jobs": [
+          {
+            "id": "ios-build",
+            "name": "ios-build",
+            "runsOn": "macos-26",
+            "timeoutMinutes": 90,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": true
+          },
+          {
+            "id": "ios-distribute",
+            "name": "Distribute to external TestFlight testers",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": 30,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": true
+          }
+        ],
+        "usesSecrets": true
+      }
+    },
+    {
+      "path": ".github/workflows/mobile.yml",
+      "mode": "100644",
+      "blob": "31e33e34c0ccf9520e6dae1908fddcb306598a12",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request", "push"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": ["main"],
+        "concurrency": {
+          "group": "mobile-${{ github.event.pull_request.number || github.sha }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "verify",
+            "name": "Mobile verify",
+            "runsOn": "ubuntu-24.04-arm",
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "github.event_name == 'pull_request' && github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "native-fingerprint",
+            "name": "Mobile native fingerprint",
+            "runsOn": "ubuntu-24.04",
+            "timeoutMinutes": 15,
+            "permissions": null,
+            "if": "github.event_name == 'pull_request' && github.event.pull_request.draft != true",
+            "continueOnError": true,
+            "usesSecrets": false
+          },
+          {
+            "id": "main-tests",
+            "name": "Mobile tests on main",
+            "runsOn": "ubuntu-24.04-arm",
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "github.event_name == 'push'",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/node-next-compat.yml",
+      "mode": "100644",
+      "blob": "c820c708a92af1b6fb81ab64eaa8bba6928557e0",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["schedule", "workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": {
+          "group": "node-next-compat",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "test_native_cache",
+            "name": "prepare test native cache node ${{ matrix.node }}",
+            "runsOn": "ubuntu-24.04",
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "unit_plan",
+            "name": "unit_plan",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "test",
+            "name": "test",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/node-server-tests.yml",
+      "mode": "100644",
+      "blob": "7fd95253d2718453d82f522e825c89912d5c7a5e",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request", "workflow_dispatch", "workflow_call", "schedule"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "node-server-${{ (inputs.build_template || github.event_name == 'push') && format('run-{0}', github.run_id) || github.event.pull_request.number || github.ref }}",
+          "cancelInProgress": "${{ !inputs.build_template && github.event_name != 'push' }}"
+        },
+        "jobs": [
+          {
+            "id": "changes",
+            "name": "changes",
+            "runsOn": "${{ inputs.fast_runners && 'blacksmith-2vcpu-ubuntu-2404' || 'ubuntu-latest' }}",
+            "timeoutMinutes": 5,
+            "permissions": null,
+            "if": "github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.draft != true)",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "persistence",
+            "name": "persistence",
+            "runsOn": "${{ inputs.fast_runners && fromJSON('{\"ubuntu-22.04\":\"blacksmith-8vcpu-ubuntu-2204\",\"ubuntu-24.04-arm\":\"blacksmith-8vcpu-ubuntu-2404-arm\",\"macos-15\":\"blacksmith-6vcpu-macos-15\"}')[matrix.os] || matrix.os }}",
+            "timeoutMinutes": 20,
+            "permissions": {
+              "contents": "read"
+            },
+            "if": "${{ !cancelled() && needs.changes.outputs.should_run != 'false' && (needs.changes.outputs.qualification == 'false' || needs.mobile_web_bundle.result == 'success') && (github.event_name != 'pull_request' || github.event.pull_request.draft != true) }}",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "mobile_web_bundle",
+            "name": "mobile_web_bundle",
+            "runsOn": "${{ inputs.fast_runners && 'blacksmith-8vcpu-ubuntu-2404' || 'ubuntu-latest' }}",
+            "timeoutMinutes": 15,
+            "permissions": null,
+            "if": "${{ !cancelled() && needs.changes.outputs.should_run != 'false' && needs.changes.outputs.qualification != 'false' && (github.event_name != 'pull_request' || github.event.pull_request.draft != true) }}",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "linux_glibc_floor",
+            "name": "linux_glibc_floor",
+            "runsOn": "${{ inputs.fast_runners && (matrix.os == 'ubuntu-22.04' && 'blacksmith-8vcpu-ubuntu-2204' || 'blacksmith-8vcpu-ubuntu-2404-arm') || matrix.os }}",
+            "timeoutMinutes": 25,
+            "permissions": {
+              "contents": "read"
+            },
+            "if": "${{ !cancelled() && needs.changes.outputs.should_run != 'false' && needs.changes.outputs.qualification != 'false' && needs.mobile_web_bundle.result == 'success' && (github.event_name != 'pull_request' || github.event.pull_request.draft != true) }}",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "linux_glibc217_compat",
+            "name": "linux_glibc217_compat",
+            "runsOn": "${{ inputs.fast_runners && 'blacksmith-8vcpu-ubuntu-2204' || 'ubuntu-22.04' }}",
+            "timeoutMinutes": 20,
+            "permissions": null,
+            "if": "${{ !cancelled() && needs.changes.outputs.should_run != 'false' && needs.changes.outputs.qualification != 'false' && (github.event_name != 'pull_request' || github.event.pull_request.draft != true) && (github.event_name != 'pull_request' || inputs.build_template || inputs.ref != '' || needs.changes.outputs.native_compatibility != 'false') }}",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "linux_musl",
+            "name": "linux_musl",
+            "runsOn": "${{ inputs.fast_runners && (matrix.os == 'ubuntu-22.04' && 'blacksmith-8vcpu-ubuntu-2204' || 'blacksmith-8vcpu-ubuntu-2404-arm') || matrix.os }}",
+            "timeoutMinutes": 20,
+            "permissions": {
+              "contents": "read"
+            },
+            "if": "${{ !cancelled() && needs.changes.outputs.should_run != 'false' && needs.changes.outputs.qualification != 'false' && needs.mobile_web_bundle.result == 'success' && (github.event_name != 'pull_request' || github.event.pull_request.draft != true) }}",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "desktop_template",
+            "name": "desktop_template",
+            "runsOn": "${{ inputs.fast_runners && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-latest' }}",
+            "timeoutMinutes": 30,
+            "permissions": {
+              "contents": "read",
+              "actions": "read"
+            },
+            "if": "${{ !cancelled() && inputs.build_template }}",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/packaged-browser-e2e.yml",
+      "mode": "100644",
+      "blob": "0ab3e6489eaf740fff32912e12fcbf691f6f16af",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_dispatch", "schedule", "workflow_call"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": null,
+        "jobs": [
+          {
+            "id": "compatibility",
+            "name": "compatibility",
+            "runsOn": "ubuntu-24.04",
+            "timeoutMinutes": 25,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "layout-compat",
+            "name": "layout-compat",
+            "runsOn": "ubuntu-24.04",
+            "timeoutMinutes": 30,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/performance-contracts.yml",
+      "mode": "100644",
+      "blob": "db271e8ab425ac96782b34525577048a066664b4",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["schedule", "workflow_dispatch", "pull_request"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "performance-contracts-${{ github.event.pull_request.number || github.ref }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "contracts",
+            "name": "contracts",
+            "runsOn": "${{ fromJSON('{\"ubuntu-latest\":\"ubuntu-24.04\",\"macos-latest\":\"macos-15\",\"windows-latest\":\"windows-2022\"}')[matrix.os] || matrix.os }}",
+            "timeoutMinutes": 20,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/pi-owner-runtime.yml",
+      "mode": "100644",
+      "blob": "da85f5b6637f0c0aa5a83db605a4e4731f08e8f5",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request", "workflow_dispatch"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "pi-owner-runtime-${{ github.event.pull_request.number || github.run_id }}",
+          "cancelInProgress": "${{ github.event_name == 'pull_request' }}"
+        },
+        "jobs": [
+          {
+            "id": "runtime",
+            "name": "runtime",
+            "runsOn": "${{ matrix.os }}",
+            "timeoutMinutes": 20,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/pi-provider-runtime.yml",
+      "mode": "100644",
+      "blob": "ac652d64e6336aa1d472ab794e9ee14ad0724982",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "pi-provider-runtime-${{ github.event.pull_request.number || github.run_id }}",
+          "cancelInProgress": "${{ github.event_name == 'pull_request' }}"
+        },
+        "jobs": [
+          {
+            "id": "runtime",
+            "name": "runtime",
+            "runsOn": "${{ matrix.os }}",
+            "timeoutMinutes": 20,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/pr-test-loc.yml",
+      "mode": "100644",
+      "blob": "43cd1bc6f5ecd7054e168d4a1475d20e17948dbc",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request"],
+        "hasPathsKey": false,
+        "pullRequestTypes": ["opened", "synchronize", "reopened"],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "pr-test-loc-${{ github.event.pull_request.number }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "loc",
+            "name": "test vs non-test LoC",
+            "runsOn": "ubuntu-slim",
+            "timeoutMinutes": 2,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": true
+          }
+        ],
+        "usesSecrets": true
+      }
+    },
+    {
+      "path": ".github/workflows/pr.yml",
+      "mode": "100644",
+      "blob": "d2d1e21715a25471098061691d3a22994d86bbeb",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request"],
+        "hasPathsKey": false,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "pr-checks-${{ github.event.pull_request.number }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "code_paths",
+            "name": "detect changes and check repository guards",
+            "runsOn": "ubuntu-slim",
+            "timeoutMinutes": 5,
+            "permissions": {
+              "contents": "read",
+              "actions": "read"
+            },
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "preflight",
+            "name": "static analysis and typecheck",
+            "runsOn": "ubuntu-24.04-arm",
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "needs.code_paths.outputs.static_analysis == 'true' || needs.code_paths.outputs.typecheck == 'true'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "git_compatibility",
+            "name": "Git compatibility",
+            "runsOn": "ubuntu-24.04",
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "!cancelled() && needs.code_paths.result == 'success' && needs.code_paths.outputs.git_compatibility == 'true' && needs.preflight.result == 'success'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "codex_index_heal_contract",
+            "name": "Codex index-heal contract",
+            "runsOn": "ubuntu-24.04-arm",
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "!cancelled() && needs.code_paths.result == 'success' && needs.code_paths.outputs.codex_index_heal_contract == 'true' && needs.preflight.result == 'success'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "xterm_patch_sync",
+            "name": "xterm patch sync",
+            "runsOn": "ubuntu-24.04-arm",
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "!cancelled() && needs.code_paths.result == 'success' && needs.code_paths.outputs.xterm_patch_sync == 'true' && needs.preflight.result == 'success'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "shell_contracts",
+            "name": "shell contracts",
+            "runsOn": "ubuntu-24.04-arm",
+            "timeoutMinutes": 15,
+            "permissions": null,
+            "if": "!cancelled() && needs.code_paths.result == 'success' && needs.code_paths.outputs.shell_contracts == 'true' && needs.preflight.result == 'success'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "unit_plan",
+            "name": "unit_plan",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "needs.code_paths.outputs.test == 'true'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "test",
+            "name": "test",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "!cancelled() && needs.code_paths.result == 'success' && needs.code_paths.outputs.test == 'true' && needs.unit_plan.result == 'success'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "unit_selection_evidence",
+            "name": "unit_selection_evidence",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "${{ !cancelled() && (needs.test.result == 'success' || needs.test.result == 'failure') }}",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "mobile_web_app",
+            "name": "mobile web app bundle",
+            "runsOn": "ubuntu-24.04",
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "needs.code_paths.outputs.mobile_web_app == 'true'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "cross-version-wire",
+            "name": "cross-version wire compatibility",
+            "runsOn": "ubuntu-24.04-arm",
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "!cancelled() && needs.code_paths.result == 'success' && needs.code_paths.outputs.cross-version-wire == 'true' && needs.preflight.result == 'success'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "managed_hook_node18",
+            "name": "managed hooks on Node 18",
+            "runsOn": "ubuntu-slim",
+            "timeoutMinutes": 5,
+            "permissions": null,
+            "if": "!cancelled() && needs.code_paths.result == 'success' && needs.code_paths.outputs.managed_hook_node18 == 'true' && needs.preflight.result == 'success'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "package",
+            "name": "package",
+            "runsOn": "ubuntu-24.04",
+            "timeoutMinutes": 90,
+            "permissions": null,
+            "if": "needs.code_paths.outputs.package == 'true'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "package_windows",
+            "name": "package (windows)",
+            "runsOn": "windows-2022",
+            "timeoutMinutes": 30,
+            "permissions": null,
+            "if": "needs.code_paths.outputs.package_windows == 'true'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "e2e",
+            "name": "e2e",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read"
+            },
+            "if": "!cancelled() && needs.code_paths.result == 'success' && needs.code_paths.outputs.e2e_should_run == 'true' && (\n  needs.preflight.result == 'success' ||\n  (\n    needs.preflight.result == 'skipped' &&\n    needs.code_paths.outputs.static_analysis == 'false' &&\n    needs.code_paths.outputs.typecheck == 'false'\n  )\n)",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "layout_oracle",
+            "name": "layout oracle",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read"
+            },
+            "if": "!cancelled() && needs.code_paths.result == 'success' && needs.code_paths.outputs.layout_oracle == 'true'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "terminal_ime_native",
+            "name": "real IME",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read"
+            },
+            "if": "needs.code_paths.outputs.native_ime_source_changed == 'true'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "windows_wsl",
+            "name": "real WSL terminal",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read"
+            },
+            "if": "needs.code_paths.outputs.wsl_source_changed == 'true'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "dependency_isolation",
+            "name": "dependency isolation under the global virtual store",
+            "runsOn": "ubuntu-24.04",
+            "timeoutMinutes": 30,
+            "permissions": null,
+            "if": "!cancelled() && needs.code_paths.result == 'success' && needs.code_paths.outputs.dependency_isolation == 'true'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "verify",
+            "name": "PR checks passed",
+            "runsOn": "ubuntu-slim",
+            "timeoutMinutes": 5,
+            "permissions": null,
+            "if": "${{ !cancelled() && github.event.pull_request.draft != true }}",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/preflight-benchmark.yml",
+      "mode": "100644",
+      "blob": "be9db927a417298c17335d6a303343146f46925a",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request", "workflow_dispatch"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "preflight-comparison-${{ github.event.pull_request.number || github.ref }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "compilers",
+            "name": "compilers",
+            "runsOn": "blacksmith-8vcpu-ubuntu-2404-arm",
+            "timeoutMinutes": 25,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "static-analysis",
+            "name": "static-analysis",
+            "runsOn": "ubuntu-24.04-arm",
+            "timeoutMinutes": 25,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "compatibility-imports",
+            "name": "compatibility-imports",
+            "runsOn": "ubuntu-24.04-arm",
+            "timeoutMinutes": 10,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "localization-extraction",
+            "name": "localization-extraction",
+            "runsOn": "ubuntu-24.04-arm",
+            "timeoutMinutes": 12,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/preflight-cli-platforms.yml",
+      "mode": "100644",
+      "blob": "2f77f2690920955d47fdd90ecfe4679b798245e9",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request", "workflow_dispatch"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "preflight-cli-${{ github.event.pull_request.number || github.run_id }}",
+          "cancelInProgress": "${{ github.event_name == 'pull_request' }}"
+        },
+        "jobs": [
+          {
+            "id": "preflight",
+            "name": "Preflight CLI (${{ matrix.os }})",
+            "runsOn": "${{ matrix.os }}",
+            "timeoutMinutes": 20,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/preflight-critical-path-benchmark.yml",
+      "mode": "100644",
+      "blob": "c6e8eb44b4adcfb43b6dd18890c34f0e3ebe5e96",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request", "workflow_dispatch"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "preflight-critical-path-${{ github.event.pull_request.number || github.ref }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "compare",
+            "name": "compare",
+            "runsOn": "ubuntu-24.04-arm",
+            "timeoutMinutes": 20,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/pullfrog.yml",
+      "mode": "100644",
+      "blob": "1520d890920fe6de162e6ccbeaab63e99fb5ca86",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": {
+          "group": "${{ inputs.pull_request_number && format('pullfrog-pr-{0}', inputs.pull_request_number) || format('pullfrog-run-{0}', github.run_id) }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "review_scope",
+            "name": "review_scope",
+            "runsOn": "ubuntu-slim",
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read",
+              "pull-requests": "read",
+              "actions": "write"
+            },
+            "if": "vars.PULLFROG_PAUSED != 'true'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "pullfrog",
+            "name": "pullfrog",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": null,
+            "permissions": {
+              "id-token": "write",
+              "contents": "read",
+              "pull-requests": "read"
+            },
+            "if": "needs.review_scope.outputs.current == 'true'",
+            "continueOnError": null,
+            "usesSecrets": true
+          }
+        ],
+        "usesSecrets": true
+      }
+    },
+    {
+      "path": ".github/workflows/qualified-orcad-template.yml",
+      "mode": "100644",
+      "blob": "6da722eee929ec5a19f1c348890819f7e9fa9a37",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_call"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": null,
+        "jobs": [
+          {
+            "id": "cache",
+            "name": "cache",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": 10,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "qualify",
+            "name": "qualify",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read",
+              "actions": "read"
+            },
+            "if": "needs.cache.outputs.hit != 'true'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "save",
+            "name": "save",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": 10,
+            "permissions": null,
+            "if": "needs.qualify.result == 'success'",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/readme-downloads-badge.yml",
+      "mode": "100644",
+      "blob": "11d128e28fa8859aec4db7be46079849ac856e88",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_dispatch", "schedule", "release"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": {
+          "group": "readme-downloads-badge",
+          "cancelInProgress": false
+        },
+        "jobs": [
+          {
+            "id": "update",
+            "name": "update",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "github.repository == 'stablyai/orca'",
+            "continueOnError": null,
+            "usesSecrets": true
+          }
+        ],
+        "usesSecrets": true
+      }
+    },
+    {
+      "path": ".github/workflows/release-cut.yml",
+      "mode": "100644",
+      "blob": "57b0316ca8862893a9d18571ebd649c284e786d5",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": {
+          "group": "release-cut",
+          "cancelInProgress": false
+        },
+        "jobs": [
+          {
+            "id": "cut",
+            "name": "cut",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": 15,
+            "permissions": {
+              "contents": "write"
+            },
+            "if": "github.repository == 'stablyai/orca'",
+            "continueOnError": null,
+            "usesSecrets": true
+          },
+          {
+            "id": "create-release",
+            "name": "create-release",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "write"
+            },
+            "if": "needs.cut.outputs.should_release == 'true'",
+            "continueOnError": null,
+            "usesSecrets": true
+          },
+          {
+            "id": "dependency-security",
+            "name": "dependency-security",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "needs.cut.outputs.should_release == 'true' && !contains(needs.cut.outputs.tag, '-')",
+            "continueOnError": null,
+            "usesSecrets": true
+          },
+          {
+            "id": "terminal-rendering-golden",
+            "name": "golden e2e ${{ matrix.platform }}",
+            "runsOn": "${{ matrix.os }}",
+            "timeoutMinutes": 30,
+            "permissions": null,
+            "if": "needs.cut.outputs.should_release == 'true'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "skill-sharing-release-gate",
+            "name": "skill sharing release gate ${{ matrix.platform }}",
+            "runsOn": "${{ matrix.os }}",
+            "timeoutMinutes": 20,
+            "permissions": null,
+            "if": "needs.cut.outputs.should_release == 'true'",
+            "continueOnError": "${{ matrix.platform == 'windows' }}",
+            "usesSecrets": false
+          },
+          {
+            "id": "skill-sharing-linux-floor-release-gate",
+            "name": "skill sharing release gate linux-glibc-2.31",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": 20,
+            "permissions": null,
+            "if": "needs.cut.outputs.should_release == 'true'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "terminal-rendering-release-evidence",
+            "name": "terminal rendering release evidence ${{ matrix.platform }}",
+            "runsOn": "${{ matrix.os }}",
+            "timeoutMinutes": 35,
+            "permissions": null,
+            "if": "needs.cut.outputs.should_release == 'true'",
+            "continueOnError": true,
+            "usesSecrets": false
+          },
+          {
+            "id": "orcad-template",
+            "name": "orcad-template",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read",
+              "actions": "read"
+            },
+            "if": "needs.cut.outputs.should_release == 'true' && needs.cut.outputs.ships_orcad_template == 'true'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "release-preflight",
+            "name": "release-preflight",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read"
+            },
+            "if": "always() && needs.cut.outputs.should_release == 'true' && needs.terminal-rendering-golden.result == 'success' && needs.skill-sharing-release-gate.result == 'success' && needs.skill-sharing-linux-floor-release-gate.result == 'success'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "release-javascript",
+            "name": "release-javascript",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read"
+            },
+            "if": "needs.cut.outputs.should_release == 'true'",
+            "continueOnError": null,
+            "usesSecrets": true
+          },
+          {
+            "id": "build",
+            "name": "build",
+            "runsOn": "${{ matrix.os }}",
+            "timeoutMinutes": 360,
+            "permissions": {
+              "actions": "read",
+              "contents": "write"
+            },
+            "if": "!cancelled() && needs.cut.result == 'success' && needs.cut.outputs.should_release == 'true' && needs.create-release.result == 'success' && needs.release-preflight.result == 'success' && needs.release-javascript.result == 'success' && needs.build-mac.result == 'success' && (needs.orcad-template.result == 'success' ||\n  (needs.orcad-template.result == 'skipped' && needs.cut.outputs.ships_orcad_template == 'false'))",
+            "continueOnError": null,
+            "usesSecrets": true
+          },
+          {
+            "id": "build-mac",
+            "name": "build-mac",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": null,
+            "permissions": {
+              "actions": "write",
+              "contents": "read"
+            },
+            "if": "!cancelled() && needs.cut.result == 'success' && needs.cut.outputs.should_release == 'true' && needs.create-release.result == 'success' && needs.release-preflight.result == 'success' && needs.release-javascript.result == 'success' && (needs.orcad-template.result == 'success' ||\n  (needs.orcad-template.result == 'skipped' && needs.cut.outputs.ships_orcad_template == 'false'))",
+            "continueOnError": null,
+            "usesSecrets": true
+          },
+          {
+            "id": "verify-mac-build",
+            "name": "verify-mac-build",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": 95,
+            "permissions": {
+              "actions": "read",
+              "contents": "read"
+            },
+            "if": "!cancelled() && needs.cut.result == 'success' && needs.cut.outputs.should_release == 'true' && needs.build-mac.result == 'success'",
+            "continueOnError": null,
+            "usesSecrets": true
+          },
+          {
+            "id": "publish-release",
+            "name": "publish-release",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "write"
+            },
+            "if": "!cancelled() && needs.cut.result == 'success' && needs.build.result == 'success' && needs.build-mac.result == 'success' && needs.verify-mac-build.result == 'success' && needs.skill-sharing-linux-floor-release-gate.result == 'success' && needs.skill-sharing-release-gate.result == 'success' && needs.terminal-rendering-golden.result == 'success'",
+            "continueOnError": null,
+            "usesSecrets": true
+          },
+          {
+            "id": "post-release-e2e",
+            "name": "post-release-e2e",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": null,
+            "permissions": {
+              "actions": "write"
+            },
+            "if": "${{ !cancelled() && needs.publish-release.result == 'success' && needs.cut.outputs.tag != '' }}",
+            "continueOnError": null,
+            "usesSecrets": true
+          },
+          {
+            "id": "docs-production-dispatch",
+            "name": "docs-production-dispatch",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": null,
+            "permissions": {
+              "actions": "write"
+            },
+            "if": "${{ !cancelled() && needs.publish-release.result == 'success' && needs.cut.outputs.tag != '' }}",
+            "continueOnError": null,
+            "usesSecrets": true
+          },
+          {
+            "id": "homebrew-bump-published-rc-draft",
+            "name": "homebrew-bump-published-rc-draft",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "${{ needs.cut.outputs.latest_published_rc_tag != '' }}",
+            "continueOnError": null,
+            "usesSecrets": true
+          },
+          {
+            "id": "homebrew-bump",
+            "name": "homebrew-bump",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "${{ !cancelled() && needs.publish-release.result == 'success' && needs.cut.outputs.tag != '' && startsWith(needs.cut.outputs.tag, 'v') }}",
+            "continueOnError": null,
+            "usesSecrets": true
+          }
+        ],
+        "usesSecrets": true
+      }
+    },
+    {
+      "path": ".github/workflows/release-javascript-benchmark.yml",
+      "mode": "100644",
+      "blob": "b82ba4046d180a1e08cb6c2953266036c790f9a8",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request", "workflow_dispatch"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "release-javascript-comparison-${{ github.event.pull_request.number || github.ref }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "bundle",
+            "name": "bundle",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": true
+          },
+          {
+            "id": "measure",
+            "name": "${{ matrix.mode }} ${{ matrix.host.platform }} ${{ matrix.host.arch }}",
+            "runsOn": "${{ matrix.host.os }}",
+            "timeoutMinutes": 30,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "comparison",
+            "name": "comparison",
+            "runsOn": "ubuntu-slim",
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read",
+              "actions": "read"
+            },
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/release-javascript.yml",
+      "mode": "100644",
+      "blob": "200bec42481b01c0678f373bb395fcc4cbb99579",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_call"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": null,
+        "jobs": [
+          {
+            "id": "bundle",
+            "name": "bundle",
+            "runsOn": "${{ inputs.runner }}",
+            "timeoutMinutes": 20,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": true
+          }
+        ],
+        "usesSecrets": true
+      }
+    },
+    {
+      "path": ".github/workflows/release-mac-build.yml",
+      "mode": "100644",
+      "blob": "b6a752f61771feb9715143b1d1978f8addfa115c",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": {
+          "group": "release-mac-build-${{ inputs.tag }}${{ inputs.qualification_only && '-qualification' || '' }}",
+          "cancelInProgress": false
+        },
+        "jobs": [
+          {
+            "id": "qualification-template",
+            "name": "qualification-template",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read",
+              "actions": "read"
+            },
+            "if": "inputs.qualification_only",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "build-mac",
+            "name": "build-mac",
+            "runsOn": "blacksmith-6vcpu-macos-15",
+            "timeoutMinutes": 60,
+            "permissions": {
+              "actions": "read",
+              "contents": "write"
+            },
+            "if": "${{ !cancelled() && (!inputs.qualification_only || needs.qualification-template.result == 'success') && github.repository == 'stablyai/orca' }}",
+            "continueOnError": null,
+            "usesSecrets": true
+          }
+        ],
+        "usesSecrets": true
+      }
+    },
+    {
+      "path": ".github/workflows/release-policy.yml",
+      "mode": "100644",
+      "blob": "bc6bb8136e2414c65efb4443757af6e7d12cf833",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["release"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": {
+          "group": "release-policy",
+          "cancelInProgress": false
+        },
+        "jobs": [
+          {
+            "id": "enforce",
+            "name": "enforce",
+            "runsOn": "ubuntu-24.04",
+            "timeoutMinutes": 5,
+            "permissions": null,
+            "if": "github.repository == 'stablyai/orca'",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/release-ref-validation.yml",
+      "mode": "100644",
+      "blob": "42a55772e53c809001ed4c9c45abca6ea1520731",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request", "workflow_dispatch"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "release-ref-validation-${{ github.event.pull_request.number || github.ref }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "validate",
+            "name": "validate",
+            "runsOn": "${{ matrix.os }}",
+            "timeoutMinutes": 10,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/ssh-hostile-hosts.yml",
+      "mode": "100644",
+      "blob": "10905dd86abda4c233a50071cce4d8f454064f03",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request", "workflow_dispatch"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "ssh-hostile-hosts-${{ github.event.pull_request.number || github.ref }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "glibc_slot",
+            "name": "glibc_slot",
+            "runsOn": "ubuntu-22.04",
+            "timeoutMinutes": 25,
+            "permissions": null,
+            "if": "${{ github.event_name != 'pull_request' || github.event.pull_request.draft != true }}",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "musl_slot",
+            "name": "musl_slot",
+            "runsOn": "ubuntu-22.04",
+            "timeoutMinutes": 25,
+            "permissions": null,
+            "if": "${{ github.event_name != 'pull_request' || github.event.pull_request.draft != true }}",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "glibc217_slot",
+            "name": "glibc217_slot",
+            "runsOn": "ubuntu-22.04",
+            "timeoutMinutes": 25,
+            "permissions": null,
+            "if": "${{ github.event_name != 'pull_request' || github.event.pull_request.draft != true }}",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "hosts",
+            "name": "hosts",
+            "runsOn": "ubuntu-24.04",
+            "timeoutMinutes": 60,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "macos_hosts",
+            "name": "macos_hosts",
+            "runsOn": "${{ matrix.os }}",
+            "timeoutMinutes": 40,
+            "permissions": null,
+            "if": "${{ github.event_name != 'pull_request' || github.event.pull_request.draft != true }}",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/ssh-windows-hosts.yml",
+      "mode": "100644",
+      "blob": "7e4b65a9ec57f5f3a2d08f761a0b931700e83e14",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request", "workflow_dispatch"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "ssh-windows-hosts-${{ github.event.pull_request.number || github.ref }}${{ github.event_name == 'workflow_dispatch' && inputs.arm_inbox_only && format('-{0}', inputs.preparation_mode || 'overlap') || '' }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "mobile_web_bundle",
+            "name": "mobile_web_bundle",
+            "runsOn": "ubuntu-24.04",
+            "timeoutMinutes": 15,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "hosts",
+            "name": "hosts",
+            "runsOn": "${{ matrix.runner }}",
+            "timeoutMinutes": "${{ contains(github.event.inputs.cells || '', 'orcad-cli') && 160 || 75 }}",
+            "permissions": null,
+            "if": "${{ !cancelled() && needs.mobile_web_bundle.result == 'success' && (github.event_name != 'pull_request' || github.event.pull_request.draft != true) }}",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/terminal-ime-e2e.yml",
+      "mode": "100644",
+      "blob": "58bc021688a22ececd60312b63869305415e474d",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_call", "workflow_dispatch", "schedule"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": null,
+        "jobs": [
+          {
+            "id": "linux-x11",
+            "name": "Linux X11 terminal IME",
+            "runsOn": "ubuntu-22.04",
+            "timeoutMinutes": 25,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "linux-wayland",
+            "name": "Linux Wayland Hangul terminating digit",
+            "runsOn": "ubuntu-22.04",
+            "timeoutMinutes": 25,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/terminal-perf.yml",
+      "mode": "100644",
+      "blob": "6d46bc984e33a7c619b2d0f28a7b0330296f6985",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": null,
+        "jobs": [
+          {
+            "id": "terminal-perf",
+            "name": "terminal scale perf",
+            "runsOn": "ubuntu-24.04",
+            "timeoutMinutes": 45,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/unit-module-cache-benchmark.yml",
+      "mode": "100644",
+      "blob": "58f3e3d4040eb0198d82c1796d33517a5040950d",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": {
+          "group": "unit-module-cache-comparison-${{ github.ref }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "baseline",
+            "name": "baseline",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "producer",
+            "name": "producer",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "warm",
+            "name": "warm",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/unit-module-cache.yml",
+      "mode": "100644",
+      "blob": "82cbd107017caedd35509eacd6c00d4380849b16",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": {
+          "group": "unit-module-cache-${{ github.ref }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "unit_plan",
+            "name": "unit_plan",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "github.ref == 'refs/heads/main'",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "test",
+            "name": "test",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/unit-plan.yml",
+      "mode": "100644",
+      "blob": "f65b79e2c23fb87cb188e435559dee3ef7bcd97f",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_call"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": null,
+        "jobs": [
+          {
+            "id": "plan",
+            "name": "plan",
+            "runsOn": "ubuntu-24.04",
+            "timeoutMinutes": 5,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/unit-selection-evidence.yml",
+      "mode": "100644",
+      "blob": "8f69d05dc2ff36ef8a7f15c55ac1b6330801c9b0",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_call"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": null,
+        "jobs": [
+          {
+            "id": "selection_evidence",
+            "name": "selection_evidence",
+            "runsOn": "ubuntu-slim",
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": "${{ !cancelled() }}",
+            "continueOnError": true,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/unit-tests.yml",
+      "mode": "100644",
+      "blob": "e2121b3775ddef3a394588618802e64c3c0aa1aa",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_call"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": null,
+        "jobs": [
+          {
+            "id": "test",
+            "name": "${{ inputs.artifact_prefix != 'unit' && format('{0} ', inputs.artifact_prefix) || '' }}tests node ${{ matrix.node }} ${{ matrix.shard.index }}/${{ matrix.shard.count }}",
+            "runsOn": "${{ inputs.runner }}",
+            "timeoutMinutes": 60,
+            "permissions": null,
+            "if": "inputs.run_shards",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "relay_integration",
+            "name": "relay integration node ${{ matrix.node }}",
+            "runsOn": "ubuntu-24.04",
+            "timeoutMinutes": 60,
+            "permissions": null,
+            "if": "inputs.run_relay_integration",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/win-crash-survival-e2e.yml",
+      "mode": "100644",
+      "blob": "a18a00c64894e97f16f5c2ad2afdc6b40acbcc27",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": {
+          "group": "win-crash-survival-e2e-${{ github.event.pull_request.number || github.ref }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "crash-survival",
+            "name": "crash-survival (packaged build)",
+            "runsOn": "windows-2022",
+            "timeoutMinutes": 50,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/win-orcad-serve-switch-e2e.yml",
+      "mode": "100644",
+      "blob": "2ece63d61e7297d4e512b1e153064047d92c7e96",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request", "workflow_dispatch"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "win-orcad-serve-switch-e2e-${{ github.event.pull_request.number || github.ref }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "serve-switch",
+            "name": "packaged Windows Electron/orcad serve switch (D7)",
+            "runsOn": "windows-2022",
+            "timeoutMinutes": 75,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/win-update-e2e.yml",
+      "mode": "100644",
+      "blob": "d06521211470a07e28b64c4ff3b13b0583d0f51c",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["push", "workflow_dispatch"],
+        "hasPathsKey": true,
+        "pullRequestTypes": null,
+        "pushBranches": ["Jinwoo-H/windows-update-survival"],
+        "concurrency": {
+          "group": "win-update-e2e-${{ github.ref }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "update-e2e",
+            "name": "update ${{ inputs.from_tag || 'v1.4.124-rc.8' }} -> ${{ inputs.to_tag || 'v1.4.124-rc.9' }} (${{ inputs.expect || 'cold-restore' }})",
+            "runsOn": "windows-2022",
+            "timeoutMinutes": 30,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": true
+          }
+        ],
+        "usesSecrets": true
+      }
+    },
+    {
+      "path": ".github/workflows/win-update-survival-e2e.yml",
+      "mode": "100644",
+      "blob": "eab49d27f4736fd73cd6132d843d5e6324ea6d96",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["push", "workflow_dispatch"],
+        "hasPathsKey": true,
+        "pullRequestTypes": null,
+        "pushBranches": ["Jinwoo-H/windows-update-survival"],
+        "concurrency": {
+          "group": "win-update-survival-e2e-${{ github.ref }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "survival",
+            "name": "update ${{ inputs.from_release || 'branch' }} to branch (${{ inputs.expect || 'survival' }}, policy=${{ inputs.policy || 'inherited' }})",
+            "runsOn": "windows-2022",
+            "timeoutMinutes": 50,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": true
+          }
+        ],
+        "usesSecrets": true
+      }
+    },
+    {
+      "path": ".github/workflows/windows-native-preparation-benchmark.yml",
+      "mode": "100644",
+      "blob": "8b98ae9f737e0e1a3fe28f1b78b79e1739b9cb6a",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": {
+          "group": "windows-native-preparation-comparison-${{ github.ref }}",
+          "cancelInProgress": false
+        },
+        "jobs": [
+          {
+            "id": "compare",
+            "name": "Native preparation comparison (${{ matrix.os }})",
+            "runsOn": "${{ matrix.os }}",
+            "timeoutMinutes": 60,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/windows-signing-rehearsal.yml",
+      "mode": "100644",
+      "blob": "86a553fc4957502182889f1fb1967555bc1ebe43",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": null,
+        "jobs": [
+          {
+            "id": "orcad-template",
+            "name": "orcad-template",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read",
+              "actions": "read"
+            },
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "rehearse",
+            "name": "rehearse",
+            "runsOn": "windows-2022",
+            "timeoutMinutes": 360,
+            "permissions": {
+              "actions": "read",
+              "contents": "read"
+            },
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": true
+          }
+        ],
+        "usesSecrets": true
+      }
+    },
+    {
+      "path": ".github/workflows/windows-terminal-restart-e2e.yml",
+      "mode": "100644",
+      "blob": "aca145111e39e0a7fe53907c631e61d138b63f76",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": {
+          "group": "windows-terminal-restart-e2e-${{ github.event.pull_request.number || github.ref }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "windows-terminal-restart",
+            "name": "Windows terminal restart regressions",
+            "runsOn": "windows-2022",
+            "timeoutMinutes": 30,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/windows-typecheck-parity.yml",
+      "mode": "100644",
+      "blob": "c007455460c5277687514139b0064792cfefb143",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request", "workflow_dispatch"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "windows-typecheck-parity-${{ github.event.pull_request.number || github.ref }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "parity",
+            "name": "Windows compiler diagnostics and file selection",
+            "runsOn": "windows-2025",
+            "timeoutMinutes": 40,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/windows-wsl-e2e.yml",
+      "mode": "100644",
+      "blob": "80463909616f4ed55747033f128377894559754a",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_dispatch", "workflow_call"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": {
+          "group": "windows-wsl-e2e-${{ github.event.pull_request.number || github.ref }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "wsl-terminal",
+            "name": "wsl-terminal",
+            "runsOn": "windows-2022",
+            "timeoutMinutes": 50,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/wsl-orcad-e2e-frozen-runner-retry.yml",
+      "mode": "100644",
+      "blob": "601e6de5f853b8f497c8b8435b3bddcc38e07260",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_run"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": null,
+        "jobs": [
+          {
+            "id": "retry",
+            "name": "retry",
+            "runsOn": "ubuntu-22.04",
+            "timeoutMinutes": 5,
+            "permissions": {
+              "actions": "write",
+              "checks": "read"
+            },
+            "if": "github.event.workflow_run.path == '.github/workflows/wsl-orcad-e2e.yml' && github.event.workflow_run.run_attempt == 1 && github.event.workflow_run.conclusion != 'success'",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/wsl-orcad-e2e.yml",
+      "mode": "100644",
+      "blob": "5e434fa181affffc39998035b9e44f357a8e2f7f",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request", "workflow_dispatch", "schedule"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "wsl-orcad-e2e-${{ github.event.pull_request.number || github.ref }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "template",
+            "name": "Build the linux-x64-glibc orcad template",
+            "runsOn": "ubuntu-24.04",
+            "timeoutMinutes": 20,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "container-rootfs",
+            "name": "Export ${{ matrix.family }} rootfs",
+            "runsOn": "ubuntu-24.04",
+            "timeoutMinutes": 10,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "wsl2",
+            "name": "WSL2 distro (${{ matrix.family }})",
+            "runsOn": "windows-2025",
+            "timeoutMinutes": 40,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/zcode-account-contract.yml",
+      "mode": "100644",
+      "blob": "c48cbc4c07bcbcf5baca3df529ca198151b0b478",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["workflow_dispatch"],
+        "hasPathsKey": false,
+        "pullRequestTypes": null,
+        "pushBranches": null,
+        "concurrency": {
+          "group": "zcode-account-contract-${{ github.event.pull_request.number || github.ref }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "account-contract",
+            "name": "account-contract",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": null,
+            "if": null,
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/zcode-credential-contract.yml",
+      "mode": "100644",
+      "blob": "9e66cef141ef46c2e3608eeb899b7d54318edae4",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request", "workflow_dispatch", "workflow_call"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "coding-plan-contract-${{ github.event.pull_request.number || github.ref }}-${{ inputs.contract || 'credentials' }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "credential-files",
+            "name": "ZCode credentials (${{ matrix.os }})",
+            "runsOn": "${{ matrix.os }}",
+            "timeoutMinutes": 20,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
+      "path": ".github/workflows/zcode-transcript-contract.yml",
+      "mode": "100644",
+      "blob": "b9c19f9c7021c87490f8c51306a33f0321aa3c4d",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["pull_request", "workflow_dispatch"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": null,
+        "concurrency": {
+          "group": "zcode-transcript-contract-${{ github.event.pull_request.number || github.ref }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "transcript-readers",
+            "name": "transcript-readers",
+            "runsOn": "${{ matrix.os }}",
+            "timeoutMinutes": 20,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    }
+  ]
+}
