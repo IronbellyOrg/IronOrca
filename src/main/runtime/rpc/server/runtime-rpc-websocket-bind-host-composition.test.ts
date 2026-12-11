@@ -30,7 +30,14 @@ const composition = vi.hoisted(() => ({
 }))
 // Exercise the actual Electron constructor composition with real RPC/lifecycle/transport;
 // only unrelated desktop startup services and Electron filesystem locations are replaced.
-vi.mock('electron', () => ({ app: { getPath: () => composition.userDataPath } }))
+// installRuntimeRpc reads app.getAppPath() for the web client root and app.isPackaged for the dev port.
+vi.mock('electron', () => ({
+  app: {
+    getPath: () => composition.userDataPath,
+    getAppPath: () => '/fixture/app',
+    isPackaged: true
+  }
+}))
 vi.mock('@electron-toolkit/utils', () => ({ is: { dev: false } }))
 vi.mock('../../../persistence/loading-store/user-data-path', async (importOriginal) => ({
   ...(await importOriginal<typeof UserDataPathModule>()),

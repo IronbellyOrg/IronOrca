@@ -98,7 +98,10 @@ describe('MobilePane pending pairing grants', () => {
           listDevices: mocks.listDevices,
           listNetworkInterfaces: vi.fn().mockResolvedValue({ interfaces: [] }),
           revokeDevice: mocks.revokeDevice,
-          onDevicesChanged: () => () => {}
+          onDevicesChanged: () => () => {},
+          // useMobileRelayMintRecovery subscribes to the relay status whenever the pane is mounted.
+          onRelayStatusChanged: () => () => {},
+          getRelayStatus: vi.fn().mockResolvedValue({ status: 'offline' })
         },
         ui: { writeClipboardText: vi.fn().mockResolvedValue(undefined) }
       }
