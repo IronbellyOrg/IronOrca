@@ -185,6 +185,7 @@ jobs:
           step typecheck script_run "$(cmd_name typecheck)"
           # tests: every behavior's tests.survival with the vitest JSON reporter. Each id is reported as passed, failed or
           # missing, and the step fails unless every id passed. A failing test makes the runner exit non-zero; that is data.
+          # proof-guard: run-tests begin
           run_tests() {
             local -a files
             mapfile -t files < <(jq -r '[.behaviors[].tests.survival[]?] | map(sub("::.*$"; "")) | unique[]' "$m")
@@ -198,6 +199,7 @@ jobs:
               | $man[0].behaviors[] | .id as $b | .tests.survival[]? as $t | {behavior: $b, id: $t, status: ($st[$t] // "missing")}' > "$proof/tests.jsonl" || return 1
             ! grep -qv '"status":"passed"' "$proof/tests.jsonl"
           }
+          # proof-guard: run-tests end
           step tests run_tests
           # hunk-coverage: the lines our fork commits added that the candidate no longer has. The old tip is the first
           # parent of the merge of the pristine tag; the base is the highest stable upstream tag merged into it.
