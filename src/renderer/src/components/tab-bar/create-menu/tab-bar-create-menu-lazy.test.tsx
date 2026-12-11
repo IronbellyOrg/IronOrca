@@ -62,7 +62,9 @@ function seedWorkspace(initialTitle = 'Initial terminal') {
     worktreesByRepo: { [TEST_REPO.id]: [worktree] },
     settings: {
       ...getDefaultSettings('/synthetic'),
-      nativeChatProviders: {}
+      nativeChatProviders: {},
+      // aidev02: our default disables aug; the store drops the detection seeded below when the disabled list changes, and this stub never publishes it again.
+      disabledTuiAgents: []
     },
     activeWorktreeId: worktree.id,
     activeGroupIdByWorktree: { [worktree.id]: groupId },
