@@ -222,18 +222,27 @@ jobs:
           # count_unexplained <manifest> <hunk-coverage.md>: prints the number of missing lines in files the manifest does not explain.
           # A file is explained when a behavior owns it (files[] or rows[]), or when retired[] lists its old path with a reason and one of:
           # a replacement path (the file moved), covered_by (a non-empty list of test ids that are all in some behavior's tests.survival),
-          # or owner_decision (text that starts with a recorded owner decision of the plan: the nested worker depth change of 6 Dec 2026 or
-          # O-23 of 10 Dec 2026, for hunks that have no test by design). The list is in the jq program below, in Coder main, never in the
-          # candidate: a new decision is a reviewed change of this file.
+          # or owner_decision (text that starts with a recorded owner decision of the plan, for a path that decision removed on purpose and that has
+          # no test by design). The recorded decisions and the exact paths each one covers are in the jq program below, in Coder main, never in
+          # the candidate: a new decision or path is a reviewed change of this file. The same text on any other path explains nothing.
           # Any other retired entry explains nothing. The fork guard files that the port regenerates or owns, .aidev02/ and this workflow are skipped.
           count_unexplained() {
             local manifest=$1 report=$2 owned path count total=0
-            owned=$(jq -r '[.behaviors[].tests.survival[]?] as $ids
+            owned=$(jq -r 'def recorded: [
+                  {text: "^Owner decision of 6 Dec 2026: the nested worker depth", paths: [
+                    "src/main/persistence/applying-settings/persistence-nested-worker-depth-default.test.ts", "src/shared/nested-worker-depth.test.ts",
+                    "src/shared/nested-worker-depth.ts", "src/main/runtime/orchestration/db/dispatch-depth.test.ts", "src/shared/default-global-settings.ts",
+                    "src/main/persistence/loading-store/prepare-loaded-profile-settings.ts", "src/shared/global-settings-types.ts",
+                    "src/main/runtime/structured-chat-dispatch-worker.test.ts", "src/renderer/src/components/settings/OrchestrationPane.test.tsx"]},
+                  {text: "^Owner decision O-23 of 10 Dec 2026: ", paths: [".github/workflows/ci-closed-pr-caches.yml"]}];
+                def decided($r): ($r.owner_decision | type) == "string"
+                  and any(recorded[]; . as $d | ($r.owner_decision | test($d.text)) and any($d.paths[]; . == $r.old_path));
+                [.behaviors[].tests.survival[]?] as $ids
               | [.behaviors[].files[]?, .rows[]?.path,
                  (.retired[]? | select((.old_path | type) == "string" and (.reason | type) == "string" and (.reason | length) > 0
                      and (((.replacement | type) == "string" and (.replacement | length) > 0)
                           or ((.covered_by | type) == "array" and (.covered_by | length) > 0 and all(.covered_by[]; . as $t | $ids | any(. == $t)))
-                          or ((.owner_decision | type) == "string" and (.owner_decision | test("^Owner decision (of 6 Dec 2026: the nested worker depth|O-23 of 10 Dec 2026: )")))))
+                          or decided(.)))
                   | .old_path)] | unique[]' "$manifest") || return 1
             # "## <path> (<n>/<m> missing)" or "## <path> (FILE ABSENT in port, <n> added lines)": the missing count per file.
             while IFS=$'\t' read -r path count; do
@@ -569,21 +578,27 @@ jobs:
           done
           # A spec that passes on pristine and does not pass on the candidate (failed, skipped or absent) fails the proof; compared is how many pristine passes there were to compare.
           # proof-guard: e2e-compare begin
-          # e2e_compare <candidate dir> <pristine dir>: prints "<tests that pass on pristine and not on the candidate> <tests that passed on pristine>".
+          # e2e_compare <candidate dir> <pristine dir> <spec file>...: prints "<tests that pass on pristine and not on the candidate> <tests that passed on pristine>
+          # <listed specs with no passing test on pristine>". A spec the report omits on both trees must not read as covered.
+          # shortcut: a spec is matched to the report by its file name (the report names it relative to the Playwright test folder); upgrade if two listed specs share a name.
           e2e_compare() {
-            python3 - "$1" "$2" <<'PY'
-          import runpy, sys
+            python3 - "$@" <<'PY'
+          import os, runpy, sys
           load = runpy.run_path('.aidev02/proof/e2e-results.py')['load']
           cand, pris = load([sys.argv[1]]), load([sys.argv[2]])
           bad = [k for k, v in pris.items() if v == 'passed' and cand.get(k, 'missing') != 'passed']
-          print(len(bad), sum(1 for v in pris.values() if v == 'passed'))
+          passed_files = {os.path.basename(k[0]) for k, v in pris.items() if v == 'passed'}
+          unaccounted = [s for s in sys.argv[3:] if os.path.basename(s) not in passed_files]
+          print(len(bad), sum(1 for v in pris.values() if v == 'passed'), len(unaccounted))
           for k in sorted(bad)[:50]:
               print(f'candidate-only failure: {k[0]} :: {k[1]} [{k[2]}]', file=sys.stderr)
+          for s in unaccounted:
+              print(f'no passing test on pristine for the listed spec: {s}', file=sys.stderr)
           PY
           }
           # proof-guard: e2e-compare end
-          bad='' compared=''
-          read -r bad compared < <(e2e_compare "$ev/e2e/candidate" "$ev/e2e/pristine") || true
+          bad='' compared='' unaccounted=''
+          read -r bad compared unaccounted < <(e2e_compare "$ev/e2e/candidate" "$ev/e2e/pristine" "${specs[@]}") || true
           # proof-guard: need-count begin
           # A count that is empty or not a whole number means the comparison did not run: that fails the step (an empty value must never read as 0).
           need_count() { [[ ${2-} =~ ^[0-9]+$ ]] || { echo "::error::$1 is not a whole number ('${2-}'), so the comparison did not run"; exit 1; }; }
@@ -594,13 +609,15 @@ jobs:
             echo "Specs: ${specs[*]}"
             echo "Tests that passed on pristine, which the candidate is compared with: ${compared:-?}"
             echo "Tests that pass on pristine and not on the candidate: ${bad:-?}"
+            echo "Listed specs with no passing test on pristine: ${unaccounted:-?}"
             echo "A tool, build or report missing on either tree: $e2e_failed"
           } > "$RUNNER_TEMP/proof/e2e-summary.md"
           cat "$RUNNER_TEMP/proof/e2e-summary.md" >> "$GITHUB_STEP_SUMMARY"
           need_count bad "$bad"
           need_count compared "$compared"
-          # Nothing passed on pristine means there was nothing to compare: that is not a pass.
-          [[ $e2e_failed -eq 0 && $bad -eq 0 && $compared -gt 0 ]]
+          need_count unaccounted "$unaccounted"
+          # Nothing passed on pristine means there was nothing to compare, and a listed spec that has no passing test on pristine is claimed coverage nothing proves: neither is a pass.
+          [[ $e2e_failed -eq 0 && $bad -eq 0 && $compared -gt 0 && $unaccounted -eq 0 ]]
       - name: Upload the end-to-end summary
         if: always()
         uses: actions/upload-artifact@v7
