@@ -170,12 +170,15 @@ jobs:
           # script_run <script name> [args...]: the package.json script body with the arguments appended.
           script_run() { local body; body=$(script_body "$1"); shift; bash -c "$body \"\$@\"" proof "$@"; }
           # step <id> <command...>: run it, keep going, record the exit status and the seconds.
+          # proof-guard: step begin
+          # GitHub runs this block with bash -e: a bare "$@"; rc=$? would end the whole step at the first failure, so no failure was ever recorded. The run still ends red through the verdict line below.
           step() {
             local id=$1 t0=$SECONDS rc
             shift
-            "$@"; rc=$?
+            "$@" && rc=0 || rc=$?
             jq -c -n --arg id "$id" --argjson rc "$rc" --argjson d "$((SECONDS - t0))" '{id: $id, exit_code: $rc, duration_s: $d}' >> "$proof/steps.jsonl"
           }
+          # proof-guard: step end
           install_rc=0; [[ $INSTALL_OUTCOME == success ]] || install_rc=1
           jq -c -n --argjson rc "$install_rc" '{id: "install", exit_code: $rc, duration_s: 0}' >> "$proof/steps.jsonl"
           step compile script_run "$(cmd_name compile)"
@@ -192,7 +195,7 @@ jobs:
             jq -c -n --slurpfile rep "$proof/tests.json" --slurpfile man "$m" --arg root "$GITHUB_WORKSPACE" '
               ($rep[0].testResults // [] | map(.name as $n | .assertionResults[]?
                 | {key: (($n | if startswith($root + "/") then ltrimstr($root + "/") else . end) + "::" + .fullName), value: .status}) | from_entries) as $st
-              | $man[0].behaviors[] | .id as $b | .tests.survival[]? as $t | {behavior: $b, id: $t, status: ($st[$t] // "missing")}' > "$proof/tests.jsonl"
+              | $man[0].behaviors[] | .id as $b | .tests.survival[]? as $t | {behavior: $b, id: $t, status: ($st[$t] // "missing")}' > "$proof/tests.jsonl" || return 1
             ! grep -qv '"status":"passed"' "$proof/tests.jsonl"
           }
           step tests run_tests
@@ -239,7 +242,9 @@ jobs:
             echo "- survival tests: $(jq '[.tests[] | select(.status == "passed")] | length' "$proof/survival.json") passed of $(jq '.tests | length' "$proof/survival.json")"
             echo "- unexplained hunks: $unexplained"
           } >> "$GITHUB_STEP_SUMMARY"
+          # proof-guard: step-verdict begin
           jq -e '[.steps[].exit_code] | all(. == 0)' "$proof/survival.json" > /dev/null
+          # proof-guard: step-verdict end
       - name: Upload survival.json
         if: always()
         uses: actions/upload-artifact@v7
@@ -406,24 +411,28 @@ jobs:
           # proof-guard: rerun-count end
           mapfile -t cand < <(grep . "$ev/suite-port-only-files.txt" || true)
           if [[ ${#cand[@]} -gt 0 ]]; then
-            rerun "$GITHUB_WORKSPACE" "$ev/rerun-port.json" "${cand[@]}"
-            rerun "$GITHUB_WORKSPACE/pristine" "$ev/rerun-pristine.json" "${cand[@]}"
+            # A re-run that fails again is the data, not an error of this step; rerun_count checks that each report is complete.
+            rerun "$GITHUB_WORKSPACE" "$ev/rerun-port.json" "${cand[@]}" || true
+            rerun "$GITHUB_WORKSPACE/pristine" "$ev/rerun-pristine.json" "${cand[@]}" || true
             fork_only=$(rerun_count "$ev/rerun-port.json" "$ev/rerun-pristine.json" "$GITHUB_WORKSPACE/" "$GITHUB_WORKSPACE/pristine/" "${cand[@]}") || exit 1
           fi
           echo "fork-only failures after the re-run: $fork_only" | tee "$ev/rerun-summary.txt"
           # lint <tree> <label>: every step of the lint script chain separately, the exit status of each. The script is
           # the manifest's commands.lint (the candidate holds the manifest), the same name on both trees.
           lint_script=$(jq -r '.commands.lint // "lint"' .aidev02/ownership.json)
+          # proof-guard: lint begin
+          # A failing lint step is data: the capture must survive bash -e, or the first red step ends the whole step.
           lint() {
-            local tree=$1 label=$2 chain step
+            local tree=$1 label=$2 chain step lrc
             chain=$(jq -r --arg n "$lint_script" '.scripts[$n] // empty' "$tree/package.json")
             : > "$ev/lint-$label.txt"
             while IFS= read -r step; do
               [[ -n $step ]] || continue
-              ( cd "$tree" && env "PATH=$PWD/node_modules/.bin:$PATH" bash -c "$step" > /dev/null 2>&1 )
-              printf '%s\t%s\n' "$step" "$?" >> "$ev/lint-$label.txt"
+              ( cd "$tree" && env "PATH=$PWD/node_modules/.bin:$PATH" bash -c "$step" > /dev/null 2>&1 ) && lrc=0 || lrc=$?
+              printf '%s\t%s\n' "$step" "$lrc" >> "$ev/lint-$label.txt"
             done < <(printf '%s\n' "$chain" | sed 's/ && /\n/g')
           }
+          # proof-guard: lint end
           lint "$GITHUB_WORKSPACE" port
           lint "$GITHUB_WORKSPACE/pristine" pristine
           # The candidate passes every lint step that passes on pristine.
