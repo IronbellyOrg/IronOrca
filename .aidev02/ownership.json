@@ -556,16 +556,7 @@
           "src/renderer/src/components/terminal-pane/snapshots/terminal-shutdown-layout-capture.test.ts::captureTerminalShutdownLayout scrollback byte cap keeps every row of a deep scrollback that fits",
           "src/renderer/src/components/terminal-pane/snapshots/terminal-shutdown-layout-capture.test.ts::captureTerminalShutdownLayout scrollback byte cap keeps every row when a dense tail above deep blank history still fits",
           "src/main/persistence/existing-profile-default-cohorts.test.ts::existing-profile default cohorts keeps an existing Chat UI opt-in eligible when recording its audience",
-          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults leaves the shared (desktop) default directory alone",
-          "src/main/runtime/orchestration/db/schema/v52-fork-upgrade.test.ts::opening a v51-v55 database from main or an earlier sharing build lets origin/main OrchestrationDb open, create, and read dispatches on a DB stamped by this branch",
-          "src/renderer/src/components/tab-bar/create-menu/tab-bar-create-menu-lazy.test.tsx::TabBar lazy create-menu and hidden tab-bar isolation does zero picker-row work while the + menu is closed across title batches and computes rows on open",
-          "src/renderer/src/components/tab-bar/create-menu/aidev02-diagnostic-create-menu.test.tsx::aidev02 diagnostic: which default hides Claude in the + menu variant A shipped fork defaults",
-          "src/renderer/src/components/tab-bar/create-menu/aidev02-diagnostic-create-menu.test.tsx::aidev02 diagnostic: which default hides Claude in the + menu variant B disabledTuiAgents empty (upstream)",
-          "src/renderer/src/components/tab-bar/create-menu/aidev02-diagnostic-create-menu.test.tsx::aidev02 diagnostic: which default hides Claude in the + menu variant C tabAutoGenerateTitle off (upstream)",
-          "src/renderer/src/components/tab-bar/create-menu/aidev02-diagnostic-create-menu.test.tsx::aidev02 diagnostic: which default hides Claude in the + menu variant D experimentalAgentDashboardPopout off (upstream)",
-          "src/renderer/src/components/tab-bar/create-menu/aidev02-diagnostic-create-menu.test.tsx::aidev02 diagnostic: which default hides Claude in the + menu variant E aiVaultSearch absent (upstream)",
-          "src/renderer/src/components/tab-bar/create-menu/aidev02-diagnostic-create-menu.test.tsx::aidev02 diagnostic: which default hides Claude in the + menu variant F experimentalAgentHibernation off (upstream)",
-          "src/renderer/src/components/tab-bar/create-menu/aidev02-diagnostic-create-menu.test.tsx::aidev02 diagnostic: which default hides Claude in the + menu variant G editor, terminal and diff defaults of upstream"
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults leaves the shared (desktop) default directory alone"
         ]
       },
       "title": "Defaults and floating workspace"
@@ -2930,8 +2921,10 @@
       "1087002b262f60174f7d51d1537866d81094be68",
       "22c7c4c94ddcaaf4d8cd55eb8b2660859d509e51",
       "6b8dc2b4c7e9deac99be75e8a075c69737c8995c",
-      "54ad7eaff1fbcb3083a15c6538e650fdbecab1a4"
+      "54ad7eaff1fbcb3083a15c6538e650fdbecab1a4",
+      "a093504abaf4525bdec95f222bb729ac88f0d0f2",
+      "844fc05cec4dc8c09adea5a2b370956ed5f31d3f"
     ],
-    "reason": "Typecheck repairs for the casts of the added tests and for the floating note root fallback: they change test files and one fallback that other behaviors own, and no behavior of its own; fork infrastructure (commits 8f73393f, 32b43e22, d803a768 and d9ffa683): IronOrca issue 2 fork-boundary guard and secret scan, and IronOrca issue 21 fork guard upstream update mode, no application code; upstream release-snapshot commits of v1.4.245 (1c6ac8c3, 4d5547e2 and 95072070): v1.4.245 is not an ancestor of v1.4.295, so these three upstream commits stay in the range of the manifest check although they are upstream code and no fork change; the one-line import repair of the fork guard test config/scripts/ironorca-upstream-proof.test.mjs after upstream moved its module (commit 508462f3, approved by the coordinator orca-updates, 10 Dec 9:45 PM Central); hosted-run fix-ups of the fork tests found by the proof run (commit 1087002b: a mock type in the revoke-label test)"
+    "reason": "Typecheck repairs for the casts of the added tests and for the floating note root fallback: they change test files and one fallback that other behaviors own, and no behavior of its own; fork infrastructure (commits 8f73393f, 32b43e22, d803a768 and d9ffa683): IronOrca issue 2 fork-boundary guard and secret scan, and IronOrca issue 21 fork guard upstream update mode, no application code; upstream release-snapshot commits of v1.4.245 (1c6ac8c3, 4d5547e2 and 95072070): v1.4.245 is not an ancestor of v1.4.295, so these three upstream commits stay in the range of the manifest check although they are upstream code and no fork change; the one-line import repair of the fork guard test config/scripts/ironorca-upstream-proof.test.mjs after upstream moved its module (commit 508462f3, approved by the coordinator orca-updates, 10 Dec 9:45 PM Central); hosted-run fix-ups of the fork tests found by the proof run (commit 1087002b: a mock type in the revoke-label test); the one-line seed of the empty disabled-agent list in upstream tab-bar-create-menu-lazy.test.tsx (commit a093504a): our default disables aug, and a changed disabled list makes the store drop the agent detection that the test seeds in the same write, so the menu opened without agent rows (decision of the coordinator, 11 Dec 2026, option 2), and the removal of the throwaway diagnostic test that found it (commit 844fc05c)"
   }
 }
