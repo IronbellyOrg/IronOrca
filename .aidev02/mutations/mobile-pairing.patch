@@ -1,0 +1,13 @@
+diff --git a/src/main/runtime/runtime-rpc/runtime-rpc-browser-mobile-pairing.ts b/src/main/runtime/runtime-rpc/runtime-rpc-browser-mobile-pairing.ts
+index 7c9990c21a3..1c51b2c5164 100644
+--- a/src/main/runtime/runtime-rpc/runtime-rpc-browser-mobile-pairing.ts
++++ b/src/main/runtime/runtime-rpc/runtime-rpc-browser-mobile-pairing.ts
+@@ -31,7 +31,7 @@ export function browserMobilePairingEndpoint(address: string | undefined): strin
+     return null
+   }
+   const url = new URL(normalized)
+-  if (url.protocol !== 'wss:' || classifyRemotePairingHostname(url.hostname) === 'loopback') {
++  if (url.protocol !== 'wss:' || (classifyRemotePairingHostname(url.hostname) === 'loopback' && false)) {
+     return null
+   }
+   return normalized

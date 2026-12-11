@@ -1,0 +1,13 @@
+diff --git a/src/renderer/src/components/sidebar/create-project-defaults.ts b/src/renderer/src/components/sidebar/create-project-defaults.ts
+index 41d0300d405..5439a9dd1f1 100644
+--- a/src/renderer/src/components/sidebar/create-project-defaults.ts
++++ b/src/renderer/src/components/sidebar/create-project-defaults.ts
+@@ -40,7 +40,7 @@ export function getDefaultCreateProjectParent(homeDir: string): string {
+   if (!trimmedHomeDir) {
+     return ''
+   }
+-  return joinCreateProjectPath(trimmedHomeDir, 'workspaces')
++  return joinCreateProjectPath(joinCreateProjectPath(trimmedHomeDir, 'orca'), 'projects')
+ }
+ 
+ export function getCreateProjectDefaultParentAutoFill({

@@ -1,0 +1,1772 @@
+{
+  "behaviors": [
+    {
+      "break": {
+        "expect_fail": [
+          "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration is on with the marker and a 30 minute idle window for a brand-new profile",
+          "src/shared/agent-hibernation-settings.test.ts::normalizeAgentHibernationDefaultOn ships on with the marker already set and the 30 minute idle window"
+        ],
+        "patch": "agent-sleep.patch"
+      },
+      "commits": [
+        "06a8dd6f2724b14e77f3a49e8432873a6588522f",
+        "48a6d65efda41375edf94a7e1f59cab9f85aa000",
+        "60c9dff362671894b0c6cadcd0f882edd3d56745",
+        "62046756023b836f58b8db032b8026683071fd20",
+        "a17314076a38341ac709fe7068da1c2fcb95e3ee",
+        "a654ff4f5a29951e0081299df262b6a3e610e3a3",
+        "ab93033888c325cc94ab661902b6245099189c82",
+        "dae7325d69a1130209b42f3e1df1097ea7893946",
+        "ef00b1659417a3cf2bb9ec6df5468a0c9b9510df"
+      ],
+      "files": [
+        "src/main/persistence/applying-settings/default-on-migration-guards.ts",
+        "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts",
+        "src/main/persistence/applying-settings/persistence-settings-ui-defaults.test.ts",
+        "src/main/persistence/loading-store/normalize-loaded-global-settings.test.ts",
+        "src/main/persistence/loading-store/normalize-loaded-global-settings.ts",
+        "src/main/persistence/loading-store/prepare-loaded-profile-settings.ts",
+        "src/renderer/src/lib/agent-hibernation-coordinator.test.ts",
+        "src/renderer/src/lib/agent-hibernation-pane-eligibility.ts",
+        "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts",
+        "src/renderer/src/lib/agent-hibernation-planner.ts",
+        "src/renderer/src/web/preload-api/web-preference-normalization.ts",
+        "src/renderer/src/web/preload-api/web-preferences-store.ts",
+        "src/renderer/src/web/preload-api/web-settings-api.ts",
+        "src/renderer/src/web/web-preload-api-agent-sleep.test.ts",
+        "src/renderer/src/web/web-preload-api-settings.test.ts",
+        "src/shared/agent-hibernation-settings.test.ts",
+        "src/shared/agent-hibernation-settings.ts",
+        "src/shared/constants.test.ts",
+        "src/shared/default-global-settings.ts",
+        "src/shared/global-settings-types.ts"
+      ],
+      "id": "agent-sleep",
+      "known_conflicts": [
+        {
+          "path": "src/shared/default-global-settings.ts",
+          "policy": "Keep the Agent sleep default line (experimentalAgentHibernation: true)",
+          "ref": "D-12"
+        }
+      ],
+      "live": [
+        "Agent sleep is on in a new profile with a 30 minute idle window; an opted-out profile stays off; an idle coordinator with an open worker is not put to sleep"
+      ],
+      "sensitive": false,
+      "tests": {
+        "e2e": [],
+        "recipe": [
+          "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration asks for a save only because the marker is missing",
+          "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration converts a saved false with no marker on the first load and saves it",
+          "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration converts again on the next load when the first load never reached disk",
+          "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration is on with the marker and a 30 minute idle window for a brand-new profile",
+          "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration keeps a saved false once the marker is set",
+          "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration keeps a saved true with no marker on and adds the marker",
+          "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration keeps a stored custom idle window through the conversion",
+          "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration stamps the marker on an explicit opt-out so the false survives a reload",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open ignores a worker that names a different parent",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open keeps the coordinator awake when the worker names it only by terminal handle",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open keeps the coordinator awake when the worker names its pane under an older tab id",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open keeps the coordinator awake while its worker in another worktree is dispatched",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open keeps the coordinator awake while its worker in another worktree is pending",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open keeps the coordinator awake while its worker in another worktree is undefined",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open keeps the existing rule for the worker own pane",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open plans an idle coordinator that has no worker",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open plans the coordinator one idle window after its last worker settled as circuit_broken",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open plans the coordinator one idle window after its last worker settled as completed",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open plans the coordinator one idle window after its last worker settled as failed",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open skips undefined entries in the status record",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open uses the coordinator own idle clock once the worker entries are gone",
+          "src/renderer/src/web/web-preload-api-agent-sleep.test.ts::web Agent sleep default-on converts again on the next load when the converted blob could not be saved",
+          "src/renderer/src/web/web-preload-api-agent-sleep.test.ts::web Agent sleep default-on is on with a 30 minute idle window when nothing is stored",
+          "src/renderer/src/web/web-preload-api-agent-sleep.test.ts::web Agent sleep default-on keeps a stored custom idle window through the conversion",
+          "src/renderer/src/web/web-preload-api-agent-sleep.test.ts::web Agent sleep default-on keeps a stored false once the marker is stored, across a second load",
+          "src/renderer/src/web/web-preload-api-agent-sleep.test.ts::web Agent sleep default-on keeps a stored true on and adds the marker",
+          "src/renderer/src/web/web-preload-api-agent-sleep.test.ts::web Agent sleep default-on keeps an opt-out made through settings.set across a reload",
+          "src/renderer/src/web/web-preload-api-agent-sleep.test.ts::web Agent sleep default-on keeps the marker set when an update tries to clear it",
+          "src/renderer/src/web/web-preload-api-agent-sleep.test.ts::web Agent sleep default-on turns on a stored false and stores both the toggle and the marker",
+          "src/shared/agent-hibernation-settings.test.ts::normalizeAgentHibernationDefaultOn keeps a saved false once the marker is set",
+          "src/shared/agent-hibernation-settings.test.ts::normalizeAgentHibernationDefaultOn keeps a saved true once the marker is set",
+          "src/shared/agent-hibernation-settings.test.ts::normalizeAgentHibernationDefaultOn keeps a saved true without the marker on and adds the marker",
+          "src/shared/agent-hibernation-settings.test.ts::normalizeAgentHibernationDefaultOn ships on with the marker already set and the 30 minute idle window",
+          "src/shared/agent-hibernation-settings.test.ts::normalizeAgentHibernationDefaultOn treats a saved false without the marker as the old default and converts it",
+          "src/shared/agent-hibernation-settings.test.ts::normalizeAgentHibernationDefaultOn turns Agent sleep on and sets the marker when nothing is stored",
+          "src/shared/agent-hibernation-settings.test.ts::normalizeAgentHibernationDefaultOn turns on when the marker is set but no toggle is stored"
+        ],
+        "survival": [
+          "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration asks for a save only because the marker is missing",
+          "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration converts a saved false with no marker on the first load and saves it",
+          "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration converts again on the next load when the first load never reached disk",
+          "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration is on with the marker and a 30 minute idle window for a brand-new profile",
+          "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration keeps a saved false once the marker is set",
+          "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration keeps a saved true with no marker on and adds the marker",
+          "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration keeps a stored custom idle window through the conversion",
+          "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration stamps the marker on an explicit opt-out so the false survives a reload",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open ignores a worker that names a different parent",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open keeps the coordinator awake when the worker names it only by terminal handle",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open keeps the coordinator awake when the worker names its pane under an older tab id",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open keeps the coordinator awake while its worker in another worktree is dispatched",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open keeps the coordinator awake while its worker in another worktree is pending",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open keeps the coordinator awake while its worker in another worktree is undefined",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open keeps the existing rule for the worker own pane",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open plans an idle coordinator that has no worker",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open plans the coordinator one idle window after its last worker settled as circuit_broken",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open plans the coordinator one idle window after its last worker settled as completed",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open plans the coordinator one idle window after its last worker settled as failed",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open skips undefined entries in the status record",
+          "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open uses the coordinator own idle clock once the worker entries are gone",
+          "src/renderer/src/web/web-preload-api-agent-sleep.test.ts::web Agent sleep default-on converts again on the next load when the converted blob could not be saved",
+          "src/renderer/src/web/web-preload-api-agent-sleep.test.ts::web Agent sleep default-on is on with a 30 minute idle window when nothing is stored",
+          "src/renderer/src/web/web-preload-api-agent-sleep.test.ts::web Agent sleep default-on keeps a stored custom idle window through the conversion",
+          "src/renderer/src/web/web-preload-api-agent-sleep.test.ts::web Agent sleep default-on keeps a stored false once the marker is stored, across a second load",
+          "src/renderer/src/web/web-preload-api-agent-sleep.test.ts::web Agent sleep default-on keeps a stored true on and adds the marker",
+          "src/renderer/src/web/web-preload-api-agent-sleep.test.ts::web Agent sleep default-on keeps an opt-out made through settings.set across a reload",
+          "src/renderer/src/web/web-preload-api-agent-sleep.test.ts::web Agent sleep default-on keeps the marker set when an update tries to clear it",
+          "src/renderer/src/web/web-preload-api-agent-sleep.test.ts::web Agent sleep default-on turns on a stored false and stores both the toggle and the marker",
+          "src/shared/agent-hibernation-settings.test.ts::normalizeAgentHibernationDefaultOn keeps a saved false once the marker is set",
+          "src/shared/agent-hibernation-settings.test.ts::normalizeAgentHibernationDefaultOn keeps a saved true once the marker is set",
+          "src/shared/agent-hibernation-settings.test.ts::normalizeAgentHibernationDefaultOn keeps a saved true without the marker on and adds the marker",
+          "src/shared/agent-hibernation-settings.test.ts::normalizeAgentHibernationDefaultOn ships on with the marker already set and the 30 minute idle window",
+          "src/shared/agent-hibernation-settings.test.ts::normalizeAgentHibernationDefaultOn treats a saved false without the marker as the old default and converts it",
+          "src/shared/agent-hibernation-settings.test.ts::normalizeAgentHibernationDefaultOn turns Agent sleep on and sets the marker when nothing is stored",
+          "src/shared/agent-hibernation-settings.test.ts::normalizeAgentHibernationDefaultOn turns on when the marker is set but no toggle is stored"
+        ]
+      },
+      "title": "Agent sleep"
+    },
+    {
+      "break": {
+        "expect_fail": [
+          "src/renderer/src/components/sidebar/create-project-defaults.test.ts::create project defaults builds the POSIX default project parent",
+          "src/renderer/src/components/sidebar/create-project-defaults.test.ts::create project defaults builds the Windows default project parent",
+          "src/renderer/src/components/sidebar/create-project-defaults.test.ts::create project defaults derives the runtime project default from a resolved server home"
+        ],
+        "patch": "defaults-and-floating-workspace.patch"
+      },
+      "commits": [
+        "6ed0cc173919c513df5212b9d9e51e4e3152c86a",
+        "dfe1eb410300fdb2170aa710d2aff978cc9acc05"
+      ],
+      "files": [
+        "config/focus-setting-read-baseline.txt",
+        "config/renderer-layout-writer-baseline.txt",
+        "src/cli/handlers/agent-hooks.test.ts",
+        "src/cli/runtime-client-deferral.test.ts",
+        "src/main/ipc/repos-create.test.ts",
+        "src/main/persistence/applying-settings/persistence-native-chat-upgrade-tip-audience.test.ts",
+        "src/main/persistence/applying-settings/persistence-settings-ui-defaults.test.ts",
+        "src/main/persistence/applying-settings/persistence-settings-update.test.ts",
+        "src/main/persistence/applying-settings/persistence-source-control-ai-migration.test.ts",
+        "src/main/persistence/applying-settings/terminal-settings-migrations.ts",
+        "src/main/persistence/loading-store/normalize-loaded-global-settings.test.ts",
+        "src/main/persistence/loading-store/normalize-loaded-global-settings.ts",
+        "src/main/persistence/persistence-cohort-and-identity-migration.test.ts",
+        "src/main/persistence/terminal-topology/persistence-terminal-option-key-migration.test.ts",
+        "src/main/runtime/construction/runtime-file-command-state.ts",
+        "src/main/runtime/files/chat-scratch-file-root.ts",
+        "src/main/runtime/files/floating-notes-file-root.ts",
+        "src/main/runtime/orca-runtime-tests/terminal-creation-and-readiness-part-03.spec.ts",
+        "src/main/runtime/orca-runtime-tests/worktree-selector-resolution.spec.ts",
+        "src/main/runtime/rpc/methods/files-floating-markdown-methods.ts",
+        "src/main/runtime/rpc/methods/files.ts",
+        "src/main/runtime/rpc/methods/terminal-create-floating-cwd.test.ts",
+        "src/main/runtime/rpc/methods/terminal/terminal-lifecycle-methods.ts",
+        "src/main/runtime/runtime-client-agent-launch-settings-durability.test.ts",
+        "src/main/runtime/runtime-floating-launch-cwd.test.ts",
+        "src/main/runtime/runtime-server-environment-commands.ts",
+        "src/main/runtime/structured-agent-native-chat-defaults.test.ts",
+        "src/renderer/src/app-shell/AppBackgroundServices.tsx",
+        "src/renderer/src/app-shell/app-root-editor-save.test.tsx",
+        "src/renderer/src/components/NewWorkspaceComposerModal.agent-surface.test.tsx",
+        "src/renderer/src/components/TerminalSurface.tsx",
+        "src/renderer/src/components/agent-session-continuation/AgentSessionContinuationDialog.test.tsx",
+        "src/renderer/src/components/dashboard/useLiveDashboardSnapshot.test.ts",
+        "src/renderer/src/components/editor/floating-note-web-save.test.ts",
+        "src/renderer/src/components/floating-terminal/use-floating-terminal-create-actions.ts",
+        "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-geometry.cwd.test.tsx",
+        "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-geometry.ts",
+        "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-store-state.runtime-key.test.ts",
+        "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-store-state.ts",
+        "src/renderer/src/components/right-sidebar/source-control-action-dialog.test-fixture.tsx",
+        "src/renderer/src/components/settings/ChatSettingsSection.test.tsx",
+        "src/renderer/src/components/settings/FloatingWorkspacePane.tsx",
+        "src/renderer/src/components/settings/FloatingWorkspacePane.web-picker.test.tsx",
+        "src/renderer/src/components/settings/NativeChatProvidersSetting.test.tsx",
+        "src/renderer/src/components/settings/__fixtures__/settings-persistence-test-fixture.ts",
+        "src/renderer/src/components/settings/repository/RepositoryPane.test.ts",
+        "src/renderer/src/components/sidebar/AddRepoCloneStep.tsx",
+        "src/renderer/src/components/sidebar/AddRepoDialogStepContent.test.tsx",
+        "src/renderer/src/components/sidebar/CreateProjectLocationField.tsx",
+        "src/renderer/src/components/sidebar/SidebarNav.test.tsx",
+        "src/renderer/src/components/sidebar/create-project-defaults.test.ts",
+        "src/renderer/src/components/sidebar/create-project-defaults.ts",
+        "src/renderer/src/components/sidebar/useAddRepoCloneFlow.test.ts",
+        "src/renderer/src/components/sidebar/useAddRepoCloneFlow.ts",
+        "src/renderer/src/components/sidebar/useCreateProjectDefaults.test.ts",
+        "src/renderer/src/components/sidebar/workspace-kanban-card-pointer-drag-dom.ts",
+        "src/renderer/src/components/sidebar/workspace-kanban-card-pointer-drag-overlay.test.ts",
+        "src/renderer/src/components/tab-bar/use-new-tab-agent-menu-host-preferences.test.tsx",
+        "src/renderer/src/components/tab-bar/use-new-tab-agent-menu-rows-owner.test.tsx",
+        "src/renderer/src/components/tab-bar/use-new-tab-agent-menu-rows.test.tsx",
+        "src/renderer/src/components/terminal-pane/agent-pre-ready-typed-draft.test.ts",
+        "src/renderer/src/components/terminal-pane/pty-connection-remote-runtime-attach.spec.ts",
+        "src/renderer/src/components/terminal-pane/pty-connection/agent-idle-working-handlers.ts",
+        "src/renderer/src/components/terminal-pane/remote-runtime-pty-transport-floating-cwd.test.ts",
+        "src/renderer/src/components/terminal-pane/remote-runtime-pty-transport.ts",
+        "src/renderer/src/components/terminal-pane/terminal-shutdown-layout-capture.test.ts",
+        "src/renderer/src/components/terminal-pane/terminal-shutdown-layout-capture.ts",
+        "src/renderer/src/i18n/locales/en.json",
+        "src/renderer/src/i18n/locales/es.json",
+        "src/renderer/src/i18n/locales/fr.json",
+        "src/renderer/src/i18n/locales/ja.json",
+        "src/renderer/src/i18n/locales/ko.json",
+        "src/renderer/src/i18n/locales/zh.json",
+        "src/renderer/src/lib/editor-file-operation-owner-web-floating.test.ts",
+        "src/renderer/src/lib/editor-file-operation-owner.ts",
+        "src/renderer/src/lib/floating-workspace-tab-creation-web-markdown.test.ts",
+        "src/renderer/src/lib/floating-workspace-tab-creation.ts",
+        "src/renderer/src/lib/host-chat-program.test.ts",
+        "src/renderer/src/lib/terminal-worktree-route-web-floating.test.ts",
+        "src/renderer/src/lib/terminal-worktree-route.ts",
+        "src/renderer/src/runtime/runtime-file-read-client.ts",
+        "src/renderer/src/runtime/runtime-file-routing.ts",
+        "src/renderer/src/runtime/runtime-file-watch-client.ts",
+        "src/renderer/src/runtime/runtime-floating-notes-file-address.test.ts",
+        "src/renderer/src/runtime/runtime-floating-notes-file-address.ts",
+        "src/renderer/src/store/slices/editor/tabs/untitled-file-cleanup-floating-note.test.ts",
+        "src/renderer/src/store/slices/editor/tabs/untitled-file-cleanup.ts",
+        "src/renderer/src/web/preload-api/web-app-api.ts",
+        "src/renderer/src/web/preload-api/web-floating-workspace-cwd.ts",
+        "src/renderer/src/web/preload-api/web-floating-workspace.ts",
+        "src/renderer/src/web/preload-api/web-pr-bot-author-override.ts",
+        "src/renderer/src/web/preload-api/web-preferences-store.ts",
+        "src/renderer/src/web/preload-api/web-settings-api.ts",
+        "src/renderer/src/web/preload-api/web-storage.ts",
+        "src/renderer/src/web/preload-api/web-workspace-session-api.ts",
+        "src/renderer/src/web/web-preload-api-floating-cwd.test.ts",
+        "src/renderer/src/web/web-preload-api-floating-markdown.test.ts",
+        "src/renderer/src/web/web-preload-api-floating-session-reload.test.ts",
+        "src/renderer/src/web/web-preload-api-floating-workspace.test.ts",
+        "src/renderer/src/web/web-preload-api-workspace-catalog.test.ts",
+        "src/renderer/src/web/web-preload-api.ts",
+        "src/renderer/src/web/web-workspace-session-floating.test.ts",
+        "src/renderer/src/web/web-workspace-session.ts",
+        "src/shared/constants.test.ts",
+        "src/shared/constants.ts",
+        "src/shared/default-global-settings.ts",
+        "src/shared/rpc-contract/files-params.ts",
+        "src/shared/rpc-contract/rpc-params-catalog.generated.ts",
+        "src/shared/tui-agent-selection.ts",
+        "src/shared/wsl-move/wsl-move-storage-dispositions.ts",
+        "tests/e2e/activity-agent-pane-isolation.spec.ts",
+        "tests/e2e/codex-ctrl-c-status.spec.ts",
+        "tests/e2e/helpers/terminal-pane-title-actions.ts",
+        "tests/e2e/helpers/terminal-restart-persistence.ts",
+        "tests/e2e/paired-remote-pane-layout-retry.spec.ts",
+        "tests/e2e/pr11346-selected-runtime-add.spec.ts",
+        "tests/e2e/sidebar-folder-keyboard-navigation.spec.ts",
+        "tests/e2e/structured-agent-session-launch-admission.unit.test.ts",
+        "tests/e2e/structured-chat-tabs-open-close.spec.ts",
+        "tests/e2e/terminal-pane-title-editing.spec.ts",
+        "tests/e2e/terminal-paste-ownership.spec.ts",
+        "tests/e2e/worktree-lineage.spec.ts",
+        "tests/e2e/worktree.spec.ts"
+      ],
+      "id": "defaults-and-floating-workspace",
+      "known_conflicts": [],
+      "live": [
+        "A new profile opens with the redacted defaults (workspaces folder, native chat defaults)",
+        "A floating terminal opens in the requested directory",
+        "A floating note is saved, the app restarts and the note reopens"
+      ],
+      "sensitive": false,
+      "tests": {
+        "e2e": [
+          "tests/e2e/activity-agent-pane-isolation.spec.ts::Activity Agent Pane Isolation selecting agent rows focuses the matching split pane by stable leaf id",
+          "tests/e2e/activity-agent-pane-isolation.spec.ts::Activity Agent Pane Isolation workspace card agent rows focus the matching split-group terminal pane",
+          "tests/e2e/activity-agent-pane-isolation.spec.ts::Activity Agent Pane Isolation workspace card agent rows focus the matching terminal split pane",
+          "tests/e2e/activity-agent-pane-isolation.spec.ts::Activity Agent Pane Isolation workspace card agent rows reveal terminal logs from a non-terminal surface",
+          "tests/e2e/codex-ctrl-c-status.spec.ts::Codex /permissions preserves working status until a confirmed interruption",
+          "tests/e2e/codex-ctrl-c-status.spec.ts::Codex Control+c preserves working status until a confirmed interruption",
+          "tests/e2e/codex-ctrl-c-status.spec.ts::Codex F3 search preserves working status until a confirmed interruption",
+          "tests/e2e/paired-remote-pane-layout-retry.spec.ts::retries an identical remote pane layout after reconnect",
+          "tests/e2e/pr11346-selected-runtime-add.spec.ts::keeps every selected-runtime Add Project path in hidden-window desktop parity",
+          "tests/e2e/sidebar-folder-keyboard-navigation.spec.ts::cycles visible folder workspaces with shortcuts and focused list arrows",
+          "tests/e2e/structured-chat-tabs-open-close.spec.ts::structured chat tabs open from the host and the New tab menu, show in the tab bar, and close",
+          "tests/e2e/terminal-pane-title-editing.spec.ts::Terminal Panes Set Title commits when tabbing away from the title input",
+          "tests/e2e/terminal-pane-title-editing.spec.ts::Terminal Panes Set Title context menu opens from the title overlay strip",
+          "tests/e2e/terminal-pane-title-editing.spec.ts::Terminal Panes Set Title editor renders in Orca overlay while terminal reserves title space",
+          "tests/e2e/terminal-pane-title-editing.spec.ts::Terminal Panes Set Title overlay hides with its inactive terminal tab",
+          "tests/e2e/terminal-pane-title-editing.spec.ts::Terminal Panes Set Title stays pane-local during agent title churn",
+          "tests/e2e/terminal-pane-title-editing.spec.ts::Terminal Panes Set Title still commits by blur after focus settles",
+          "tests/e2e/terminal-pane-title-editing.spec.ts::Terminal Panes first Set Title from terminal context menu stays open for typing",
+          "tests/e2e/terminal-paste-ownership.spec.ts::terminal paste ownership Windows multiline keyboard paste normalizes terminal newlines with one PTY owner",
+          "tests/e2e/terminal-paste-ownership.spec.ts::terminal paste ownership keyboard paste shortcuts send clipboard text to the focused terminal exactly once",
+          "tests/e2e/terminal-paste-ownership.spec.ts::terminal paste ownership keyboard paste survives transient terminal blur during clipboard read",
+          "tests/e2e/terminal-paste-ownership.spec.ts::terminal paste ownership right-click paste into a mouse-tracking terminal app sends the clipboard once and no right-button report",
+          "tests/e2e/terminal-paste-ownership.spec.ts::terminal paste ownership right-click paste sends clipboard text to the focused terminal exactly once",
+          "tests/e2e/terminal-paste-ownership.spec.ts::terminal paste ownership terminal context-menu Paste sends clipboard text exactly once",
+          "tests/e2e/worktree-lineage.spec.ts::Worktree Lineage injects filtered parents structurally without showing a parent badge",
+          "tests/e2e/worktree-lineage.spec.ts::Worktree Lineage renders existing child lineage in the sidebar",
+          "tests/e2e/worktree-lineage.spec.ts::Worktree Lineage renders legacy-only inline lineage when side-map hydration is absent",
+          "tests/e2e/worktree-lineage.spec.ts::Worktree Lineage shows parent and child agent rows while the parent workspace is active",
+          "tests/e2e/worktree-lineage.spec.ts::Worktree Lineage sleeps a workspace and every descendant from the parent context menu",
+          "tests/e2e/worktree-lineage.spec.ts::Worktree Lineage updates nested child preview status when the child terminal sleeps",
+          "tests/e2e/worktree.spec.ts::Create Workspace creates a worktree through the composer UI and activates it",
+          "tests/e2e/worktree.spec.ts::Create Workspace creates an emoji-named worktree with automatic branch naming off",
+          "tests/e2e/worktree.spec.ts::Create Workspace creates an emoji-named worktree with automatic branch naming on",
+          "tests/e2e/worktree.spec.ts::Create Workspace enters the Korean flag with the flag_kr shortcode suggestion",
+          "tests/e2e/worktree.spec.ts::Create Workspace names the workspace after the PR title when the pasted URL suggestion is selected",
+          "tests/e2e/worktree.spec.ts::Create Workspace reuses a resolved pasted GitHub URL when quick create submits",
+          "tests/e2e/worktree.spec.ts::Create Workspace shows a failed workspace entry when worktree creation fails"
+        ],
+        "recipe": [
+          "src/main/runtime/rpc/methods/terminal-create-floating-cwd.test.ts::terminal.create floating cwd also accepts the bare floating sentinel",
+          "src/main/runtime/rpc/methods/terminal-create-floating-cwd.test.ts::terminal.create floating cwd applies the same rule to a paired viewer (terminal.create is in the mobile allowlist)",
+          "src/main/runtime/rpc/methods/terminal-create-floating-cwd.test.ts::terminal.create floating cwd forwards no cwd when none was requested",
+          "src/main/runtime/rpc/methods/terminal-create-floating-cwd.test.ts::terminal.create floating cwd forwards no cwd when the request cannot be launched into (\"   \")",
+          "src/main/runtime/rpc/methods/terminal-create-floating-cwd.test.ts::terminal.create floating cwd forwards no cwd when the request cannot be launched into (\"\")",
+          "src/main/runtime/rpc/methods/terminal-create-floating-cwd.test.ts::terminal.create floating cwd forwards no cwd when the request cannot be launched into (\"~/does-not-exist\")",
+          "src/main/runtime/rpc/methods/terminal-create-floating-cwd.test.ts::terminal.create floating cwd forwards no cwd when the request cannot be launched into (\"~/work\\u0000spaces\")",
+          "src/main/runtime/rpc/methods/terminal-create-floating-cwd.test.ts::terminal.create floating cwd ignores cwd for a near-miss selector",
+          "src/main/runtime/rpc/methods/terminal-create-floating-cwd.test.ts::terminal.create floating cwd ignores cwd for an ordinary worktree selector",
+          "src/main/runtime/rpc/methods/terminal-create-floating-cwd.test.ts::terminal.create floating cwd passes the EXPANDED absolute server path for the id: floating selector (what the web sends)",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::RuntimeServerEnvironmentCommands.browseDirectory (web floating cwd contract) rejects a missing directory, which the web resolver turns into a visible fallback",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::RuntimeServerEnvironmentCommands.browseDirectory (web floating cwd contract) rejects a path that is a file",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::RuntimeServerEnvironmentCommands.browseDirectory (web floating cwd contract) resolves ~ to the server home",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::RuntimeServerEnvironmentCommands.browseDirectory (web floating cwd contract) resolves ~/workspaces to an absolute path under the server home",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::isFloatingTerminalSelector accepts exactly the bare sentinel and its id: selector",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::isFloatingTerminalSelector rejects every other selector (\"\")",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::isFloatingTerminalSelector rejects every other selector (\"global-floating-terminal/x\")",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::isFloatingTerminalSelector rejects every other selector (\"id:global-floating-terminal-2\")",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::isFloatingTerminalSelector rejects every other selector (\"id:worktree-1\")",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::isFloatingTerminalSelector rejects every other selector (\"worktree-1\")",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::isFloatingTerminalSelector rejects every other selector (undefined)",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::resolveFloatingLaunchCwd accepts an existing absolute directory unchanged",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::resolveFloatingLaunchCwd expands ~/workspaces against the server home to an absolute path",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::resolveFloatingLaunchCwd maps ~ to the server home",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::resolveFloatingLaunchCwd returns undefined for a directory the server cannot read",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::resolveFloatingLaunchCwd returns undefined for a missing directory instead of throwing",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::resolveFloatingLaunchCwd returns undefined for a path with a null byte",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::resolveFloatingLaunchCwd returns undefined for an absent request (\"   \")",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::resolveFloatingLaunchCwd returns undefined for an absent request (\"\")",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::resolveFloatingLaunchCwd returns undefined for an absent request (undefined)",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::resolveFloatingLaunchCwd returns undefined when the path is a file, not a directory",
+          "src/main/runtime/structured-agent-native-chat-defaults.test.ts::aidev02 native chat defaults opens every structured agent in the terminal on a fresh profile",
+          "src/renderer/src/app-shell/app-root-editor-save.test.tsx::editor save with no project open (#325) the always-mounted root handles a floating note save (was: no save controller)",
+          "src/renderer/src/components/editor/floating-note-web-save.test.ts::saving a floating workspace note on web (#325) writes the note on the paired runtime (was: \"Failed to save file\")",
+          "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-geometry.cwd.test.tsx::floating terminal panel cwd resolution discards a stale result when the inputs change before it arrives",
+          "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-geometry.cwd.test.tsx::floating terminal panel cwd resolution does not resolve again for a re-render with unchanged inputs",
+          "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-geometry.cwd.test.tsx::floating terminal panel cwd resolution keeps the previous directory and raises no unhandled rejection when the resolve fails",
+          "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-geometry.cwd.test.tsx::floating terminal panel cwd resolution re-resolves when the runtime environment becomes known after mount",
+          "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-geometry.cwd.test.tsx::floating terminal panel cwd resolution resolves the stored directory once on mount",
+          "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-store-state.runtime-key.test.ts::floating terminal panel runtimeEnvironmentKey changes when the environment list changes and is stable otherwise",
+          "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-store-state.runtime-key.test.ts::floating terminal panel runtimeEnvironmentKey is empty while no runtime environment is known",
+          "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-store-state.runtime-key.test.ts::floating terminal panel runtimeEnvironmentKey reflects the paired environment even when the active-environment preference is null (web client)",
+          "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-store-state.runtime-key.test.ts::floating terminal panel runtimeEnvironmentKey still exposes the stored directory the resolver is asked about",
+          "src/renderer/src/components/settings/FloatingWorkspacePane.web-picker.test.tsx::FloatingWorkspacePane directory picker disables the picker in the web client, where picking is not implemented, and says why",
+          "src/renderer/src/components/settings/FloatingWorkspacePane.web-picker.test.tsx::FloatingWorkspacePane directory picker keeps the picker enabled everywhere else",
+          "src/renderer/src/components/settings/FloatingWorkspacePane.web-picker.test.tsx::FloatingWorkspacePane directory picker shows the web default as the resolved SERVER path, not the ~/workspaces shorthand",
+          "src/renderer/src/components/settings/FloatingWorkspacePane.web-picker.test.tsx::FloatingWorkspacePane directory picker still shows the directory field read-only in the web client",
+          "src/renderer/src/components/sidebar/create-project-defaults.test.ts::create project defaults builds the POSIX default project parent",
+          "src/renderer/src/components/sidebar/create-project-defaults.test.ts::create project defaults builds the Windows default project parent",
+          "src/renderer/src/components/sidebar/create-project-defaults.test.ts::create project defaults derives the runtime project default from a resolved server home",
+          "src/renderer/src/components/sidebar/workspace-kanban-card-pointer-drag-overlay.test.ts::workspace kanban drop target under a floating overlay drops into the lane beneath a hover card portaled outside the board",
+          "src/renderer/src/components/sidebar/workspace-kanban-card-pointer-drag-overlay.test.ts::workspace kanban drop target under a floating overlay still drops nowhere when nothing at the point belongs to the board",
+          "src/renderer/src/components/terminal-pane/remote-runtime-pty-transport-floating-cwd.test.ts::remote runtime pty transport: floating terminal cwd never sends a cwd for an ordinary worktree pane",
+          "src/renderer/src/components/terminal-pane/remote-runtime-pty-transport-floating-cwd.test.ts::remote runtime pty transport: floating terminal cwd reads a cwd assigned AFTER the transport was constructed (deferred cwd)",
+          "src/renderer/src/components/terminal-pane/remote-runtime-pty-transport-floating-cwd.test.ts::remote runtime pty transport: floating terminal cwd sends no cwd for the floating terminal when it is \"   \"",
+          "src/renderer/src/components/terminal-pane/remote-runtime-pty-transport-floating-cwd.test.ts::remote runtime pty transport: floating terminal cwd sends no cwd for the floating terminal when it is \"\"",
+          "src/renderer/src/components/terminal-pane/remote-runtime-pty-transport-floating-cwd.test.ts::remote runtime pty transport: floating terminal cwd sends no cwd for the floating terminal when it is undefined",
+          "src/renderer/src/components/terminal-pane/remote-runtime-pty-transport-floating-cwd.test.ts::remote runtime pty transport: floating terminal cwd sends the cwd on terminal.create for the floating terminal",
+          "src/renderer/src/lib/editor-file-operation-owner-web-floating.test.ts::web floating workspace file owner (#325) a null owner hint contradicts the paired owner (why the create paths no longer suppress it)",
+          "src/renderer/src/lib/editor-file-operation-owner-web-floating.test.ts::web floating workspace file owner (#325) keeps the paired owner on the opened note, so reads and saves go to the runtime",
+          "src/renderer/src/lib/editor-file-operation-owner-web-floating.test.ts::web floating workspace file owner (#325) routes floating workspace files to the paired runtime on web",
+          "src/renderer/src/lib/editor-file-operation-owner-web-floating.test.ts::web floating workspace file owner (#325) stays local on Electron",
+          "src/renderer/src/lib/floating-workspace-tab-creation-web-markdown.test.ts::floating New Markdown on web (#325) asks again when the notes directory was not resolved earlier",
+          "src/renderer/src/lib/floating-workspace-tab-creation-web-markdown.test.ts::floating New Markdown on web (#325) stays local and suppresses the runtime fallback on Electron",
+          "src/renderer/src/lib/terminal-worktree-route-web-floating.test.ts::resolveTerminalPaneSpawnRoute (pty connect time) is identical to the shared route for folder workspaces and unknown worktrees",
+          "src/renderer/src/lib/terminal-worktree-route-web-floating.test.ts::resolveTerminalPaneSpawnRoute (pty connect time) keeps the floating terminal local with a resolver that finds no environment",
+          "src/renderer/src/lib/terminal-worktree-route-web-floating.test.ts::resolveTerminalPaneSpawnRoute (pty connect time) keeps the floating terminal local with no resolver registered (Electron)",
+          "src/renderer/src/lib/terminal-worktree-route-web-floating.test.ts::resolveTerminalPaneSpawnRoute (pty connect time) routes the floating terminal to the paired runtime when the web resolver returns one",
+          "src/renderer/src/lib/terminal-worktree-route-web-floating.test.ts::shared terminal ownership is untouched by the web floating owner keeps the shared route, spawn ownership, teardown ownership and routability local",
+          "src/renderer/src/runtime/runtime-floating-notes-file-address.test.ts::floating notes file address (aidev02 #325) addresses a floating note by the host notes folder",
+          "src/renderer/src/runtime/runtime-floating-notes-file-address.test.ts::floating notes file address (aidev02 #325) leaves other workspaces and files outside the notes folder alone",
+          "src/renderer/src/runtime/runtime-floating-notes-file-address.test.ts::floating notes file address (aidev02 #325) routes runtime file operations on a floating note to the notes folder",
+          "src/renderer/src/runtime/runtime-floating-notes-file-address.test.ts::floating notes file address (aidev02 #325) selects the notes folder for a floating workspace rooted there",
+          "src/renderer/src/store/slices/editor/tabs/untitled-file-cleanup-floating-note.test.ts::closing an untouched floating note deletes nothing when the note has content",
+          "src/renderer/src/store/slices/editor/tabs/untitled-file-cleanup-floating-note.test.ts::closing an untouched floating note deletes the note by its own path, not by a bare name in the terminal directory",
+          "src/renderer/src/store/slices/editor/tabs/untitled-file-cleanup-floating-note.test.ts::closing an untouched floating note keeps the relative delete for a floating file outside the notes folder",
+          "src/renderer/src/web/web-preload-api-floating-cwd.test.ts::web getFloatingTerminalCwd does not reject when the server cannot be reached and the path is already ~",
+          "src/renderer/src/web/web-preload-api-floating-cwd.test.ts::web getFloatingTerminalCwd falls back to the server home and says so once when the directory is missing",
+          "src/renderer/src/web/web-preload-api-floating-cwd.test.ts::web getFloatingTerminalCwd maps \"   \" to the server home",
+          "src/renderer/src/web/web-preload-api-floating-cwd.test.ts::web getFloatingTerminalCwd maps \"\" to the server home",
+          "src/renderer/src/web/web-preload-api-floating-cwd.test.ts::web getFloatingTerminalCwd maps \"~\" to the server home",
+          "src/renderer/src/web/web-preload-api-floating-cwd.test.ts::web getFloatingTerminalCwd maps undefined to the server home",
+          "src/renderer/src/web/web-preload-api-floating-cwd.test.ts::web getFloatingTerminalCwd resolves ~/workspaces on the runtime server, not on the browser machine",
+          "src/renderer/src/web/web-preload-api-floating-cwd.test.ts::web getFloatingTerminalCwd returns an empty string silently, without any RPC, when no environment is paired yet",
+          "src/renderer/src/web/web-preload-api-floating-cwd.test.ts::web getFloatingTerminalCwd returns the configured string, never an empty one, when the server cannot be reached",
+          "src/renderer/src/web/web-preload-api-floating-cwd.test.ts::web getFloatingTerminalCwd serves the onboarding terminal (path ~) on the active environment without a floating toast",
+          "src/renderer/src/web/web-preload-api-floating-markdown.test.ts::web getFloatingMarkdownDirectory (#325) returns an empty string before pairing, without calling the server",
+          "src/renderer/src/web/web-preload-api-floating-markdown.test.ts::web getFloatingMarkdownDirectory (#325) returns an empty string, never rejects, when the server does not answer",
+          "src/renderer/src/web/web-preload-api-floating-markdown.test.ts::web getFloatingMarkdownDirectory (#325) returns the paired server notes directory (was always an empty string)",
+          "src/renderer/src/web/web-preload-api-floating-session-reload.test.ts::web session reload keeps floating tabs (#325) a paired client reads its saved floating tabs back after a reload",
+          "src/renderer/src/web/web-preload-api-floating-session-reload.test.ts::web session reload keeps floating tabs (#325) an unpaired client reads the same floating tabs back",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::computeFloatingWorkspaceUpgrade leaves a stored false alone when the contested row is switched off, and still upgrades the directory",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::computeFloatingWorkspaceUpgrade only touches values that match the old forced defaults",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults does not throw or re-flip a later choice when the marker cannot be written",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults enables the floating workspace in ~/workspaces for a new user, without writing settings",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults first run (no marker): enabled=false cwd=custom",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults first run (no marker): enabled=false cwd=empty",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults first run (no marker): enabled=false cwd=missing",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults first run (no marker): enabled=false cwd=tilde",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults first run (no marker): enabled=missing cwd=custom",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults first run (no marker): enabled=missing cwd=empty",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults first run (no marker): enabled=missing cwd=missing",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults first run (no marker): enabled=missing cwd=tilde",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults first run (no marker): enabled=true cwd=custom",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults first run (no marker): enabled=true cwd=empty",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults first run (no marker): enabled=true cwd=missing",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults first run (no marker): enabled=true cwd=tilde",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults handles a deliberately chosen directory",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults handles an empty directory",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults handles the old ~ default",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults keeps an explicit enabled=true and a chosen directory untouched",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults keeps the user choice to turn it off across reloads (never re-upgraded)",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults leaves the shared (desktop) default directory alone",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults marker present: enabled=false cwd=custom is authoritative",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults marker present: enabled=false cwd=empty is authoritative",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults marker present: enabled=false cwd=missing is authoritative",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults marker present: enabled=false cwd=tilde is authoritative",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults marker present: enabled=missing cwd=custom is authoritative",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults marker present: enabled=missing cwd=empty is authoritative",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults marker present: enabled=missing cwd=missing is authoritative",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults marker present: enabled=missing cwd=tilde is authoritative",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults marker present: enabled=true cwd=custom is authoritative",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults marker present: enabled=true cwd=empty is authoritative",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults marker present: enabled=true cwd=missing is authoritative",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults marker present: enabled=true cwd=tilde is authoritative",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults retries the upgrade on the next load when the upgraded settings could not be saved",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults treats stored values as authoritative once the marker is set",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults upgrades a stored false but keeps a chosen directory (the two rows are independent)",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults upgrades the old forced web defaults once and persists the result",
+          "src/renderer/src/web/web-workspace-session-floating.test.ts::sanitizeWebRuntimeWorkspaceSession: floating workspace (#325) adds nothing when there is no floating workspace state",
+          "src/renderer/src/web/web-workspace-session-floating.test.ts::sanitizeWebRuntimeWorkspaceSession: floating workspace (#325) drops terminal handles so a restored floating tab starts a fresh shell",
+          "src/renderer/src/web/web-workspace-session-floating.test.ts::sanitizeWebRuntimeWorkspaceSession: floating workspace (#325) keeps a floating workspace that has only browser tabs",
+          "src/renderer/src/web/web-workspace-session-floating.test.ts::sanitizeWebRuntimeWorkspaceSession: floating workspace (#325) keeps the floating workspace tabs and files, still strips every other worktree",
+          "src/renderer/src/web/web-workspace-session-floating.test.ts::sanitizeWebRuntimeWorkspaceSession: floating workspace (#325) round-trips: a sanitized session sanitizes to itself"
+        ],
+        "survival": [
+          "src/main/runtime/rpc/methods/terminal-create-floating-cwd.test.ts::terminal.create floating cwd also accepts the bare floating sentinel",
+          "src/main/runtime/rpc/methods/terminal-create-floating-cwd.test.ts::terminal.create floating cwd applies the same rule to a paired viewer (terminal.create is in the mobile allowlist)",
+          "src/main/runtime/rpc/methods/terminal-create-floating-cwd.test.ts::terminal.create floating cwd forwards no cwd when none was requested",
+          "src/main/runtime/rpc/methods/terminal-create-floating-cwd.test.ts::terminal.create floating cwd forwards no cwd when the request cannot be launched into (\"   \")",
+          "src/main/runtime/rpc/methods/terminal-create-floating-cwd.test.ts::terminal.create floating cwd forwards no cwd when the request cannot be launched into (\"\")",
+          "src/main/runtime/rpc/methods/terminal-create-floating-cwd.test.ts::terminal.create floating cwd forwards no cwd when the request cannot be launched into (\"~/does-not-exist\")",
+          "src/main/runtime/rpc/methods/terminal-create-floating-cwd.test.ts::terminal.create floating cwd forwards no cwd when the request cannot be launched into (\"~/work\\u0000spaces\")",
+          "src/main/runtime/rpc/methods/terminal-create-floating-cwd.test.ts::terminal.create floating cwd ignores cwd for a near-miss selector",
+          "src/main/runtime/rpc/methods/terminal-create-floating-cwd.test.ts::terminal.create floating cwd ignores cwd for an ordinary worktree selector",
+          "src/main/runtime/rpc/methods/terminal-create-floating-cwd.test.ts::terminal.create floating cwd passes the EXPANDED absolute server path for the id: floating selector (what the web sends)",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::RuntimeServerEnvironmentCommands.browseDirectory (web floating cwd contract) rejects a missing directory, which the web resolver turns into a visible fallback",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::RuntimeServerEnvironmentCommands.browseDirectory (web floating cwd contract) rejects a path that is a file",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::RuntimeServerEnvironmentCommands.browseDirectory (web floating cwd contract) resolves ~ to the server home",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::RuntimeServerEnvironmentCommands.browseDirectory (web floating cwd contract) resolves ~/workspaces to an absolute path under the server home",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::isFloatingTerminalSelector accepts exactly the bare sentinel and its id: selector",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::isFloatingTerminalSelector rejects every other selector (\"\")",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::isFloatingTerminalSelector rejects every other selector (\"global-floating-terminal/x\")",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::isFloatingTerminalSelector rejects every other selector (\"id:global-floating-terminal-2\")",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::isFloatingTerminalSelector rejects every other selector (\"id:worktree-1\")",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::isFloatingTerminalSelector rejects every other selector (\"worktree-1\")",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::isFloatingTerminalSelector rejects every other selector (undefined)",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::resolveFloatingLaunchCwd accepts an existing absolute directory unchanged",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::resolveFloatingLaunchCwd expands ~/workspaces against the server home to an absolute path",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::resolveFloatingLaunchCwd maps ~ to the server home",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::resolveFloatingLaunchCwd returns undefined for a directory the server cannot read",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::resolveFloatingLaunchCwd returns undefined for a missing directory instead of throwing",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::resolveFloatingLaunchCwd returns undefined for a path with a null byte",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::resolveFloatingLaunchCwd returns undefined for an absent request (\"   \")",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::resolveFloatingLaunchCwd returns undefined for an absent request (\"\")",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::resolveFloatingLaunchCwd returns undefined for an absent request (undefined)",
+          "src/main/runtime/runtime-floating-launch-cwd.test.ts::resolveFloatingLaunchCwd returns undefined when the path is a file, not a directory",
+          "src/main/runtime/structured-agent-native-chat-defaults.test.ts::aidev02 native chat defaults opens every structured agent in the terminal on a fresh profile",
+          "src/renderer/src/app-shell/app-root-editor-save.test.tsx::editor save with no project open (#325) the always-mounted root handles a floating note save (was: no save controller)",
+          "src/renderer/src/components/editor/floating-note-web-save.test.ts::saving a floating workspace note on web (#325) writes the note on the paired runtime (was: \"Failed to save file\")",
+          "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-geometry.cwd.test.tsx::floating terminal panel cwd resolution discards a stale result when the inputs change before it arrives",
+          "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-geometry.cwd.test.tsx::floating terminal panel cwd resolution does not resolve again for a re-render with unchanged inputs",
+          "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-geometry.cwd.test.tsx::floating terminal panel cwd resolution keeps the previous directory and raises no unhandled rejection when the resolve fails",
+          "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-geometry.cwd.test.tsx::floating terminal panel cwd resolution re-resolves when the runtime environment becomes known after mount",
+          "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-geometry.cwd.test.tsx::floating terminal panel cwd resolution resolves the stored directory once on mount",
+          "src/renderer/src/components/sidebar/create-project-defaults.test.ts::create project defaults builds the POSIX default project parent",
+          "src/renderer/src/components/sidebar/create-project-defaults.test.ts::create project defaults builds the Windows default project parent",
+          "src/renderer/src/components/sidebar/create-project-defaults.test.ts::create project defaults derives the runtime project default from a resolved server home",
+          "src/renderer/src/components/terminal-pane/remote-runtime-pty-transport-floating-cwd.test.ts::remote runtime pty transport: floating terminal cwd never sends a cwd for an ordinary worktree pane",
+          "src/renderer/src/components/terminal-pane/remote-runtime-pty-transport-floating-cwd.test.ts::remote runtime pty transport: floating terminal cwd reads a cwd assigned AFTER the transport was constructed (deferred cwd)",
+          "src/renderer/src/components/terminal-pane/remote-runtime-pty-transport-floating-cwd.test.ts::remote runtime pty transport: floating terminal cwd sends no cwd for the floating terminal when it is \"   \"",
+          "src/renderer/src/components/terminal-pane/remote-runtime-pty-transport-floating-cwd.test.ts::remote runtime pty transport: floating terminal cwd sends no cwd for the floating terminal when it is \"\"",
+          "src/renderer/src/components/terminal-pane/remote-runtime-pty-transport-floating-cwd.test.ts::remote runtime pty transport: floating terminal cwd sends no cwd for the floating terminal when it is undefined",
+          "src/renderer/src/components/terminal-pane/remote-runtime-pty-transport-floating-cwd.test.ts::remote runtime pty transport: floating terminal cwd sends the cwd on terminal.create for the floating terminal",
+          "src/renderer/src/runtime/runtime-floating-notes-file-address.test.ts::floating notes file address (aidev02 #325) addresses a floating note by the host notes folder",
+          "src/renderer/src/runtime/runtime-floating-notes-file-address.test.ts::floating notes file address (aidev02 #325) leaves other workspaces and files outside the notes folder alone",
+          "src/renderer/src/runtime/runtime-floating-notes-file-address.test.ts::floating notes file address (aidev02 #325) routes runtime file operations on a floating note to the notes folder",
+          "src/renderer/src/runtime/runtime-floating-notes-file-address.test.ts::floating notes file address (aidev02 #325) selects the notes folder for a floating workspace rooted there",
+          "src/renderer/src/store/slices/editor/tabs/untitled-file-cleanup-floating-note.test.ts::closing an untouched floating note deletes nothing when the note has content",
+          "src/renderer/src/store/slices/editor/tabs/untitled-file-cleanup-floating-note.test.ts::closing an untouched floating note deletes the note by its own path, not by a bare name in the terminal directory",
+          "src/renderer/src/store/slices/editor/tabs/untitled-file-cleanup-floating-note.test.ts::closing an untouched floating note keeps the relative delete for a floating file outside the notes folder",
+          "src/renderer/src/web/web-preload-api-floating-markdown.test.ts::web getFloatingMarkdownDirectory (#325) returns an empty string before pairing, without calling the server",
+          "src/renderer/src/web/web-preload-api-floating-markdown.test.ts::web getFloatingMarkdownDirectory (#325) returns an empty string, never rejects, when the server does not answer",
+          "src/renderer/src/web/web-preload-api-floating-markdown.test.ts::web getFloatingMarkdownDirectory (#325) returns the paired server notes directory (was always an empty string)",
+          "src/renderer/src/web/web-preload-api-floating-session-reload.test.ts::web session reload keeps floating tabs (#325) a paired client reads its saved floating tabs back after a reload",
+          "src/renderer/src/web/web-preload-api-floating-session-reload.test.ts::web session reload keeps floating tabs (#325) an unpaired client reads the same floating tabs back"
+        ]
+      },
+      "title": "Defaults and floating workspace"
+    },
+    {
+      "break": {
+        "expect_fail": [
+          "src/main/runtime/runtime-rpc-websocket-bind-host-composition.test.ts::Electron serve composition keeps a pinned bind on loopback (aidev02 loopback-bind) composes Electron argv \"--serve\" into lifecycle-safe loopback",
+          "src/main/runtime/runtime-rpc-websocket-bind-host-composition.test.ts::Electron serve composition keeps a pinned bind on loopback (aidev02 loopback-bind) composes Electron argv \"serve\" into lifecycle-safe loopback"
+        ],
+        "patch": "loopback-bind.patch"
+      },
+      "commits": ["c81bc5a501ac8fe751c941c492cc8e12058ced8f"],
+      "files": [
+        "src/cli/handlers/core.ts",
+        "src/cli/index-serve-command.test.ts",
+        "src/cli/runtime/launch.test.ts",
+        "src/cli/serve-electron-flag-parity.test.ts",
+        "src/cli/specs/serve.ts",
+        "src/main/startup/main-process-runtime-launch.ts",
+        "src/main/startup/serve-mode-argv.test.ts",
+        "src/main/startup/serve-mode-argv.ts",
+        "src/main/startup/serve-options.test.ts",
+        "src/main/startup/serve-options.ts",
+        "src/shared/orcad-serve-argv.ts",
+        "src/shared/serve-option-validation.test.ts",
+        "src/shared/serve-option-validation.ts"
+      ],
+      "id": "loopback-bind",
+      "known_conflicts": [],
+      "live": [
+        "In a workspace, `orca serve` listens on 127.0.0.1 only and no non-loopback listener of the Orca server exists (`ss -ltn`)"
+      ],
+      "sensitive": true,
+      "tests": {
+        "e2e": [],
+        "recipe": [
+          "src/main/runtime/runtime-rpc-websocket-bind-host-composition.test.ts::Electron serve composition keeps a pinned bind on loopback (aidev02 loopback-bind) composes Electron argv \"--serve\" into lifecycle-safe loopback",
+          "src/main/runtime/runtime-rpc-websocket-bind-host-composition.test.ts::Electron serve composition keeps a pinned bind on loopback (aidev02 loopback-bind) composes Electron argv \"serve\" into lifecycle-safe loopback",
+          "src/main/runtime/runtime-rpc-websocket-bind-host-composition.test.ts::Electron serve composition keeps a pinned bind on loopback (aidev02 loopback-bind) leaves unpinned Electron serve and desktop composition unchanged"
+        ],
+        "survival": [
+          "src/main/runtime/runtime-rpc-websocket-bind-host-composition.test.ts::Electron serve composition keeps a pinned bind on loopback (aidev02 loopback-bind) composes Electron argv \"--serve\" into lifecycle-safe loopback",
+          "src/main/runtime/runtime-rpc-websocket-bind-host-composition.test.ts::Electron serve composition keeps a pinned bind on loopback (aidev02 loopback-bind) composes Electron argv \"serve\" into lifecycle-safe loopback",
+          "src/main/runtime/runtime-rpc-websocket-bind-host-composition.test.ts::Electron serve composition keeps a pinned bind on loopback (aidev02 loopback-bind) leaves unpinned Electron serve and desktop composition unchanged"
+        ]
+      },
+      "title": "Loopback bind"
+    },
+    {
+      "break": {
+        "expect_fail": [
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 3",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 4",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 5"
+        ],
+        "patch": "mobile-pairing.patch"
+      },
+      "commits": ["fd4d3cbfa408ceb3f389b35a80bd565b7edc70db"],
+      "files": [
+        "config/process-host-direct-import-baseline.txt",
+        "src/main/runtime/construction/runtime-composition-parity.test.ts",
+        "src/main/runtime/runtime-rpc-browser-mobile-pairing-delegated.test.ts",
+        "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts",
+        "src/main/runtime/runtime-rpc-websocket-bind-host-composition.test.ts",
+        "src/main/runtime/runtime-rpc/runtime-rpc-browser-mobile-pairing.ts",
+        "src/main/runtime/runtime-rpc/runtime-rpc-pairing-types.ts",
+        "src/main/runtime/runtime-rpc/runtime-rpc-pairing.ts",
+        "src/main/runtime/runtime-rpc/runtime-rpc-state.ts",
+        "src/main/runtime/runtime-rpc/runtime-rpc-websocket-dispatch.ts",
+        "src/main/startup/main-process-runtime-launch.ts",
+        "src/preload/api/mobile-api.ts",
+        "src/renderer/src/components/mobile/MobileHero.test.tsx",
+        "src/renderer/src/components/mobile/MobileHeroPairedDevices.tsx",
+        "src/renderer/src/components/mobile/MobilePage.tsx",
+        "src/renderer/src/components/mobile/MobilePageContent.tsx",
+        "src/renderer/src/components/mobile/NetworkInterfacePicker.test.tsx",
+        "src/renderer/src/components/mobile/NetworkInterfacePicker.tsx",
+        "src/renderer/src/components/mobile/paired-mobile-devices.ts",
+        "src/renderer/src/components/mobile/use-mobile-page-paired-devices.test.ts",
+        "src/renderer/src/components/mobile/use-mobile-page-paired-devices.ts",
+        "src/renderer/src/components/settings/MobilePairedDevicesSection.tsx",
+        "src/renderer/src/components/settings/MobilePane.pending-grants.test.tsx",
+        "src/renderer/src/components/settings/MobilePane.tsx",
+        "src/renderer/src/web/preload-api/web-mobile-api.test.ts",
+        "src/renderer/src/web/preload-api/web-mobile-api.ts"
+      ],
+      "id": "mobile-pairing",
+      "known_conflicts": [],
+      "live": [
+        "Pair a phone with the owner offer, reconnect it, see it listed for the owner, revoke it; a delegated phone cannot manage pairings"
+      ],
+      "sensitive": true,
+      "tests": {
+        "e2e": [],
+        "recipe": [
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing-delegated.test.ts::owner pairing management and delegated phones lists this host’s own phones and pending codes, not delegated ones",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing-delegated.test.ts::owner pairing management and delegated phones refuses to revoke a delegated phone and still revokes an own one",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route accepts a key-authenticated runtime socket and refuses a key-authenticated phone",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route authenticates management, isolates scopes and revokes durably (disabled)",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route authenticates management, isolates scopes and revokes durably (legacy)",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route authenticates management, isolates scopes and revokes durably (native)",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route normalizes a validated native helper root to the canonical pairing endpoint",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route normalizes the operator HTTPS route without changing its path",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route refuses unknown native configuration and malformed helper output",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 0",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 1",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 10",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 11",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 2",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 3",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 4",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 5",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 6",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 7",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 8",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 9",
+          "src/renderer/src/components/settings/MobilePane.pending-grants.test.tsx::MobilePane pending pairing grants shows pending grants for revoke while QR polling counts only connected devices",
+          "src/renderer/src/web/preload-api/web-mobile-api.test.ts::browser mobile API does not report an unavailable runtime as an empty device list",
+          "src/renderer/src/web/preload-api/web-mobile-api.test.ts::browser mobile API returns safe actionable forbidden errors instead of raw transport content",
+          "src/renderer/src/web/preload-api/web-mobile-api.test.ts::browser mobile API returns safe actionable invalid_advertised_endpoint errors instead of raw transport content",
+          "src/renderer/src/web/preload-api/web-mobile-api.test.ts::browser mobile API returns safe actionable owner_route_unavailable errors instead of raw transport content",
+          "src/renderer/src/web/preload-api/web-mobile-api.test.ts::browser mobile API returns safe actionable relay_pending_conflict errors instead of raw transport content",
+          "src/renderer/src/web/preload-api/web-mobile-api.test.ts::browser mobile API returns safe actionable unauthorized errors instead of raw transport content",
+          "src/renderer/src/web/preload-api/web-mobile-api.test.ts::browser mobile API returns safe actionable unknown_method errors instead of raw transport content",
+          "src/renderer/src/web/preload-api/web-mobile-api.test.ts::browser mobile API returns safe actionable unsupported_connection_mode errors instead of raw transport content",
+          "src/renderer/src/web/preload-api/web-mobile-api.test.ts::browser mobile API uses the existing authenticated runtime path without fabricating NICs"
+        ],
+        "survival": [
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing-delegated.test.ts::owner pairing management and delegated phones lists this host’s own phones and pending codes, not delegated ones",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing-delegated.test.ts::owner pairing management and delegated phones refuses to revoke a delegated phone and still revokes an own one",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route accepts a key-authenticated runtime socket and refuses a key-authenticated phone",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route authenticates management, isolates scopes and revokes durably (disabled)",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route authenticates management, isolates scopes and revokes durably (legacy)",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route authenticates management, isolates scopes and revokes durably (native)",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route normalizes a validated native helper root to the canonical pairing endpoint",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route normalizes the operator HTTPS route without changing its path",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route refuses unknown native configuration and malformed helper output",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 0",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 1",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 10",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 11",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 2",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 3",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 4",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 5",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 6",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 7",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 8",
+          "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts::browser mobile pairing owner route rejects unsafe configured route 9",
+          "src/renderer/src/components/settings/MobilePane.pending-grants.test.tsx::MobilePane pending pairing grants shows pending grants for revoke while QR polling counts only connected devices",
+          "src/renderer/src/web/preload-api/web-mobile-api.test.ts::browser mobile API does not report an unavailable runtime as an empty device list",
+          "src/renderer/src/web/preload-api/web-mobile-api.test.ts::browser mobile API returns safe actionable forbidden errors instead of raw transport content",
+          "src/renderer/src/web/preload-api/web-mobile-api.test.ts::browser mobile API returns safe actionable invalid_advertised_endpoint errors instead of raw transport content",
+          "src/renderer/src/web/preload-api/web-mobile-api.test.ts::browser mobile API returns safe actionable owner_route_unavailable errors instead of raw transport content",
+          "src/renderer/src/web/preload-api/web-mobile-api.test.ts::browser mobile API returns safe actionable relay_pending_conflict errors instead of raw transport content",
+          "src/renderer/src/web/preload-api/web-mobile-api.test.ts::browser mobile API returns safe actionable unauthorized errors instead of raw transport content",
+          "src/renderer/src/web/preload-api/web-mobile-api.test.ts::browser mobile API returns safe actionable unknown_method errors instead of raw transport content",
+          "src/renderer/src/web/preload-api/web-mobile-api.test.ts::browser mobile API returns safe actionable unsupported_connection_mode errors instead of raw transport content",
+          "src/renderer/src/web/preload-api/web-mobile-api.test.ts::browser mobile API uses the existing authenticated runtime path without fabricating NICs"
+        ]
+      },
+      "title": "Mobile pairing"
+    },
+    {
+      "break": {
+        "expect_fail": [
+          "src/main/persistence/applying-settings/persistence-ai-vault-search-default.test.ts::session search default is on for a brand-new profile",
+          "src/main/persistence/applying-settings/persistence-ai-vault-search-default.test.ts::session search default is on with the shipped history bound when the profile has no stored value",
+          "src/main/persistence/applying-settings/persistence-ai-vault-search-default.test.ts::session search default stays off after default-on, toggle off, save and reload",
+          "src/main/persistence/applying-settings/persistence-ai-vault-search-default.test.ts::session search default writes the merged default back on save, so it becomes a stored value"
+        ],
+        "patch": "session-search.patch"
+      },
+      "commits": [
+        "0e4f4957e89efba39a8512266de435a9f18bc13b",
+        "780594c521aaa2399b242b0022045017f4a77436"
+      ],
+      "files": [
+        "src/main/persistence/applying-settings/persistence-ai-vault-search-default.test.ts",
+        "src/shared/ai-vault-search-settings.test.ts",
+        "src/shared/default-global-settings.ts",
+        "src/shared/global-settings-types.ts"
+      ],
+      "id": "session-search",
+      "known_conflicts": [],
+      "live": ["Session search is on in a new profile and reaches back 15 days"],
+      "sensitive": false,
+      "tests": {
+        "e2e": [],
+        "recipe": [
+          "src/main/persistence/applying-settings/persistence-ai-vault-search-default.test.ts::session search default is on for a brand-new profile",
+          "src/main/persistence/applying-settings/persistence-ai-vault-search-default.test.ts::session search default is on with the shipped history bound when the profile has no stored value",
+          "src/main/persistence/applying-settings/persistence-ai-vault-search-default.test.ts::session search default keeps a stored off through load and a second reload",
+          "src/main/persistence/applying-settings/persistence-ai-vault-search-default.test.ts::session search default reads a stored object without enabled as off instead of merging the default in",
+          "src/main/persistence/applying-settings/persistence-ai-vault-search-default.test.ts::session search default stays off after default-on, toggle off, save and reload",
+          "src/main/persistence/applying-settings/persistence-ai-vault-search-default.test.ts::session search default writes the merged default back on save, so it becomes a stored value"
+        ],
+        "survival": [
+          "src/main/persistence/applying-settings/persistence-ai-vault-search-default.test.ts::session search default is on for a brand-new profile",
+          "src/main/persistence/applying-settings/persistence-ai-vault-search-default.test.ts::session search default is on with the shipped history bound when the profile has no stored value",
+          "src/main/persistence/applying-settings/persistence-ai-vault-search-default.test.ts::session search default keeps a stored off through load and a second reload",
+          "src/main/persistence/applying-settings/persistence-ai-vault-search-default.test.ts::session search default reads a stored object without enabled as off instead of merging the default in",
+          "src/main/persistence/applying-settings/persistence-ai-vault-search-default.test.ts::session search default stays off after default-on, toggle off, save and reload",
+          "src/main/persistence/applying-settings/persistence-ai-vault-search-default.test.ts::session search default writes the merged default back on save, so it becomes a stored value"
+        ]
+      },
+      "title": "Session search"
+    }
+  ],
+  "commands": {
+    "compile": "build:packages",
+    "e2e": "test:e2e",
+    "install": "install:release",
+    "lint": "lint",
+    "test_json": "test",
+    "typecheck": "typecheck"
+  },
+  "gap_table": [
+    {
+      "behavior": "loopback-bind",
+      "gap": "The checks that --bind accepts only loopback hosts, that an unusable --bind value is refused before spawning, and the requested loopback listener were asserted by seven upstream tests that upstream deleted (serve-options, serve-mode-argv, serve-option-validation, index-serve-command, runtime launch, serve-electron-flag-parity and runtime-rpc-websocket-bind-host). The surviving composition test covers the pinned bind only. The assertion for refusing non-loopback exposure goes into tests.survival (gate G14) or a person signs this row off.",
+      "signed_off_by": null
+    },
+    {
+      "behavior": "mobile-pairing",
+      "gap": "The offer, QR, accept and reconnect checks lived in upstream tests that upstream deleted (mobile-pairing-qr, MobilePane, MobileHero, NetworkInterfacePicker, paired-mobile-devices, use-mobile-page-paired-devices, runtime-rpc-mobile-method-allowlist, runtime-composition-parity). The surviving fork tests cover the owner route, revoke, delegated phones, owner visibility and refusal of an unauthorized phone, not offer, accept and reconnect.",
+      "signed_off_by": null
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "gap": "The redacted baseline defaults were asserted by upstream tests that upstream deleted (constants.test.ts, persistence-settings-ui-defaults, persistence-settings-update, normalize-loaded-global-settings, the sidebar defaults tests); only create-project-defaults and structured-agent-native-chat-defaults survive, so a change of the other shipped defaults is not caught by a surviving test.",
+      "signed_off_by": null
+    },
+    {
+      "behavior": "session-search",
+      "gap": "The boundaries of the reviewed 15-day historyDays default were asserted by ai-vault-search-settings.test.ts, which upstream deleted; the surviving persistence test covers the default, the stored off and the save, not the boundary values.",
+      "signed_off_by": null
+    },
+    {
+      "behavior": "agent-sleep",
+      "gap": "The coordinator and planner unit tests of upstream (agent-hibernation-coordinator.test.ts deleted, agent-hibernation-planner.test.ts moved to lib/agent-session/hibernation/) are not in the surviving fork tests; the fork planner-coordinator test covers the protected coordinator while a worker is open or unknown, and the settings tests cover default on, conversion, opt-out and the custom timeout.",
+      "signed_off_by": null
+    }
+  ],
+  "min_recipe_tests": 210,
+  "not_carried": [
+    {
+      "commit": "0019b32a6805e68aecd182603756aafccb339943",
+      "reason": "owner decision of 6 Dec: nested worker depth fork change dropped, upstream default 4 taken"
+    },
+    {
+      "commit": "128ee2031d26349b024ab9add4ff0472f354875c",
+      "reason": "owner decision of 6 Dec: nested worker depth fork change dropped, upstream default 4 taken"
+    }
+  ],
+  "retired": [
+    {
+      "old_path": "src/cli/index-serve-command.test.ts",
+      "reason": "Listed for loopback-bind. Upstream deleted it in 87631616a8b (test: remove 60 low-value storage and CLI tests (#38631)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/cli/runtime/launch.test.ts",
+      "reason": "Listed for loopback-bind. Upstream deleted it in 2cffdeda72c (test: cut the suite to the tests that guard real invariants (#46786)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/cli/serve-electron-flag-parity.test.ts",
+      "reason": "Listed for loopback-bind. Upstream deleted it in 560a22e00f4 (refactor(cli): organize command dispatch and orchestration owners (#41562)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/main/persistence/applying-settings/persistence-native-chat-upgrade-tip-audience.test.ts",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 76cf164cf96 (Chat UI leaves Experimental: each agent's Chat or CLI choice decides what opens (#36110)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/main/persistence/applying-settings/persistence-settings-ui-defaults.test.ts",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 4aacd00b046 (test: remove 14 low-value suites and trim 15 others (#42999)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/main/persistence/applying-settings/persistence-settings-update.test.ts",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 2cffdeda72c (test: cut the suite to the tests that guard real invariants (#46786)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/main/persistence/loading-store/normalize-loaded-global-settings.test.ts",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream moved it in 386afed0ca5 (refactor(persistence): organize profile state and Store domains (#41106)) and deleted the moved file later; no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/main/runtime/construction/runtime-composition-parity.test.ts",
+      "reason": "Listed for mobile-pairing. Upstream deleted it in 6de93713ef8 (test: remove 439 low-value browser and runtime tests (#39318)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/main/runtime/mobile-pairing-qr.test.ts",
+      "reason": "Listed for mobile-pairing. Upstream deleted it in ed3e82a2e70 (test: remove 699 low-value test declarations and 116 suites (#37002)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/main/runtime/orca-runtime-terminal-saved-name-respawn.test.ts",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream moved it in 87788aeae5f (refactor(runtime): group terminal execution owners (#38517)) and deleted the moved file later; no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/main/runtime/orca-runtime.test.ts",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 3a0e9a27d0a (refactor: organize backend runtime by defining owner (#39625)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/main/runtime/orchestration/db/dispatch-depth.test.ts",
+      "reason": "Listed for the nested worker depth behavior that the owner dropped on 6 Dec 2026 (O-12). Upstream deleted it in 2cffdeda72c (test: cut the suite to the tests that guard real invariants (#46786)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/main/runtime/rpc/methods/terminal-create-idempotency.test.ts",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream moved it in 0314da7ed82 (refactor(main): group RPC and orchestration modules by owner (#38813)) and deleted the moved file later; no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/main/runtime/runtime-rpc-mobile-method-allowlist.test.ts",
+      "reason": "Listed for mobile-pairing. Upstream moved it in 18bab90efa4 (refactor(main): group client RPC pairing and host runtime owners (#38584)) and deleted the moved file later; no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/main/runtime/runtime-rpc-websocket-bind-host.test.ts",
+      "reason": "Listed for loopback-bind. Upstream moved it in 18bab90efa4 (refactor(main): group client RPC pairing and host runtime owners (#38584)) and deleted the moved file later; no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/main/startup/serve-mode-argv.test.ts",
+      "reason": "Listed for loopback-bind. Upstream moved it in 7fea1779d0f (refactor(startup): group launch and platform startup owners (#41613)) and deleted the moved file later; no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/main/startup/serve-options.test.ts",
+      "reason": "Listed for loopback-bind. Upstream deleted it in 74df8bf42e5 (test: remove 997 low-value test declarations (#38058)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/renderer/src/components/editor/editor-autosave-controller.test.ts",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream moved it in 8d0e7a1bc63 (refactor: organize markdown and editor document owners (#38037)) and deleted the moved file later; no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/renderer/src/components/mobile/MobileHero.test.tsx",
+      "reason": "Listed for mobile-pairing. Upstream deleted it in 39274933719 (test: remove low-value renderer followup suites (#38310)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/renderer/src/components/mobile/NetworkInterfacePicker.test.tsx",
+      "reason": "Listed for mobile-pairing. Upstream deleted it in 5f226987f1c (test: remove 279 low-value tests (#39527)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/renderer/src/components/mobile/paired-mobile-devices.test.ts",
+      "reason": "Listed for mobile-pairing. Upstream deleted it in 0ec31ab47bd (test: remove 55 low-value suites and trim redundant cases (#42633)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/renderer/src/components/mobile/use-mobile-page-paired-devices.test.ts",
+      "reason": "Listed for mobile-pairing. Upstream deleted it in e9b1aabe73a (test: remove 48 low-value suites (#42951)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/renderer/src/components/settings/MobilePane.test.tsx",
+      "reason": "Listed for mobile-pairing. Upstream moved it in 76472f27ce0 (refactor(settings): group runtime and host owners (#37804)) and deleted the moved file later; no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/renderer/src/components/settings/OrchestrationPane.test.tsx",
+      "reason": "Listed for the nested worker depth behavior that the owner dropped on 6 Dec 2026 (O-12). Upstream moved it in 11baf7a82e6 (refactor(settings): group agent, account and repository owners (#37817)) and deleted the moved file later; no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/renderer/src/components/sidebar/AddRepoDialogStepContent.test.tsx",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 1afbd1d5597 (test: remove eight low-value suites and 198 individual cases (#36650)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/renderer/src/components/sidebar/SidebarNav.test.tsx",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 8d0a23231c7 (test: remove low-value sidebar tests (#38516)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/renderer/src/components/sidebar/clone-defaults.test.ts",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream moved it in 1d5466b43c8 (refactor: group sidebar admission and workspace creation owners (#38068)) and deleted the moved file later; no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/renderer/src/components/sidebar/useAddRepoCloneFlow.test.ts",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 10e35fd76d7 (test: remove 226 low-value tests (#36737)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/renderer/src/components/sidebar/useCreateProjectDefaults.test.ts",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 0d9e02754e6 (test: remove low-value suites and cases (#36766)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/renderer/src/components/sidebar/workspace-kanban-card-pointer-drag-dom.test.ts",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream moved it in 94fd9ab0c25 (refactor: organize workspace lists boards and catalog owners (#38092)) and deleted the moved file later; no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/renderer/src/components/terminal-pane/pty-connection-spawn-and-startup.test.ts",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 051bc5bc157 (refactor(terminal): organize PTY connection lifecycle owners (#39188)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/renderer/src/components/terminal-pane/terminal-shutdown-layout-capture.test.ts",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream moved it in 7823b122f14 (refactor(renderer): organize terminal pane lifecycle and layout owners (#39242)) and deleted the moved file later; no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/renderer/src/components/terminal/terminal-tab-actions-kill-all.test.ts",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in fe4595d6d66 (test: remove 11 low-value suites and 157 individual cases (#36703)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/renderer/src/components/terminal/terminal-tab-actions-unified-close.test.ts",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 225baa2477a (refactor(web): group API and session sync modules by feature (#43403)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/renderer/src/components/terminal/terminal-tab-actions.test.ts",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 1c78f83d88d (test: remove terminal close and import setter projection suites (#41883)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/renderer/src/lib/agent-hibernation-coordinator.test.ts",
+      "reason": "Listed for agent-sleep. Upstream moved it in 3228095e973 (refactor(renderer): organize launch, workspace, browser and search owners (#38845)) and deleted the moved file later; no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/renderer/src/lib/agent-hibernation-planner.test.ts",
+      "reason": "Listed for agent-sleep. Upstream moved it in 3228095e973 (refactor(renderer): organize launch, workspace, browser and search owners (#38845)) to src/renderer/src/lib/agent-session/hibernation/agent-hibernation-planner.test.ts, where it still exists at v1.4.288; the manifest names the new path once the port merges",
+      "replacement": "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-planner.test.ts"
+    },
+    {
+      "old_path": "src/renderer/src/lib/terminal-worktree-route.test.ts",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 70c2a36dc08 (test: remove 89 low-value renderer tests (#37533)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/renderer/src/store/slices/terminal-tab-retirement-store.test.ts",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream moved it in c231b5d7da8 (refactor: place renderer store state with defining feature owners (#39508)) and deleted the moved file later; no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/renderer/src/store/slices/terminal-tab-retirement.test.ts",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in c2257e33a04 (test: remove 20 low-value renderer store tests (#37800)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/renderer/src/web/web-preload-api-workspace-catalog.test.ts",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream moved it in 225baa2477a (refactor(web): group API and session sync modules by feature (#43403)) and deleted the moved file later; no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/renderer/src/web/web-workspace-session.test.ts",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 44e63bb18e6 (test: remove 194 low-value renderer web tests (#37668)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/shared/ai-vault-search-settings.test.ts",
+      "reason": "Listed for session-search. Upstream deleted it in 4e3ee00eda8 (test: remove 167 low-value shared agent tests (#37791)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/shared/constants.test.ts",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in bd684612805 (test: remove 264 low-value tests (#39500)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/shared/nested-worker-depth.test.ts",
+      "reason": "Listed for the nested worker depth behavior that the owner dropped on 6 Dec 2026 (O-12). Upstream deleted it in 95fadd01bab (test: remove 321 low-value main and shared tests (#39429)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/shared/serve-option-validation.test.ts",
+      "reason": "Listed for loopback-bind. Upstream deleted it in a523f1d4c59 (test: remove 32 low-value shared helper tests (#39475)); no file with this test exists at v1.4.288",
+      "replacement": null
+    },
+    {
+      "old_path": "src/main/persistence/applying-settings/persistence-nested-worker-depth-default.test.ts",
+      "reason": "Owner decision of 6 Dec 2026 (O-12): the nested worker depth fork change is dropped and the port takes upstream default 4, so this fork-only test of the depth default of 2 is not carried and has no successor",
+      "replacement": null
+    }
+  ],
+  "rows": [
+    {
+      "behavior": "agent-sleep",
+      "path": "src/main/persistence/applying-settings/default-on-migration-guards.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/main/persistence/applying-settings/persistence-settings-ui-defaults.test.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/main/persistence/loading-store/normalize-loaded-global-settings.test.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/main/persistence/loading-store/normalize-loaded-global-settings.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/main/persistence/loading-store/prepare-loaded-profile-settings.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/renderer/src/lib/agent-hibernation-coordinator.test.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/renderer/src/lib/agent-hibernation-pane-eligibility.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/renderer/src/lib/agent-hibernation-planner.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/renderer/src/web/preload-api/web-preference-normalization.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/renderer/src/web/preload-api/web-preferences-store.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/renderer/src/web/preload-api/web-settings-api.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/renderer/src/web/web-preload-api-agent-sleep.test.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/renderer/src/web/web-preload-api-settings.test.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/shared/agent-hibernation-settings.test.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/shared/agent-hibernation-settings.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/shared/constants.test.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/shared/default-global-settings.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/shared/global-settings-types.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "config/focus-setting-read-baseline.txt"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "config/renderer-layout-writer-baseline.txt"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/cli/handlers/agent-hooks.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/cli/runtime-client-deferral.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/main/ipc/repos-create.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/main/persistence/applying-settings/persistence-native-chat-upgrade-tip-audience.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/main/persistence/applying-settings/persistence-settings-ui-defaults.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/main/persistence/applying-settings/persistence-settings-update.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/main/persistence/applying-settings/persistence-source-control-ai-migration.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/main/persistence/applying-settings/terminal-settings-migrations.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/main/persistence/loading-store/normalize-loaded-global-settings.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/main/persistence/loading-store/normalize-loaded-global-settings.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/main/persistence/persistence-cohort-and-identity-migration.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/main/persistence/terminal-topology/persistence-terminal-option-key-migration.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/main/runtime/construction/runtime-file-command-state.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/main/runtime/files/chat-scratch-file-root.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/main/runtime/files/floating-notes-file-root.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/main/runtime/orca-runtime-tests/terminal-creation-and-readiness-part-03.spec.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/main/runtime/orca-runtime-tests/worktree-selector-resolution.spec.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/main/runtime/rpc/methods/files-floating-markdown-methods.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/main/runtime/rpc/methods/files.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/main/runtime/rpc/methods/terminal-create-floating-cwd.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/main/runtime/rpc/methods/terminal/terminal-lifecycle-methods.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/main/runtime/runtime-client-agent-launch-settings-durability.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/main/runtime/runtime-floating-launch-cwd.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/main/runtime/runtime-server-environment-commands.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/main/runtime/structured-agent-native-chat-defaults.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/app-shell/AppBackgroundServices.tsx"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/app-shell/app-root-editor-save.test.tsx"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/NewWorkspaceComposerModal.agent-surface.test.tsx"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/TerminalSurface.tsx"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/agent-session-continuation/AgentSessionContinuationDialog.test.tsx"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/dashboard/useLiveDashboardSnapshot.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/editor/floating-note-web-save.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/floating-terminal/use-floating-terminal-create-actions.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-geometry.cwd.test.tsx"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-geometry.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-store-state.runtime-key.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-store-state.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/right-sidebar/source-control-action-dialog.test-fixture.tsx"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/settings/ChatSettingsSection.test.tsx"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/settings/FloatingWorkspacePane.tsx"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/settings/FloatingWorkspacePane.web-picker.test.tsx"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/settings/NativeChatProvidersSetting.test.tsx"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/settings/__fixtures__/settings-persistence-test-fixture.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/settings/repository/RepositoryPane.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/sidebar/AddRepoCloneStep.tsx"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/sidebar/AddRepoDialogStepContent.test.tsx"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/sidebar/CreateProjectLocationField.tsx"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/sidebar/SidebarNav.test.tsx"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/sidebar/create-project-defaults.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/sidebar/create-project-defaults.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/sidebar/useAddRepoCloneFlow.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/sidebar/useAddRepoCloneFlow.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/sidebar/useCreateProjectDefaults.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/sidebar/workspace-kanban-card-pointer-drag-dom.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/sidebar/workspace-kanban-card-pointer-drag-overlay.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/tab-bar/use-new-tab-agent-menu-host-preferences.test.tsx"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/tab-bar/use-new-tab-agent-menu-rows-owner.test.tsx"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/tab-bar/use-new-tab-agent-menu-rows.test.tsx"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/terminal-pane/agent-pre-ready-typed-draft.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/terminal-pane/pty-connection-remote-runtime-attach.spec.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/terminal-pane/pty-connection/agent-idle-working-handlers.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/terminal-pane/remote-runtime-pty-transport-floating-cwd.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/terminal-pane/remote-runtime-pty-transport.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/terminal-pane/terminal-shutdown-layout-capture.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/terminal-pane/terminal-shutdown-layout-capture.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/i18n/locales/en.json"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/i18n/locales/es.json"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/i18n/locales/fr.json"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/i18n/locales/ja.json"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/i18n/locales/ko.json"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/i18n/locales/zh.json"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/lib/editor-file-operation-owner-web-floating.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/lib/editor-file-operation-owner.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/lib/floating-workspace-tab-creation-web-markdown.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/lib/floating-workspace-tab-creation.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/lib/host-chat-program.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/lib/terminal-worktree-route-web-floating.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/lib/terminal-worktree-route.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/runtime/runtime-file-read-client.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/runtime/runtime-file-routing.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/runtime/runtime-file-watch-client.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/runtime/runtime-floating-notes-file-address.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/runtime/runtime-floating-notes-file-address.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/store/slices/editor/tabs/untitled-file-cleanup-floating-note.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/store/slices/editor/tabs/untitled-file-cleanup.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/web/preload-api/web-app-api.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/web/preload-api/web-floating-workspace-cwd.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/web/preload-api/web-floating-workspace.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/web/preload-api/web-pr-bot-author-override.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/web/preload-api/web-preferences-store.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/web/preload-api/web-settings-api.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/web/preload-api/web-storage.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/web/preload-api/web-workspace-session-api.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/web/web-preload-api-floating-cwd.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/web/web-preload-api-floating-markdown.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/web/web-preload-api-floating-session-reload.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/web/web-preload-api-floating-workspace.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/web/web-preload-api-workspace-catalog.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/web/web-preload-api.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/web/web-workspace-session-floating.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/web/web-workspace-session.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/shared/constants.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/shared/constants.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/shared/default-global-settings.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/shared/rpc-contract/files-params.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/shared/rpc-contract/rpc-params-catalog.generated.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/shared/tui-agent-selection.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/shared/wsl-move/wsl-move-storage-dispositions.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "tests/e2e/activity-agent-pane-isolation.spec.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "tests/e2e/codex-ctrl-c-status.spec.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "tests/e2e/helpers/terminal-pane-title-actions.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "tests/e2e/helpers/terminal-restart-persistence.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "tests/e2e/paired-remote-pane-layout-retry.spec.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "tests/e2e/pr11346-selected-runtime-add.spec.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "tests/e2e/sidebar-folder-keyboard-navigation.spec.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "tests/e2e/structured-agent-session-launch-admission.unit.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "tests/e2e/structured-chat-tabs-open-close.spec.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "tests/e2e/terminal-pane-title-editing.spec.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "tests/e2e/terminal-paste-ownership.spec.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "tests/e2e/worktree-lineage.spec.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "tests/e2e/worktree.spec.ts"
+    },
+    {
+      "behavior": "loopback-bind",
+      "path": "src/cli/handlers/core.ts"
+    },
+    {
+      "behavior": "loopback-bind",
+      "path": "src/cli/index-serve-command.test.ts"
+    },
+    {
+      "behavior": "loopback-bind",
+      "path": "src/cli/runtime/launch.test.ts"
+    },
+    {
+      "behavior": "loopback-bind",
+      "path": "src/cli/serve-electron-flag-parity.test.ts"
+    },
+    {
+      "behavior": "loopback-bind",
+      "path": "src/cli/specs/serve.ts"
+    },
+    {
+      "behavior": "loopback-bind",
+      "path": "src/main/startup/main-process-runtime-launch.ts"
+    },
+    {
+      "behavior": "loopback-bind",
+      "path": "src/main/startup/serve-mode-argv.test.ts"
+    },
+    {
+      "behavior": "loopback-bind",
+      "path": "src/main/startup/serve-mode-argv.ts"
+    },
+    {
+      "behavior": "loopback-bind",
+      "path": "src/main/startup/serve-options.test.ts"
+    },
+    {
+      "behavior": "loopback-bind",
+      "path": "src/main/startup/serve-options.ts"
+    },
+    {
+      "behavior": "loopback-bind",
+      "path": "src/shared/orcad-serve-argv.ts"
+    },
+    {
+      "behavior": "loopback-bind",
+      "path": "src/shared/serve-option-validation.test.ts"
+    },
+    {
+      "behavior": "loopback-bind",
+      "path": "src/shared/serve-option-validation.ts"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "config/process-host-direct-import-baseline.txt"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/main/runtime/construction/runtime-composition-parity.test.ts"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/main/runtime/runtime-rpc-browser-mobile-pairing-delegated.test.ts"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/main/runtime/runtime-rpc-websocket-bind-host-composition.test.ts"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/main/runtime/runtime-rpc/runtime-rpc-browser-mobile-pairing.ts"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/main/runtime/runtime-rpc/runtime-rpc-pairing-types.ts"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/main/runtime/runtime-rpc/runtime-rpc-pairing.ts"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/main/runtime/runtime-rpc/runtime-rpc-state.ts"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/main/runtime/runtime-rpc/runtime-rpc-websocket-dispatch.ts"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/main/startup/main-process-runtime-launch.ts"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/preload/api/mobile-api.ts"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/renderer/src/components/mobile/MobileHero.test.tsx"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/renderer/src/components/mobile/MobileHeroPairedDevices.tsx"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/renderer/src/components/mobile/MobilePage.tsx"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/renderer/src/components/mobile/MobilePageContent.tsx"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/renderer/src/components/mobile/NetworkInterfacePicker.test.tsx"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/renderer/src/components/mobile/NetworkInterfacePicker.tsx"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/renderer/src/components/mobile/paired-mobile-devices.ts"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/renderer/src/components/mobile/use-mobile-page-paired-devices.test.ts"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/renderer/src/components/mobile/use-mobile-page-paired-devices.ts"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/renderer/src/components/settings/MobilePairedDevicesSection.tsx"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/renderer/src/components/settings/MobilePane.pending-grants.test.tsx"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/renderer/src/components/settings/MobilePane.tsx"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/renderer/src/web/preload-api/web-mobile-api.test.ts"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/renderer/src/web/preload-api/web-mobile-api.ts"
+    },
+    {
+      "behavior": "session-search",
+      "path": "src/main/persistence/applying-settings/persistence-ai-vault-search-default.test.ts"
+    },
+    {
+      "behavior": "session-search",
+      "path": "src/shared/ai-vault-search-settings.test.ts"
+    },
+    {
+      "behavior": "session-search",
+      "path": "src/shared/default-global-settings.ts"
+    },
+    {
+      "behavior": "session-search",
+      "path": "src/shared/global-settings-types.ts"
+    }
+  ],
+  "schema": "aidev02.ownership.v1",
+  "schema_version": 1,
+  "supporting": {
+    "commits": [
+      "32b43e22a9942dd95a2351741446c563eb7dbedc",
+      "70c916b0fcb22f990cb9fc2494606e34f24d119c",
+      "862cfb11e6d72d5372ac4dca85aedde816062ae2",
+      "8f73393f5c25e459211fbce84f494434e7a8c782",
+      "d803a768cd9958d6ea059e35c541fce3c42cf7bf",
+      "d9ffa683b352a9e17888fc50baa01bbab6f95d4b"
+    ],
+    "reason": "Typecheck repairs for the casts of the added tests and for the floating note root fallback: they change test files and one fallback that other behaviors own, and no behavior of its own; fork infrastructure (commits 8f73393f, 32b43e22, d803a768 and d9ffa683): IronOrca issue 2 fork-boundary guard and secret scan, and IronOrca issue 21 fork guard upstream update mode, no application code"
+  }
+}

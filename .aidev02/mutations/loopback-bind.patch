@@ -1,0 +1,12 @@
+diff --git a/src/main/startup/main-process-runtime-launch.ts b/src/main/startup/main-process-runtime-launch.ts
+index 95c1de242ce..54fa6543773 100644
+--- a/src/main/startup/main-process-runtime-launch.ts
++++ b/src/main/startup/main-process-runtime-launch.ts
+@@ -115,7 +115,6 @@ export function installRuntimeRpc(
+           requirePinnedWsPort: true
+         }
+       : {}),
+-    ...(serveOptions?.bindHost !== undefined ? { pinnedBindHost: serveOptions.bindHost } : {}),
+     browserMobilePairingAddress: serveOptions?.noPairing
+       ? undefined
+       : (serveOptions?.pairingAddress ?? undefined),

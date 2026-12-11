@@ -1,0 +1,563 @@
+# orca-port-proof.yml: proves the source of the Orca derivative (the IronOrca fork) on GitHub-hosted runners.
+# It is unrelated to coder-ci-orca-proof.yml in the Coder repository, which proves the template's `orca` profile.
+# Authored in Coder under orca-sync/ironorca/ (so Coder CI tests it) and installed here as
+# .github/workflows/orca-port-proof.yml by a person-merged pull request; the scripts it runs live in
+# .aidev02/proof/ (listed with their sha256 in orca-sync/ironorca/README.md of the Coder repository).
+# The workflow holds no credential, names no deployment gate and runs only on GitHub-hosted machines: every job
+# gets a fresh one in a public repository, and the evidence is the GitHub artifacts of the run
+# (survival, mutation, suite, e2e).
+name: Orca port proof
+
+on:
+  push:
+    branches:
+      - 'port/**'
+      - 'auto/orca-sync-**'
+      - 'auto/orca-trial-**'
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: Commit to prove (40 hex)
+        required: true
+        type: string
+      pristine_tag:
+        description: Upstream stable tag the candidate is compared with (vX.Y.Z)
+        required: true
+        type: string
+      run_full:
+        description: Run the unit suite and lint comparison
+        type: boolean
+        default: true
+      run_mutation:
+        description: Run the mutation proof
+        type: boolean
+        default: true
+      run_e2e:
+        description: Run the end-to-end comparison
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: orca-port-proof-${{ inputs.candidate || github.sha }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  resolve:
+    name: resolve
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      candidate: ${{ steps.r.outputs.candidate }}
+      pristine_tag: ${{ steps.r.outputs.pristine_tag }}
+      run_full: ${{ steps.r.outputs.run_full }}
+      run_mutation: ${{ steps.r.outputs.run_mutation }}
+      run_e2e: ${{ steps.r.outputs.run_e2e }}
+    steps:
+      - name: Resolve the candidate and the pristine tag
+        id: r
+        env:
+          EVENT: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+          IN_CANDIDATE: ${{ inputs.candidate }}
+          IN_TAG: ${{ inputs.pristine_tag }}
+          IN_FULL: ${{ inputs.run_full }}
+          IN_MUTATION: ${{ inputs.run_mutation }}
+          IN_E2E: ${{ inputs.run_e2e }}
+        run: |
+          set -euo pipefail
+          stable='^v[0-9]+\.[0-9]+\.[0-9]+$'
+          if [[ $EVENT == workflow_dispatch ]]; then
+            candidate=$IN_CANDIDATE tag=$IN_TAG full=$IN_FULL mutation=$IN_MUTATION e2e=$IN_E2E
+          else
+            # A push: the pushed head is the candidate and every job runs (the range can touch our files and
+            # the Electron major can change). port/<T> names its tag; a sync or trial branch is
+            # auto/orca-<kind>-<t12>-<b12> and names the target commit by its first 12 hex digits.
+            candidate=$SHA full=true mutation=true e2e=true
+            case $REF_NAME in
+              port/*) tag=${REF_NAME#port/} ;;
+              auto/orca-sync-* | auto/orca-trial-*)
+                rest=${REF_NAME#auto/orca-sync-}
+                rest=${rest#auto/orca-trial-}
+                t12=${rest%%-*}
+                [[ $t12 =~ ^[0-9a-f]{12}$ ]] || { echo "::error::cannot read the target commit from branch $REF_NAME"; exit 1; }
+                tags=$(git ls-remote --tags https://github.com/stablyai/orca.git)
+                # A tag line is "<sha> refs/tags/<tag>"; an annotated tag also has "<sha> refs/tags/<tag>^{}" with the commit.
+                tag=$(printf '%s\n' "$tags" | awk -v t="$t12" '
+                  { n = $2; sub("^refs/tags/", "", n); peeled = (n ~ /\^\{\}$/); sub(/\^\{\}$/, "", n)
+                    if (peeled) commit[n] = $1; else obj[n] = $1 }
+                  END { for (n in obj) { c = (n in commit) ? commit[n] : obj[n]; if (index(c, t) == 1 && n ~ /^v[0-9]+\.[0-9]+\.[0-9]+$/) print n } }')
+                [[ $(printf '%s\n' "$tag" | grep -c .) -eq 1 ]] || { echo "::error::branch $REF_NAME must name exactly one stable upstream tag (found: $tag)"; exit 1; }
+                ;;
+              *) echo "::error::branch $REF_NAME is not a proof branch"; exit 1 ;;
+            esac
+          fi
+          [[ $candidate =~ ^[0-9a-f]{40}$ ]] || { echo "::error::candidate must be 40 hex digits"; exit 1; }
+          [[ $tag =~ $stable ]] || { echo "::error::pristine tag $tag is not a stable tag"; exit 1; }
+          printf 'candidate=%s\npristine_tag=%s\nrun_full=%s\nrun_mutation=%s\nrun_e2e=%s\n' \
+            "$candidate" "$tag" "$full" "$mutation" "$e2e" >> "$GITHUB_OUTPUT"
+
+  proof-fast:
+    name: proof-fast
+    needs: resolve
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Free disk space on the hosted runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h / | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Check out the candidate
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.resolve.outputs.candidate }}
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+      - name: Check out upstream at the pristine tag
+        uses: actions/checkout@v6
+        with:
+          repository: stablyai/orca
+          ref: refs/tags/${{ needs.resolve.outputs.pristine_tag }}
+          path: pristine
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+      - name: Import the upstream tags into the candidate checkout
+        env:
+          PRISTINE_TAG: ${{ needs.resolve.outputs.pristine_tag }}
+        run: |
+          set -euo pipefail
+          # The manifest check reads the highest stable upstream tag merged into the candidate, so the candidate
+          # checkout needs full history and the upstream tags, whatever tags this repository holds.
+          echo pristine >> .git/info/exclude
+          git fetch --no-tags "$GITHUB_WORKSPACE/pristine" '+refs/tags/*:refs/tags/*'
+          git rev-parse --verify "refs/tags/$PRISTINE_TAG^{commit}"
+      - name: Install dependencies
+        id: install
+        continue-on-error: true
+        uses: ./.github/actions/install-node-dependencies
+        with:
+          native-runtime: node
+      - name: Prove survival
+        env:
+          CANDIDATE: ${{ needs.resolve.outputs.candidate }}
+          PRISTINE_TAG: ${{ needs.resolve.outputs.pristine_tag }}
+          INSTALL_OUTCOME: ${{ steps.install.outcome }}
+        run: |
+          set -u
+          proof=$RUNNER_TEMP/proof
+          mkdir -p "$proof"
+          : > "$proof/steps.jsonl"
+          m=.aidev02/ownership.json
+          # The manifest must be valid before anything else counts.
+          if ! bash .aidev02/proof/manifest-check.sh --candidate "$GITHUB_WORKSPACE" --upstream-tag "$PRISTINE_TAG"; then
+            echo "::error::manifest-check.sh blocked the candidate"
+            jq -S -n --arg c "$CANDIDATE" --arg t "$PRISTINE_TAG" \
+              '{schema: "orca-sync.survival.v1", schema_version: 1, candidate: $c, pristine_tag: $t, manifest_sha256: "", steps: [], tests: [], unexplained_hunks: 0, pristine_matched_failures: []}' > "$proof/survival.json"
+            exit 1
+          fi
+          msha=$(sha256sum "$m" | cut -d ' ' -f1)
+          script_body() { jq -r --arg n "$1" '.scripts[$n] // empty' package.json; }
+          cmd_name() { jq -r --arg k "$1" '.commands[$k] // empty' "$m"; }
+          # script_run <script name> [args...]: the package.json script body with the arguments appended.
+          script_run() { local body; body=$(script_body "$1"); shift; bash -c "$body \"\$@\"" proof "$@"; }
+          # step <id> <command...>: run it, keep going, record the exit status and the seconds.
+          step() {
+            local id=$1 t0=$SECONDS rc
+            shift
+            "$@"; rc=$?
+            jq -c -n --arg id "$id" --argjson rc "$rc" --argjson d "$((SECONDS - t0))" '{id: $id, exit_code: $rc, duration_s: $d}' >> "$proof/steps.jsonl"
+          }
+          install_rc=0; [[ $INSTALL_OUTCOME == success ]] || install_rc=1
+          jq -c -n --argjson rc "$install_rc" '{id: "install", exit_code: $rc, duration_s: 0}' >> "$proof/steps.jsonl"
+          step compile script_run "$(cmd_name compile)"
+          step typecheck script_run "$(cmd_name typecheck)"
+          # tests: every behavior's tests.survival with the vitest JSON reporter. Each id is reported as passed, failed or
+          # missing, and the step fails unless every id passed. A failing test makes the runner exit non-zero; that is data.
+          run_tests() {
+            local -a files
+            mapfile -t files < <(jq -r '[.behaviors[].tests.survival[]?] | map(sub("::.*$"; "")) | unique[]' "$m")
+            if [[ ${#files[@]} -gt 0 ]]; then
+              script_run "$(cmd_name test_json)" "${files[@]}" --reporter=json --outputFile="$proof/tests.json" || true
+            fi
+            [[ -s $proof/tests.json ]] || echo '{"testResults": []}' > "$proof/tests.json"
+            jq -c -n --slurpfile rep "$proof/tests.json" --slurpfile man "$m" --arg root "$GITHUB_WORKSPACE" '
+              ($rep[0].testResults // [] | map(.name as $n | .assertionResults[]?
+                | {key: (($n | if startswith($root + "/") then ltrimstr($root + "/") else . end) + "::" + .fullName), value: .status}) | from_entries) as $st
+              | $man[0].behaviors[] | .id as $b | .tests.survival[]? as $t | {behavior: $b, id: $t, status: ($st[$t] // "missing")}' > "$proof/tests.jsonl"
+            ! grep -qv '"status":"passed"' "$proof/tests.jsonl"
+          }
+          step tests run_tests
+          # hunk-coverage: the lines our fork commits added that the candidate no longer has. The old tip is the first
+          # parent of the merge of the pristine tag; the base is the highest stable upstream tag merged into it.
+          # shortcut: a dropped line counts as explained when its file is owned by a manifest behavior (files[] or rows[]);
+          # it does not check that a test covers that very hunk. Upgrade when the manifest carries one row per dropped hunk.
+          hunk_coverage() {
+            local pcommit merge old base
+            pcommit=$(git rev-parse "refs/tags/$PRISTINE_TAG^{commit}") || return 1
+            merge=$(git rev-list --first-parent --merges --parents HEAD | awk -v t="$pcommit" '$3 == t { print $1; exit }')
+            [[ -n $merge ]] || { echo "no merge commit of $PRISTINE_TAG on the first-parent history"; return 1; }
+            old=$(git rev-parse "$merge^1")
+            base=$(git tag --merged "$old" --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1)
+            [[ -n $base ]] || { echo "no stable upstream tag is merged into the old tip"; return 1; }
+            git worktree add --detach "$RUNNER_TEMP/old" "$old" > /dev/null || return 1
+            python3 .aidev02/proof/hunk-coverage.py "$RUNNER_TEMP/old" "$(git rev-parse "$base^{commit}")" "$GITHUB_WORKSPACE" "$proof/hunk-coverage.md"
+          }
+          step hunk-coverage hunk_coverage
+          unexplained=0
+          if [[ -s $proof/hunk-coverage.md ]]; then
+            owned=$(jq -r '[.behaviors[].files[]?, .rows[]?.path] | unique[]' "$m")
+            # "## <path> (<n>/<m> missing)" or "## <path> (FILE ABSENT in port, <n> added lines)": the missing count per file.
+            while IFS=$'\t' read -r path count; do
+              [[ -n $path ]] || continue
+              case $path in .aidev02/* | .github/workflows/orca-port-proof.yml) continue ;; esac
+              grep -qxF -- "$path" <<< "$owned" || unexplained=$((unexplained + count))
+            done < <(sed -nE 's/^## (.+) \(([0-9]+)\/[0-9]+ missing\)$/\1\t\2/p; s/^## (.+) \(FILE ABSENT in port, ([0-9]+) added lines\)$/\1\t\2/p' "$proof/hunk-coverage.md")
+          fi
+          if [[ $unexplained -gt 0 ]]; then
+            sed -i '/"id":"hunk-coverage"/d' "$proof/steps.jsonl"
+            jq -c -n '{id: "hunk-coverage", exit_code: 1, duration_s: 0}' >> "$proof/steps.jsonl"
+          fi
+          # shortcut: pristine_matched_failures stays empty here because the pristine tree is not installed in this job;
+          # upgrade when a failing survival test needs the comparison with pristine.
+          jq -S -n --arg c "$CANDIDATE" --arg t "$PRISTINE_TAG" --arg msha "$msha" --argjson unexplained "$unexplained" \
+            --slurpfile steps "$proof/steps.jsonl" --slurpfile tests "$proof/tests.jsonl" \
+            '{schema: "orca-sync.survival.v1", schema_version: 1, candidate: $c, pristine_tag: $t, manifest_sha256: $msha,
+              steps: $steps, tests: $tests, unexplained_hunks: $unexplained, pristine_matched_failures: []}' > "$proof/survival.json"
+          [[ $(wc -c < "$proof/survival.json") -le 65536 ]] || { echo "::error::survival.json is over 64 KiB"; exit 1; }
+          {
+            echo "### proof-fast"
+            jq -r '.steps[] | "- \(.id): exit \(.exit_code), \(.duration_s)s"' "$proof/survival.json"
+            echo "- survival tests: $(jq '[.tests[] | select(.status == "passed")] | length' "$proof/survival.json") passed of $(jq '.tests | length' "$proof/survival.json")"
+            echo "- unexplained hunks: $unexplained"
+          } >> "$GITHUB_STEP_SUMMARY"
+          jq -e '[.steps[].exit_code] | all(. == 0)' "$proof/survival.json" > /dev/null
+      - name: Upload survival.json
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: survival
+          path: ${{ runner.temp }}/proof/survival.json
+          if-no-files-found: error
+
+  proof-mutation:
+    name: proof-mutation
+    needs: [resolve, proof-fast]
+    if: ${{ needs.resolve.outputs.run_mutation == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Free disk space on the hosted runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h / | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Check out the candidate
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.resolve.outputs.candidate }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out upstream at the pristine tag
+        uses: actions/checkout@v6
+        with:
+          repository: stablyai/orca
+          ref: refs/tags/${{ needs.resolve.outputs.pristine_tag }}
+          path: pristine
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Keep the comparison checkout outside the candidate worktree status
+        run: echo pristine >> .git/info/exclude
+      - name: Install dependencies once
+        uses: ./.github/actions/install-node-dependencies
+        with:
+          native-runtime: node
+      - name: Break each behavior in turn
+        env:
+          CANDIDATE: ${{ needs.resolve.outputs.candidate }}
+        run: |
+          set -u
+          proof=$RUNNER_TEMP/proof
+          mkdir -p "$proof"
+          m=.aidev02/ownership.json
+          : > "$proof/results.jsonl"
+          # In manifest order; one failed behavior never stops the loop. The script exits 0 for any result.
+          while IFS= read -r id; do
+            if entry=$(bash .aidev02/proof/sync-survive.sh --break "$id" --candidate "$GITHUB_WORKSPACE"); then
+              printf '%s\n' "$entry" | jq -c . >> "$proof/results.jsonl"
+            else
+              jq -c -n --arg id "$id" '{behavior: $id, applied: false, compile_exit: null, typecheck_exit: null,
+                baseline: {expect_fail_passed: false}, mutated: {failed_ids: [], completed: false}, result: "invalid"}' >> "$proof/results.jsonl"
+            fi
+          done < <(jq -r '.behaviors[].id' "$m")
+          jq -S -n --arg c "$CANDIDATE" --arg msha "$(sha256sum "$m" | cut -d ' ' -f1)" --slurpfile r "$proof/results.jsonl" \
+            '{schema: "orca-sync.mutation.v1", schema_version: 1, candidate: $c, manifest_sha256: $msha, results: $r}' > "$proof/mutation.json"
+          [[ $(wc -c < "$proof/mutation.json") -le 65536 ]] || { echo "::error::mutation.json is over 64 KiB"; exit 1; }
+          {
+            echo "### proof-mutation"
+            jq -r '.results[] | "- \(.behavior): \(.result)"' "$proof/mutation.json"
+          } >> "$GITHUB_STEP_SUMMARY"
+          jq -e '.results | length > 0 and all(.result == "killed")' "$proof/mutation.json" > /dev/null
+      - name: Upload mutation.json
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mutation
+          path: ${{ runner.temp }}/proof/mutation.json
+          if-no-files-found: error
+
+  proof-full:
+    name: proof-full
+    needs: [resolve, proof-fast]
+    if: ${{ needs.resolve.outputs.run_full == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Free disk space on the hosted runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h / | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Check out the candidate
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.resolve.outputs.candidate }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out upstream at the pristine tag
+        uses: actions/checkout@v6
+        with:
+          repository: stablyai/orca
+          ref: refs/tags/${{ needs.resolve.outputs.pristine_tag }}
+          path: pristine
+          persist-credentials: false
+      - name: Install the candidate dependencies
+        uses: ./.github/actions/install-node-dependencies
+        with:
+          native-runtime: node
+      - name: Install the pristine dependencies
+        run: |
+          set -euo pipefail
+          echo pristine >> .git/info/exclude
+          (cd pristine && corepack enable && pnpm install --frozen-lockfile)
+      - name: Run the unit suite on both trees and compare
+        run: |
+          set -u
+          ev=$RUNNER_TEMP/proof/evidence
+          mkdir -p "$ev"
+          # suite <tree> <label>: the full unit suite in 16 shards with JSON results (the same steps as the port tools).
+          # Each tree's own node_modules/.bin goes first on the PATH of its commands (env), not of this shell.
+          suite() {
+            local tree=$1 label=$2 i
+            mkdir -p "$ev/suite-$label"
+            ( cd "$tree" || exit 1
+              penv=(env "PATH=$PWD/node_modules/.bin:$PATH")
+              "${penv[@]}" pnpm run build:packages > "$ev/suite-$label/build-packages.log" 2>&1 || { echo "build:packages failed on $label"; exit 1; }
+              "${penv[@]}" node config/scripts/ensure-native-runtime.mjs --runtime=node > "$ev/suite-$label/native.log" 2>&1 || { echo "native runtime failed on $label"; exit 1; }
+              for i in $(seq 1 16); do
+                "${penv[@]}" node config/scripts/run-vitest.mjs run --config config/vitest.config.ts --shard="$i/16" \
+                  --reporter=default --reporter=json --outputFile.json="$ev/suite-$label/shard$i.json" > "$ev/suite-$label/shard$i.log" 2>&1
+                # Test failures are comparison data, but an absent or unreadable shard is incomplete proof.
+                echo "shard $i rc=$?" >> "$ev/suite-$label/shards.txt"
+                if [[ ! -s $ev/suite-$label/shard$i.json ]] || ! jq -e '.testResults | type == "array"' "$ev/suite-$label/shard$i.json" > /dev/null; then
+                  echo "::error::missing or invalid report for $label shard $i"
+                  exit 1
+                fi
+              done )
+          }
+          suite "$GITHUB_WORKSPACE" port || exit 1
+          suite "$GITHUB_WORKSPACE/pristine" pristine || exit 1
+          python3 .aidev02/proof/suite-compare.py "$ev" "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/pristine" || { echo "::error::suite-compare.py failed, so the comparison is incomplete"; exit 1; }
+          # proof-guard: need-count begin
+          # A count that is empty or not a whole number means the comparison did not run: that fails the step (an empty value must never read as 0).
+          need_count() { [[ ${2-} =~ ^[0-9]+$ ]] || { echo "::error::$1 is not a whole number ('${2-}'), so the comparison did not run"; exit 1; }; }
+          # proof-guard: need-count end
+          # A failure only on the candidate is a candidate: re-run those files alone on both trees; it counts when it fails again on the candidate only.
+          fork_only=0
+          rerun() {
+            local tree=$1 out=$2
+            shift 2
+            ( cd "$tree" && env "PATH=$PWD/node_modules/.bin:$PATH" node config/scripts/run-vitest.mjs run --config config/vitest.config.ts \
+              --reporter=json --outputFile.json="$out" "$@" > /dev/null 2>&1 )
+          }
+          # proof-guard: rerun-count begin
+          # rerun_count <port report> <pristine report> <port root/> <pristine root/> <re-run file>...: failures only on the candidate; a test file that fails to load counts too.
+          rerun_count() {
+            [[ -s $1 && -s $2 ]] || { echo "::error::a re-run report is missing ($1 or $2)"; return 1; }
+            local r
+            for r in "$1" "$2"; do
+              jq -e '.testResults | type == "array"' "$r" > /dev/null 2>&1 || { echo "::error::a re-run report has no testResults array ($r), so it is not proof"; return 1; }
+            done
+            # Every re-run file must have a complete result in the candidate's report: a status, an assertionResults array, and at least one assertion that ran (passed or failed) or a file that failed to load. An empty, incomplete or all-skipped report must not clear its failures.
+            local f
+            for f in "${@:5}"; do
+              jq -e --arg n "$f" --arg pr "$3" '[.testResults[] | select((.status | type == "string") and (.assertionResults | type == "array") and ((.assertionResults | any(.status == "passed" or .status == "failed")) or (.assertionResults == [] and .status == "failed"))) | (.name | ltrimstr($pr))] | index($n) != null' "$1" > /dev/null 2>&1 || { echo "::error::the candidate's re-run report has no complete result for $f, so it is not proof"; return 1; }
+            done
+            jq -n --arg pr "$3" --arg qr "$4" --slurpfile p "$1" --slurpfile q "$2" '
+              def failed($root): [.testResults[]? | (.name | ltrimstr($root)) as $n | (.assertionResults // []) as $a | (if ($a | length) == 0 and .status == "failed" then ["\($n)::<file failed to load>"] else [$a[] | select(.status == "failed") | "\($n)::\(.fullName)"] end)[]];
+              (($p[0] | failed($pr)) - ($q[0] | failed($qr))) | length'
+          }
+          # proof-guard: rerun-count end
+          mapfile -t cand < <(grep . "$ev/suite-port-only-files.txt" || true)
+          if [[ ${#cand[@]} -gt 0 ]]; then
+            rerun "$GITHUB_WORKSPACE" "$ev/rerun-port.json" "${cand[@]}"
+            rerun "$GITHUB_WORKSPACE/pristine" "$ev/rerun-pristine.json" "${cand[@]}"
+            fork_only=$(rerun_count "$ev/rerun-port.json" "$ev/rerun-pristine.json" "$GITHUB_WORKSPACE/" "$GITHUB_WORKSPACE/pristine/" "${cand[@]}") || exit 1
+          fi
+          echo "fork-only failures after the re-run: $fork_only" | tee "$ev/rerun-summary.txt"
+          # lint <tree> <label>: every step of the lint script chain separately, the exit status of each. The script is
+          # the manifest's commands.lint (the candidate holds the manifest), the same name on both trees.
+          lint_script=$(jq -r '.commands.lint // "lint"' .aidev02/ownership.json)
+          lint() {
+            local tree=$1 label=$2 chain step
+            chain=$(jq -r --arg n "$lint_script" '.scripts[$n] // empty' "$tree/package.json")
+            : > "$ev/lint-$label.txt"
+            while IFS= read -r step; do
+              [[ -n $step ]] || continue
+              ( cd "$tree" && env "PATH=$PWD/node_modules/.bin:$PATH" bash -c "$step" > /dev/null 2>&1 )
+              printf '%s\t%s\n' "$step" "$?" >> "$ev/lint-$label.txt"
+            done < <(printf '%s\n' "$chain" | sed 's/ && /\n/g')
+          }
+          lint "$GITHUB_WORKSPACE" port
+          lint "$GITHUB_WORKSPACE/pristine" pristine
+          # The candidate passes every lint step that passes on pristine.
+          lint_bad=0
+          while IFS=$'\t' read -r step rc; do
+            [[ $rc == 0 ]] || continue
+            grep -qxF "$step"$'\t'0 "$ev/lint-port.txt" || { echo "lint step fails only on the candidate: $step"; lint_bad=$((lint_bad + 1)); }
+          done < "$ev/lint-pristine.txt"
+          cp "$ev/suite-compare.md" "$RUNNER_TEMP/proof/suite-summary.md"
+          { echo; echo "Fork-only unit failures after the re-run: $fork_only"; echo "Lint steps failing only on the candidate: $lint_bad"; } >> "$RUNNER_TEMP/proof/suite-summary.md"
+          cat "$RUNNER_TEMP/proof/suite-summary.md" >> "$GITHUB_STEP_SUMMARY"
+          need_count fork_only "$fork_only"
+          need_count lint_bad "$lint_bad"
+          [[ $fork_only -eq 0 && $lint_bad -eq 0 ]]
+      - name: Upload the suite summary
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: suite
+          path: ${{ runner.temp }}/proof/suite-summary.md
+          if-no-files-found: error
+
+  proof-e2e:
+    name: proof-e2e
+    needs: [resolve, proof-fast]
+    if: ${{ needs.resolve.outputs.run_e2e == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Free disk space on the hosted runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h / | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Check out the candidate
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.resolve.outputs.candidate }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out upstream at the pristine tag
+        uses: actions/checkout@v6
+        with:
+          repository: stablyai/orca
+          ref: refs/tags/${{ needs.resolve.outputs.pristine_tag }}
+          path: pristine
+          persist-credentials: false
+      - name: Install the packages the end-to-end shards need
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential fonts-noto-cjk openssh-client python3 ripgrep xvfb zsh openbox x11-utils xdotool xauth
+      - name: Install the candidate dependencies
+        uses: ./.github/actions/install-node-dependencies
+        with:
+          native-runtime: electron
+      - name: Install the pristine dependencies
+        run: |
+          set -euo pipefail
+          echo pristine >> .git/info/exclude
+          (cd pristine && corepack enable && pnpm install --frozen-lockfile)
+      - name: Build, run the end-to-end specs of our behaviors and the serve-mode job on both trees, and compare
+        run: |
+          set -u
+          ev=$RUNNER_TEMP/proof/evidence
+          mkdir -p "$ev"
+          mapfile -t specs < <(jq -r '[.behaviors[].tests.e2e[]? | sub("::.*$"; "")] | unique[]' .aidev02/ownership.json)
+          # e2e <tree> <label>: upstream's e2e build, the manifest's specs, then the serve-mode job steps (the same commands as the port tools).
+          e2e() {
+            local tree=$1 label=$2
+            local out=$ev/e2e/$label
+            mkdir -p "$out/shard-1"
+            ( cd "$tree" || exit 1
+              export PATH="$PWD/node_modules/.bin:$PATH" CI=true VITE_EXPOSE_STORE=true ORCA_CI_MAIN_SOURCEMAPS=0
+              { rm -rf out && pnpm run build:electron-vite:parallel --mode e2e && pnpm run build:cli && pnpm run build:web-from-renderer \
+                && pnpm run build:mobile-web && pnpm run ensure:electron-runtime; } > "$out/build.log" 2>&1 || { echo "e2e build failed on $label"; exit 1; }
+              if [[ ${#specs[@]} -gt 0 ]]; then
+                PLAYWRIGHT_JSON_OUTPUT_FILE="$out/shard-1/results.json" xvfb-run --auto-servernum bash .github/scripts/e2e-with-window-manager.sh \
+                  env SKIP_BUILD=1 ORCA_E2E_FORWARD_APP_LOGS=1 ORCA_E2E_WEB_CLIENT=1 \
+                  npx playwright test --config tests/playwright.config.ts --project=electron-headless --reporter=list,json "${specs[@]}" > "$out/run.log" 2>&1 || true
+              fi
+              wm='xvfb-run --auto-servernum bash .github/scripts/e2e-with-window-manager.sh'
+              pw='pnpm exec playwright test --config tests/playwright.config.ts --project=electron-headless --workers=1'
+              slot=$(node config/scripts/build-orcad-prebuilds.mjs --print-slot) \
+                && pnpm build:orcad-prebuilds && pnpm build:orcad-prebuilds --require-slots "$slot" && pnpm build:orcad \
+                && node config/scripts/build-orcad-template.mjs --targets "$slot" > "$out/orcad-build.log" 2>&1 || echo "orcad build failed on $label" > "$out/orcad-failed.txt"
+              for spec in tests/e2e/orcad-serve-mode-switch.spec.ts tests/e2e/headless-serve-mobile-markdown.spec.ts tests/e2e/workspace-layout-oracle-headless.spec.ts; do
+                # shellcheck disable=SC2086
+                $wm env SKIP_BUILD=1 ORCA_E2E_ORCAD_SERVE=1 ORCA_E2E_FORWARD_APP_LOGS=1 $pw --output "$out/tr-$(basename "$spec")" "$spec" > "$out/$(basename "$spec").log" 2>&1
+                echo "$spec rc=$?" >> "$out/serve-mode.txt"
+              done )
+          }
+          e2e "$GITHUB_WORKSPACE" candidate || true
+          e2e "$GITHUB_WORKSPACE/pristine" pristine || true
+          # A spec that passes on pristine and does not pass on the candidate fails the proof.
+          bad=$(python3 - "$ev/e2e/candidate" "$ev/e2e/pristine" <<'PY'
+          import runpy, sys
+          load = runpy.run_path('.aidev02/proof/e2e-results.py')['load']
+          cand, pris = load([sys.argv[1]]), load([sys.argv[2]])
+          bad = [k for k, v in pris.items() if v == 'passed' and cand.get(k, 'missing') != 'passed']
+          print(len(bad))
+          for k in sorted(bad)[:50]:
+              print(f'candidate-only failure: {k[0]} :: {k[1]} [{k[2]}]', file=sys.stderr)
+          PY
+          )
+          # proof-guard: serve-compare begin
+          serve_bad=0
+          for label in candidate pristine; do
+            [[ -s $ev/e2e/$label/serve-mode.txt ]] || serve_bad=$((serve_bad + 1))
+          done
+          # The list is pristine's passing steps; each must pass on the candidate too. The candidate's own file is never the list.
+          while IFS= read -r line; do
+            [[ $line == *" rc=0" ]] || continue
+            grep -qxF "$line" "$ev/e2e/candidate/serve-mode.txt" 2> /dev/null || serve_bad=$((serve_bad + 1))
+          done < <(cat "$ev/e2e/pristine/serve-mode.txt" 2> /dev/null)
+          # proof-guard: serve-compare end
+          # proof-guard: need-count begin
+          # A count that is empty or not a whole number means the comparison did not run: that fails the step (an empty value must never read as 0).
+          need_count() { [[ ${2-} =~ ^[0-9]+$ ]] || { echo "::error::$1 is not a whole number ('${2-}'), so the comparison did not run"; exit 1; }; }
+          # proof-guard: need-count end
+          {
+            echo "# proof-e2e"
+            echo
+            echo "Specs that pass on pristine and not on the candidate: $bad"
+            echo "Serve-mode steps that pass on pristine and not on the candidate: $serve_bad"
+            for label in candidate pristine; do echo; echo "serve-mode steps on $label:"; cat "$ev/e2e/$label/serve-mode.txt" 2> /dev/null || echo "(none)"; done
+          } > "$RUNNER_TEMP/proof/e2e-summary.md"
+          cat "$RUNNER_TEMP/proof/e2e-summary.md" >> "$GITHUB_STEP_SUMMARY"
+          need_count bad "$bad"
+          need_count serve_bad "$serve_bad"
+          [[ $bad -eq 0 && $serve_bad -eq 0 ]]
+      - name: Upload the end-to-end summary
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e
+          path: ${{ runner.temp }}/proof/e2e-summary.md
+          if-no-files-found: error
