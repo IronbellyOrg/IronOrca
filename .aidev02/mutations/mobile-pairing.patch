@@ -1,8 +1,7 @@
-diff --git a/src/main/runtime/runtime-rpc/runtime-rpc-browser-mobile-pairing.ts b/src/main/runtime/runtime-rpc/runtime-rpc-browser-mobile-pairing.ts
-index 7c9990c21a3..1c51b2c5164 100644
---- a/src/main/runtime/runtime-rpc/runtime-rpc-browser-mobile-pairing.ts
-+++ b/src/main/runtime/runtime-rpc/runtime-rpc-browser-mobile-pairing.ts
-@@ -31,7 +31,7 @@ export function browserMobilePairingEndpoint(address: string | undefined): strin
+diff --git a/src/main/runtime/rpc/server/runtime-rpc-browser-mobile-pairing.ts b/src/main/runtime/rpc/server/runtime-rpc-browser-mobile-pairing.ts
+--- a/src/main/runtime/rpc/server/runtime-rpc-browser-mobile-pairing.ts
++++ b/src/main/runtime/rpc/server/runtime-rpc-browser-mobile-pairing.ts
+@@ -31,7 +31,7 @@
      return null
    }
    const url = new URL(normalized)

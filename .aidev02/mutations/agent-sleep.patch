@@ -1,13 +1,12 @@
-diff --git a/src/shared/default-global-settings.ts b/src/shared/default-global-settings.ts
-index d0a311e29e9..b518efa9557 100644
---- a/src/shared/default-global-settings.ts
-+++ b/src/shared/default-global-settings.ts
-@@ -287,7 +287,7 @@ export function buildDefaultSettings(args: {
-     experimentalTerminalAttention: true,
+diff --git a/src/shared/settings/default-global-settings.ts b/src/shared/settings/default-global-settings.ts
+--- a/src/shared/settings/default-global-settings.ts
++++ b/src/shared/settings/default-global-settings.ts
+@@ -312,7 +312,7 @@
+     ...DEFAULT_EXPERIMENTAL_SETTINGS,
      // Why: Agent sleep ships on for new profiles; the marker keeps the one-time conversion of a saved
      // false (the old default) from running again on a profile that already has the new default.
 -    experimentalAgentHibernation: true,
 +    experimentalAgentHibernation: false,
      agentHibernationDefaultedOn: true,
-     agentHibernationIdleMs: 30 * 60 * 1000,
-     experimentalNewWorktreeCardStyle: true,
+     experimentalAgentDashboardPopout: true,
+     compactWorktreeCards: false,

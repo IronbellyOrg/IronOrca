@@ -1,8 +1,7 @@
-diff --git a/src/shared/default-global-settings.ts b/src/shared/default-global-settings.ts
-index d0a311e29e9..0aabd1660bc 100644
---- a/src/shared/default-global-settings.ts
-+++ b/src/shared/default-global-settings.ts
-@@ -261,7 +261,7 @@ export function buildDefaultSettings(args: {
+diff --git a/src/shared/settings/default-global-settings.ts b/src/shared/settings/default-global-settings.ts
+--- a/src/shared/settings/default-global-settings.ts
++++ b/src/shared/settings/default-global-settings.ts
+@@ -289,7 +289,7 @@
      codexSharedServerWarning: true,
      tabAutoGenerateTitle: true,
      // aidev02: session search on for new profiles; a stored object (even off) replaces this whole value on load.
