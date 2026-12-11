@@ -190,7 +190,8 @@ jobs:
             local -a files
             mapfile -t files < <(jq -r '[.behaviors[].tests.survival[]?] | map(sub("::.*$"; "")) | unique[]' "$m")
             if [[ ${#files[@]} -gt 0 ]]; then
-              script_run "$(cmd_name test_json)" "${files[@]}" --reporter=json --outputFile="$proof/tests.json" || true
+              # The default reporter prints each failing test and its message in the step log; the JSON reporter writes tests.json.
+              script_run "$(cmd_name test_json)" "${files[@]}" --reporter=default --reporter=json --outputFile.json="$proof/tests.json" || true
             fi
             [[ -s $proof/tests.json ]] || echo '{"testResults": []}' > "$proof/tests.json"
             jq -c -n --slurpfile rep "$proof/tests.json" --slurpfile man "$m" --arg root "$GITHUB_WORKSPACE" '
@@ -203,8 +204,8 @@ jobs:
           step tests run_tests
           # hunk-coverage: the lines our fork commits added that the candidate no longer has. The old tip is the first
           # parent of the merge of the pristine tag; the base is the highest stable upstream tag merged into it.
-          # shortcut: a dropped line counts as explained when its file is owned by a manifest behavior (files[] or rows[]);
-          # it does not check that a test covers that very hunk. Upgrade when the manifest carries one row per dropped hunk.
+          # shortcut: a dropped line counts as explained by file (see count_unexplained below), not by hunk: a retired entry that names a
+          # covering test id is trusted to cover it, the id is only checked to exist. Upgrade when the manifest carries one row per dropped hunk.
           hunk_coverage() {
             local pcommit merge old base
             pcommit=$(git rev-parse "refs/tags/$PRISTINE_TAG^{commit}") || return 1
@@ -217,15 +218,35 @@ jobs:
             python3 .aidev02/proof/hunk-coverage.py "$RUNNER_TEMP/old" "$(git rev-parse "$base^{commit}")" "$GITHUB_WORKSPACE" "$proof/hunk-coverage.md"
           }
           step hunk-coverage hunk_coverage
-          unexplained=0
-          if [[ -s $proof/hunk-coverage.md ]]; then
-            owned=$(jq -r '[.behaviors[].files[]?, .rows[]?.path] | unique[]' "$m")
+          # proof-guard: unexplained begin
+          # count_unexplained <manifest> <hunk-coverage.md>: prints the number of missing lines in files the manifest does not explain.
+          # A file is explained when a behavior owns it (files[] or rows[]), or when retired[] lists its old path with a reason and one of:
+          # a replacement path (the file moved), covered_by (a non-empty list of test ids that are all in some behavior's tests.survival),
+          # or owner_decision (text that names a recorded owner decision with its date, for hunks that have no test by design).
+          # Any other retired entry explains nothing. The fork guard files that the port regenerates or owns, .aidev02/ and this workflow are skipped.
+          count_unexplained() {
+            local manifest=$1 report=$2 owned path count total=0
+            owned=$(jq -r '[.behaviors[].tests.survival[]?] as $ids
+              | [.behaviors[].files[]?, .rows[]?.path,
+                 (.retired[]? | select((.old_path | type) == "string" and (.reason | type) == "string" and (.reason | length) > 0
+                     and (((.replacement | type) == "string" and (.replacement | length) > 0)
+                          or ((.covered_by | type) == "array" and (.covered_by | length) > 0 and all(.covered_by[]; . as $t | $ids | any(. == $t)))
+                          or ((.owner_decision | type) == "string" and (.owner_decision | test("[0-9]{1,2} [A-Z][a-z]{2} 20[0-9]{2}")))))
+                  | .old_path)] | unique[]' "$manifest") || return 1
             # "## <path> (<n>/<m> missing)" or "## <path> (FILE ABSENT in port, <n> added lines)": the missing count per file.
             while IFS=$'\t' read -r path count; do
               [[ -n $path ]] || continue
-              case $path in .aidev02/* | .github/workflows/orca-port-proof.yml) continue ;; esac
-              grep -qxF -- "$path" <<< "$owned" || unexplained=$((unexplained + count))
-            done < <(sed -nE 's/^## (.+) \(([0-9]+)\/[0-9]+ missing\)$/\1\t\2/p; s/^## (.+) \(FILE ABSENT in port, ([0-9]+) added lines\)$/\1\t\2/p' "$proof/hunk-coverage.md")
+              # config/scripts/ironorca-* only for a file directly in that folder: in a case pattern * also matches /
+              [[ $path == config/scripts/ironorca-* && $path != config/scripts/*/* ]] && continue
+              case $path in .aidev02/* | .github/workflows/orca-port-proof.yml | .github/ironorca/*) continue ;; esac
+              grep -qxF -- "$path" <<< "$owned" || total=$((total + count))
+            done < <(sed -nE 's/^## (.+) \(([0-9]+)\/[0-9]+ missing\)$/\1\t\2/p; s/^## (.+) \(FILE ABSENT in port, ([0-9]+) added lines\)$/\1\t\2/p' "$report")
+            echo "$total"
+          }
+          # proof-guard: unexplained end
+          unexplained=0
+          if [[ -s $proof/hunk-coverage.md ]]; then
+            unexplained=$(count_unexplained "$m" "$proof/hunk-coverage.md") || { echo "::error::the unexplained hunks could not be counted"; unexplained=1; }
           fi
           if [[ $unexplained -gt 0 ]]; then
             sed -i '/"id":"hunk-coverage"/d' "$proof/steps.jsonl"
@@ -233,11 +254,12 @@ jobs:
           fi
           # shortcut: pristine_matched_failures stays empty here because the pristine tree is not installed in this job;
           # upgrade when a failing survival test needs the comparison with pristine.
-          jq -S -n --arg c "$CANDIDATE" --arg t "$PRISTINE_TAG" --arg msha "$msha" --argjson unexplained "$unexplained" \
+          jq -cS -n --arg c "$CANDIDATE" --arg t "$PRISTINE_TAG" --arg msha "$msha" --argjson unexplained "$unexplained" \
             --slurpfile steps "$proof/steps.jsonl" --slurpfile tests "$proof/tests.jsonl" \
             '{schema: "orca-sync.survival.v1", schema_version: 1, candidate: $c, pristine_tag: $t, manifest_sha256: $msha,
               steps: $steps, tests: $tests, unexplained_hunks: $unexplained, pristine_matched_failures: []}' > "$proof/survival.json"
-          [[ $(wc -c < "$proof/survival.json") -le 65536 ]] || { echo "::error::survival.json is over 64 KiB"; exit 1; }
+          # 64 KiB was sized at 32 bytes a row; real test ids average 184 characters; 128 KiB keeps the untrusted-input bound with headroom
+          [[ $(wc -c < "$proof/survival.json") -le 131072 ]] || { echo "::error::survival.json is over 128 KiB"; exit 1; }
           {
             echo "### proof-fast"
             jq -r '.steps[] | "- \(.id): exit \(.exit_code), \(.duration_s)s"' "$proof/survival.json"
@@ -304,9 +326,10 @@ jobs:
                 baseline: {expect_fail_passed: false}, mutated: {failed_ids: [], completed: false}, result: "invalid"}' >> "$proof/results.jsonl"
             fi
           done < <(jq -r '.behaviors[].id' "$m")
-          jq -S -n --arg c "$CANDIDATE" --arg msha "$(sha256sum "$m" | cut -d ' ' -f1)" --slurpfile r "$proof/results.jsonl" \
+          jq -cS -n --arg c "$CANDIDATE" --arg msha "$(sha256sum "$m" | cut -d ' ' -f1)" --slurpfile r "$proof/results.jsonl" \
             '{schema: "orca-sync.mutation.v1", schema_version: 1, candidate: $c, manifest_sha256: $msha, results: $r}' > "$proof/mutation.json"
-          [[ $(wc -c < "$proof/mutation.json") -le 65536 ]] || { echo "::error::mutation.json is over 64 KiB"; exit 1; }
+          # the same cap as survival.json (reason at its check)
+          [[ $(wc -c < "$proof/mutation.json") -le 131072 ]] || { echo "::error::mutation.json is over 128 KiB"; exit 1; }
           {
             echo "### proof-mutation"
             jq -r '.results[] | "- \(.behavior): \(.result)"' "$proof/mutation.json"
