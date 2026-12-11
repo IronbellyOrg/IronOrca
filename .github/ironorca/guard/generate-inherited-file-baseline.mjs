@@ -9,14 +9,14 @@ const USAGE = 'Usage: generate-inherited-file-baseline.mjs --basis <commit> [--o
 
 const PRINT_WIDTH = 100
 
-class ConfigError extends Error {}
+export class ConfigError extends Error {}
 
 function isPrimitive(value) {
   return value === null || typeof value !== 'object'
 }
 
 // Prints JSON as oxfmt keeps it (objects expanded, short primitive arrays on one line) so the committed file passes the format check.
-function printJson(value, indent = 0, lead = 0, trailing = 0) {
+export function printJson(value, indent = 0, lead = 0, trailing = 0) {
   if (isPrimitive(value)) {
     return JSON.stringify(value)
   }
@@ -48,9 +48,10 @@ function printJson(value, indent = 0, lead = 0, trailing = 0) {
   return `{\n${lines.join(',\n')}\n${pad}}`
 }
 
-function git(args, encoding = 'utf8') {
+function git(args, encoding = 'utf8', cwd = process.cwd()) {
   try {
     return execFileSync('git', args, {
+      cwd,
       encoding,
       stdio: ['ignore', 'pipe', 'pipe'],
       maxBuffer: 256 * 1024 * 1024
@@ -77,9 +78,9 @@ function parseArguments(argv) {
   return options
 }
 
-function readTreeEntries(commit) {
+function readTreeEntries(commit, cwd) {
   // Git paths are arbitrary bytes; latin1 round-trips them, as in .github/scripts/check-root-directory-entries.mjs.
-  const stdout = git(['ls-tree', '-r', '-z', '--full-tree', commit, '--', '.github'], 'latin1')
+  const stdout = git(['ls-tree', '-r', '-z', '--full-tree', commit, '--', '.github'], 'latin1', cwd)
   return stdout
     .split('\0')
     .filter(Boolean)
@@ -91,15 +92,15 @@ function readTreeEntries(commit) {
 }
 
 // Reads git objects only, never the working tree, so an uncommitted edit cannot change the result.
-export function generateBaseline(basis, parseYaml) {
-  const commit = git(['rev-parse', '--verify', `${basis}^{commit}`]).trim()
-  const entries = readTreeEntries(commit)
+export function generateBaseline(basis, parseYaml, cwd = process.cwd()) {
+  const commit = git(['rev-parse', '--verify', `${basis}^{commit}`], 'utf8', cwd).trim()
+  const entries = readTreeEntries(commit, cwd)
     .filter((entry) => !isForkFilePath(entry.path))
     .sort((left, right) => (left.path < right.path ? -1 : left.path > right.path ? 1 : 0))
     .map(({ path, mode, blob }) => {
       const row = { path, mode, blob }
       if (isWorkflowPath(path)) {
-        row.workflow = readWorkflowFacts(git(['cat-file', 'blob', blob]), parseYaml)
+        row.workflow = readWorkflowFacts(git(['cat-file', 'blob', blob], 'utf8', cwd), parseYaml)
       }
       return row
     })

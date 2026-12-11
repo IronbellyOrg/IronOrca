@@ -1,177 +1,31 @@
-import {
-  cpSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  renameSync,
-  rmSync,
-  writeFileSync
-} from 'node:fs'
-import { tmpdir } from 'node:os'
+import { mkdtempSync, readFileSync, renameSync, rmSync } from 'node:fs'
 import path from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { parse, stringify } from 'yaml'
-import { runProcessSync } from '@orca/process-host'
-import { runGuard } from '../../.github/ironorca/guard/check-fork-boundary.mjs'
+import {
+  BASELINE,
+  CLEANUP,
+  FORK_WORKFLOW,
+  GUARD_WORKFLOW,
+  REGISTER,
+  blobOf,
+  check,
+  commitAll,
+  editRegister,
+  editWorkflow,
+  freshRepo,
+  git,
+  setupFixtures,
+  teardownFixtures,
+  write
+} from '../../.github/ironorca/guard/tests/fork-boundary-fixtures.mjs'
 
-const FORK_WORKFLOW = '.github/workflows/ironorca-guards.yml'
-const REGISTER = '.github/ironorca/register.yml'
-const BASELINE = '.github/ironorca/guard/inherited-file-baseline.json'
-const CLEANUP = '.github/workflows/ci-closed-pr-caches.yml'
-
-const GUARD_WORKFLOW = `name: Fork guards
-on:
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
-  push:
-    branches: [aidev02]
-concurrency:
-  group: ironorca-guards-\${{ github.event.pull_request.number || github.sha }}
-  cancel-in-progress: true
-jobs:
-  guard:
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft != true
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - run: echo ok
-`
-
-const INHERITED = {
-  '.github/CODEOWNERS': '* @someone\n',
-  '.github/dependabot.yml': 'version: 2\n',
-  '.github/workflows/pr.yml':
-    'name: PR\non: pull_request\njobs:\n  verify:\n    runs-on: ubuntu-24.04\n    steps: []\n',
-  [CLEANUP]:
-    'name: Cleanup\non: pull_request_target\njobs:\n  clean:\n    runs-on: ubuntu-24.04\n    steps: []\n'
-}
-
-let template
 let scratch
 
-function git(directory, ...args) {
-  const result = runProcessSync({
-    program: 'git',
-    args: [
-      '-c',
-      'user.name=t',
-      '-c',
-      'user.email=t@example.invalid',
-      '-c',
-      'commit.gpgsign=false',
-      ...args
-    ],
-    cwd: directory
-  })
-  expect(result.code, result.stderr).toBe(0)
-  return result.stdout.trim()
-}
-
-function write(directory, file, text) {
-  mkdirSync(path.dirname(path.join(directory, file)), { recursive: true })
-  writeFileSync(path.join(directory, file), text)
-}
-
-function blobOf(directory, text) {
-  write(directory, '.blob-probe', text)
-  const blob = git(directory, 'hash-object', '.blob-probe')
-  rmSync(path.join(directory, '.blob-probe'))
-  return blob
-}
-
-function buildTemplate(directory) {
-  git(directory, 'init', '--quiet')
-  for (const [file, text] of Object.entries(INHERITED)) {
-    write(directory, file, text)
-  }
-  write(directory, FORK_WORKFLOW, GUARD_WORKFLOW)
-  write(directory, '.github/ironorca/guard/check-fork-boundary.mjs', '// stand-in guard script\n')
-  const entries = Object.entries(INHERITED).map(([file, text]) => ({
-    path: file,
-    mode: '100644',
-    blob: blobOf(directory, text)
-  }))
-  write(
-    directory,
-    BASELINE,
-    `${JSON.stringify({ schema: 'ironorca-inherited-file-baseline/1', entries }, null, 2)}\n`
-  )
-  const register = {
-    schema: 'ironorca-register/1',
-    basis: {
-      commit: 'a'.repeat(40),
-      file_count: entries.length,
-      workflow_count: 2,
-      read_on: '2026-12-08'
-    },
-    branches: { recorded: '2026-12-08', main: 'upstream mirror', aidev02: 'pull-request base' },
-    rows: Object.keys(INHERITED).map((file) => ({
-      path: file,
-      decision: 'KEEP',
-      qualifier: 'none',
-      reason: 'kept'
-    })),
-    fork_files: [
-      REGISTER,
-      BASELINE,
-      FORK_WORKFLOW,
-      '.github/ironorca/guard/check-fork-boundary.mjs'
-    ],
-    secret_scan: { mode: 'report', exclusions: [], full_history_local_run: {} },
-    approved_inherited_edits: [
-      {
-        path: CLEANUP,
-        base_blob_id: entries.find((entry) => entry.path === CLEANUP).blob,
-        approved_blob_ids: [],
-        owner_record: ''
-      }
-    ],
-    required_checks: { required: false, recorded: '2026-12-08' },
-    exposure: { state: 'unknown', recorded: '2026-12-07' },
-    coverage: { provided: ['a'], not_provided: ['b'] }
-  }
-  write(directory, REGISTER, stringify(register))
-  git(directory, 'add', '-A')
-  git(directory, 'commit', '--quiet', '-m', 'base')
-}
-
-function freshRepo() {
-  const directory = mkdtempSync(path.join(scratch, 'case-'))
-  cpSync(template, directory, { recursive: true })
-  return directory
-}
-
-function commitAll(directory) {
-  git(directory, 'add', '-A')
-  git(directory, 'commit', '--quiet', '--allow-empty', '-m', 'change')
-  return git(directory, 'rev-parse', 'HEAD')
-}
-
-function check(directory, options = {}) {
-  const result = runGuard({ cwd: directory, parseYaml: parse, head: 'worktree', ...options })
-  return { exitCode: result.exitCode, text: result.lines.join('\n') }
-}
-
-function editRegister(directory, change) {
-  const register = parse(readFileSync(path.join(directory, REGISTER), 'utf8'))
-  change(register)
-  write(directory, REGISTER, stringify(register))
-}
-
-function editWorkflow(directory, change) {
-  write(directory, FORK_WORKFLOW, change(GUARD_WORKFLOW))
-}
-
 beforeAll(() => {
-  scratch = mkdtempSync(path.join(tmpdir(), 'ironorca-fork-boundary-'))
-  template = path.join(scratch, 'template')
-  mkdirSync(template)
-  buildTemplate(template)
+  ;({ scratch } = setupFixtures())
 })
 
-afterAll(() => {
-  rmSync(scratch, { recursive: true, force: true })
-})
+afterAll(teardownFixtures)
 
 describe.each(['worktree', 'HEAD'])('fork boundary guard, head %s', (mode) => {
   // Applies a plain file change, then checks the work tree or, for HEAD, a commit of it.
@@ -188,6 +42,8 @@ describe.each(['worktree', 'HEAD'])('fork boundary guard, head %s', (mode) => {
   it('passes on an unchanged tree', () => {
     const result = run(() => {})
     expect(result.text).toContain('Fork boundary check passed.')
+    expect(result.text).toContain('PASS baseline-source')
+    expect(result.text).not.toContain('SKIP')
     expect(result.exitCode).toBe(0)
   })
 
@@ -240,7 +96,7 @@ describe.each(['worktree', 'HEAD'])('fork boundary guard, head %s', (mode) => {
       )
       write(directory, BASELINE, `${JSON.stringify(baseline, null, 2)}\n`)
     })
-    expect(result.text).toContain('FAIL baseline-unchanged')
+    expect(result.text).toContain('FAIL baseline-source')
     expect(result.exitCode).toBe(1)
   })
 

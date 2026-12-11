@@ -33,18 +33,32 @@ jobs:
           bun-version-file: config/.bun-version
           no-cache: true
 
+      # The base is taken inside the pull_request branch only: a push run whose HEAD is a merge must keep github.event.before.
+      # PARENTS is a plain assignment so a failing git stops the step (set -- with a command substitution would swallow the failure).
+      # The tag is a shell variable, checked by the guard and again by the regex, quoted, behind refs/tags/, never echoed.
+      # The cached private ref is deleted first, so a failed fetch leaves none and check exits 2.
+      # The fetch stays last: a depth-1 fetch of a commit already present turns it into a shallow boundary (commits reachable from HEAD fell from 73 to 30).
       - name: Check the fork boundary
         env:
           EVENT_NAME: ${{ github.event_name }}
           PULL_REQUEST_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PUSH_BEFORE_SHA: ${{ github.event.before }}
         run: |
+          set -euo pipefail
           if [ "$EVENT_NAME" = pull_request ]; then
-            BASE="$(node config/scripts/git-pull-request-diff-base.mjs "$PULL_REQUEST_BASE_SHA")"
+            PARENTS="$(git rev-list --parents -n 1 HEAD)"
+            set -- $PARENTS
+            if [ "$#" -ge 3 ]; then BASE="$2"; else BASE="$PULL_REQUEST_BASE_SHA"; fi
           else
             BASE="$PUSH_BEFORE_SHA"
           fi
           if [ -n "${BASE//0/}" ] && ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
             git fetch --no-tags --depth=1 origin "$BASE"
+          fi
+          TAG="$(bun .github/ironorca/guard/check-fork-boundary.mjs upstream-tag --head HEAD)"
+          if [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            git update-ref -d "refs/ironorca/upstream/$TAG"
+            git fetch --no-tags --depth=1 https://github.com/stablyai/orca.git \
+              "refs/tags/$TAG:refs/ironorca/upstream/$TAG" || echo '::error::could not fetch the upstream tag'
           fi
           bun .github/ironorca/guard/check-fork-boundary.mjs check --base "$BASE" --head HEAD
