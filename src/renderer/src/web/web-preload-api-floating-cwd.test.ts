@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   installBrowserGlobals,
   writeStoredRuntimeEnvironment
-} from './web-preload-api-test-harness'
+} from './testing/web-preload-api-test-harness'
 
 const SERVER_HOME = '/srv/the-runtime-server-home'
 const BROWSER_HOME = '/home/the-browser-machine'
@@ -19,7 +19,7 @@ vi.mock('sonner', () => ({ toast: { error: hoisted.toastError } }))
 // RuntimeServerEnvironmentCommands.browseDirectory is tested against in the main-process suite
 // (runtime-floating-launch-cwd.test.ts): `~` expands against the SERVER home, a missing directory
 // rejects, and `resolvedPath` is absolute. Only the RPC wrapper is replaced.
-vi.mock('../runtime/runtime-server-directory-browser', () => ({
+vi.mock('../runtime/files/reads/runtime-server-directory-browser', () => ({
   browseRuntimeServerDirectory: vi.fn(async (environmentId: string, path: string) => {
     hoisted.browseCalls.push({ environmentId, path })
     if (hoisted.mode === 'down') {

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../../shared/constants'
+import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../../shared/workspace/identity/floating-workspace-id'
 
 // aidev02: closing an untouched floating note must delete the note in the host's notes folder,
 // never a same-named file in the floating terminal directory.
@@ -10,14 +10,14 @@ const mocks = vi.hoisted(() => ({
   statRuntimePath: vi.fn()
 }))
 
-vi.mock('@/runtime/runtime-file-mutation-client', () => ({
+vi.mock('@/runtime/files/mutations/runtime-file-mutation-client', () => ({
   deleteRuntimePath: mocks.deleteRuntimePath,
   deleteRuntimeRelativePath: mocks.deleteRuntimeRelativePath
 }))
-vi.mock('@/runtime/runtime-file-metadata-client', () => ({
+vi.mock('@/runtime/files/metadata/runtime-file-metadata-client', () => ({
   statRuntimePath: mocks.statRuntimePath
 }))
-vi.mock('@/lib/editor-file-operation-owner', () => ({
+vi.mock('@/lib/editor/file-operations/editor-file-operation-owner', () => ({
   getEditorFileOperationContext: () => ({
     target: { kind: 'environment', environmentId: 'web-env' },
     worktreeId: FLOATING_TERMINAL_WORKTREE_ID,

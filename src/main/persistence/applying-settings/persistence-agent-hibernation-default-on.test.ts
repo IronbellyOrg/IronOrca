@@ -9,9 +9,9 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { rmSync, mkdtempSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import type { PersistedState } from '../../../shared/persisted-state-types'
-import { getDefaultPersistedState } from '../../../shared/constants'
-import { prepareLoadedProfileSettings } from '../loading-store/prepare-loaded-profile-settings'
+import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
+import { getDefaultPersistedState } from '../../../shared/orca-profiles/constants'
+import { prepareLoadedProfileSettings } from '../loading-store/profile-loading/prepare-loaded-profile-settings'
 
 vi.mock('electron', () => ({
   app: { getPath: () => testState.dir },

@@ -1,7 +1,7 @@
 import {
   ensureDefaultFloatingWorkspacePath,
   getDefaultFloatingWorkspacePath
-} from '../../ipc/floating-workspace-directory'
+} from '../../ipc/worktrees/floating-workspace-directory'
 
 const PATH_SELECTOR_PREFIX = 'path:'
 

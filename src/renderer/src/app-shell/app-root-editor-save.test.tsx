@@ -4,10 +4,10 @@ import { render, cleanup } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useAppStore } from '@/store'
 import type { AppState } from '@/store/types'
-import type * as RuntimeFileMutationRpc from '@/runtime/runtime-file-mutation-rpc'
-import { setWebFloatingRuntimeOwnerResolver } from '@/lib/terminal-worktree-route'
-import { requestEditorFileSave } from '@/components/editor/editor-autosave'
-import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../shared/constants'
+import type * as RuntimeFileMutationRpc from '@/runtime/files/mutations/runtime-file-mutation-rpc'
+import { setWebFloatingRuntimeOwnerResolver } from '@/lib/workspace/ownership/terminal-worktree-route'
+import { requestEditorFileSave } from '@/components/editor/autosave/editor-autosave'
+import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../shared/workspace/identity/floating-workspace-id'
 import { AppBackgroundServices } from './AppBackgroundServices'
 
 const NOTES = '/home/coder/.config/orca/floating-workspace'
@@ -17,7 +17,7 @@ const calls = vi.hoisted(() => {
 })
 
 // Only the wire is replaced: the background services, save controller, save queue and file client are real.
-vi.mock('@/runtime/runtime-file-mutation-rpc', async (importOriginal) => ({
+vi.mock('@/runtime/files/mutations/runtime-file-mutation-rpc', async (importOriginal) => ({
   ...(await importOriginal<typeof RuntimeFileMutationRpc>()),
   // Why: an editor save is a guarded write upstream; a current host advertises the capability.
   callRuntimeFileMutationWithCapabilities: vi.fn(

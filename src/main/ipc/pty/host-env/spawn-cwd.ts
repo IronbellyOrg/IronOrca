@@ -1,15 +1,26 @@
+import { physicalWorkspaceOf } from '../../../../shared/workspace/identity/person-workspace-key'
+import { resolveQualifiedFolderWorkspaceResult } from '../../../../shared/folder-workspaces/folder-workspace-execution-host'
+import type { FolderWorkspace } from '../../../../shared/folder-workspaces/folder-workspace-types'
+import {
+  getConnectionExecutionHostId,
+  LOCAL_EXECUTION_HOST_ID,
+  type ExecutionHostId
+} from '../../../../shared/execution-host/execution-host'
+import { splitWorktreeIdForFilesystem } from '../../../../shared/worktree/id'
+import { readWorktreeMetaForHost } from '../../../persistence/host-qualified-worktree-meta'
 import { stat } from 'node:fs/promises'
-import type { Store } from '../../../persistence'
-import { parseWorkspaceKey } from '../../../../shared/workspace-scope'
-import { isWslUncPath } from '../../../../shared/wsl-paths'
+import path from 'node:path'
+import type { Store } from '../../../persistence/loading-store/store'
+import { parseWorkspaceKey } from '../../../../shared/workspace/identity/workspace-scope'
+import { isWslUncPath } from '../../../../shared/file-access/wsl-paths'
 import {
   resolveTerminalStartupCwdForWorkspace,
   type TerminalStartupCwdMissingDirFallback
-} from '../../../../shared/terminal-startup-cwd'
+} from '../../../../shared/shell/launch/terminal-startup-cwd'
 import {
   assertFolderWorkspacePathUsable,
   getFolderWorkspacePathStatus,
-  resolveFolderWorkspaceStatusPath
+  getResolvedFolderWorkspacePathStatus
 } from '../../../project-groups/folder-workspace-path-status'
 import {
   isWslMoveCwdFenced,
@@ -17,14 +28,14 @@ import {
   wslMoveHostDistro,
   wslMoveProjectRefForWorkspace,
   WslMoveProjectFencedError
-} from '../../../persistence/moving-wsl-projects/wsl-move-scope-guard'
-import { listLiveDaemonPtyIds } from '../../../daemon/daemon-provider-state'
-import { wslDistroHoldMessage } from '../../../../shared/wsl-distro-stopped-hold'
+} from '../../../persistence/moving-wsl-projects/quiescence/wsl-move-scope-guard'
+import { isDaemonSessionProvenLive } from '../../../runtime/terminal/stop/terminal-update-admission'
+import { wslDistroHoldMessage } from '../../../../shared/remote-runtime/wsl-hosts/wsl-distro-stopped-hold'
 import {
   blockedWslDistroForPath,
   runAsWslUserAct,
   wslDistroForPath
-} from '../../../wsl/wsl-unc-access-gate'
+} from '../../../wsl/filesystem/wsl-unc-access-gate'
 
 /**
  * A new PTY needs a workspace no WSL move is taking, and a folder that still exists. Reattaching to
@@ -37,15 +48,18 @@ export function assertWorkspaceAcceptsNewPty(
   worktreeId: string | undefined,
   sessionId?: string,
   cwd?: string,
-  passiveWslRestore?: boolean
+  passiveWslRestore?: boolean,
+  connectionId?: string | null
 ): Promise<void> | void {
+  // A teammate's own workspace runs in its Home's folder.
+  worktreeId = worktreeId && physicalWorkspaceOf(worktreeId)
   const fencedByCwd = !!cwd && isWslMoveCwdFenced(cwd)
   if (fencedByCwd || isWslMoveWorkspaceBlocked(store, worktreeId)) {
     return assertReattachesLiveSession(sessionId, worktreeId).then(() =>
-      assertFolderWorkspacePtyPathUsable(store, worktreeId, passiveWslRestore)
+      assertFolderWorkspacePtyPathUsable(store, worktreeId, passiveWslRestore, connectionId)
     )
   }
-  return assertFolderWorkspacePtyPathUsable(store, worktreeId, passiveWslRestore)
+  return assertFolderWorkspacePtyPathUsable(store, worktreeId, passiveWslRestore, connectionId)
 }
 
 /** Only a spawn on this machine starts in a folder a WSL move can be taking. */
@@ -60,9 +74,7 @@ async function assertReattachesLiveSession(
   sessionId: string | undefined,
   worktreeId: string | undefined
 ): Promise<void> {
-  // An unanswered census is never proof the session lives, so it refuses.
-  const live = sessionId ? await listLiveDaemonPtyIds() : null
-  if (!sessionId || !live?.includes(sessionId)) {
+  if (!(await isDaemonSessionProvenLive(sessionId))) {
     // A committed move's project names its host: "try again when the move finishes" never comes true.
     throw new WslMoveProjectFencedError(
       worktreeId ? wslMoveHostDistro(wslMoveProjectRefForWorkspace(worktreeId)) : null
@@ -73,41 +85,51 @@ async function assertReattachesLiveSession(
 export function assertFolderWorkspacePtyPathUsable(
   store: Store | undefined,
   worktreeId: string | undefined,
-  passiveWslRestore = false
+  passiveWslRestore = false,
+  connectionId?: string | null
 ): Promise<void> | void {
   const workspaceScope = typeof worktreeId === 'string' ? parseWorkspaceKey(worktreeId) : null
   if (!store || workspaceScope?.type !== 'folder') {
     return
   }
-  const request = {
-    scope: 'folder-workspace',
-    folderWorkspaceId: workspaceScope.folderWorkspaceId
-  } as const
-  return checkFolderWorkspacePtyPath(store, request, passiveWslRestore)
+  const selected = resolveSpawnFolder(store, workspaceScope.folderWorkspaceId, connectionId)
+  if (selected.kind === 'missing') {
+    throw new Error('folder_workspace_path_scope_not_found')
+  }
+  if (selected.kind !== 'selected') {
+    return getFolderWorkspacePathStatus(store, {
+      scope: 'folder-workspace',
+      folderWorkspaceId: workspaceScope.folderWorkspaceId
+    }).then(assertFolderWorkspacePathUsable)
+  }
+  return checkFolderWorkspacePtyPath(
+    selected.value.workspace,
+    selected.value.hostId,
+    passiveWslRestore
+  )
 }
 
-/**
- * A spawn the user asked for may start the folder's stopped WSL distro (as before): its check runs
- * as their act. A passive restore holds with Start instead, the same as a bridge pane's (E9).
- */
+/** A passive check holds before touching a stopped distro; only the user's spawn may start it. */
 async function checkFolderWorkspacePtyPath(
-  store: Store,
-  request: { scope: 'folder-workspace'; folderWorkspaceId: string },
+  workspace: Pick<FolderWorkspace, 'folderPath'>,
+  hostId: ExecutionHostId,
   passiveWslRestore: boolean
 ): Promise<void> {
-  const { folderPath } = resolveFolderWorkspaceStatusPath({ store, request })
+  const checkPath = () => getResolvedFolderWorkspacePathStatus(workspace, hostId)
+  if (hostId !== 'local') {
+    assertFolderWorkspacePathUsable(await checkPath())
+    return
+  }
   if (passiveWslRestore) {
-    const blocked = await blockedWslDistroForPath(folderPath)
+    const blocked = await blockedWslDistroForPath(workspace.folderPath)
     if (blocked) {
       throw new Error(wslDistroHoldMessage(blocked.distro, blocked.state))
     }
-    assertFolderWorkspacePathUsable(await getFolderWorkspacePathStatus(store, request))
+    assertFolderWorkspacePathUsable(await checkPath())
     return
   }
   assertFolderWorkspacePathUsable(
-    await runAsWslUserAct(wslDistroForPath(folderPath), () =>
-      getFolderWorkspacePathStatus(store, request)
-    )
+    await runAsWslUserAct(wslDistroForPath(workspace.folderPath), checkPath)
   )
 }
 
@@ -115,15 +137,54 @@ export function resolvePtySpawnStartupCwd(
   store: Store | undefined,
   worktreeId: string | undefined,
   cwd: string | undefined,
-  missingDirFallback?: TerminalStartupCwdMissingDirFallback
+  missingDirFallback?: TerminalStartupCwdMissingDirFallback,
+  connectionId?: string | null
 ): string | undefined {
+  let effectiveCwd = cwd
+  if (!connectionId && store && worktreeId) {
+    const meta = readWorktreeMetaForHost(store, worktreeId, LOCAL_EXECUTION_HOST_ID)
+    if (meta?.taskFolderRoot) {
+      const worktreeCheckoutPath = splitWorktreeIdForFilesystem(worktreeId)?.worktreePath
+      if (
+        !effectiveCwd ||
+        (worktreeCheckoutPath && path.resolve(effectiveCwd) === path.resolve(worktreeCheckoutPath))
+      ) {
+        effectiveCwd = meta.taskFolderRoot
+      }
+    }
+  }
   return resolveTerminalStartupCwdForWorkspace({
-    workspaceId: worktreeId,
-    requestedCwd: cwd,
+    workspaceId: worktreeId && physicalWorkspaceOf(worktreeId),
+    requestedCwd: effectiveCwd,
     missingDirFallback,
     resolveFolderWorkspacePath: (folderWorkspaceId) =>
-      store?.getFolderWorkspace(folderWorkspaceId)?.folderPath
+      store
+        ? (() => {
+            const result = resolveQualifiedFolderWorkspaceResult(
+              {
+                folderWorkspaces: store.getFolderWorkspaces(),
+                projectGroups: store.getProjectGroups(),
+                repos: store.getRepos()
+              },
+              folderWorkspaceId,
+              getConnectionExecutionHostId(connectionId)
+            )
+            return result.kind === 'selected' ? result.value.workspace.folderPath : undefined
+          })()
+        : undefined
   })
+}
+
+function resolveSpawnFolder(store: Store, id: string, connectionId?: string | null) {
+  return resolveQualifiedFolderWorkspaceResult(
+    {
+      folderWorkspaces: store.getFolderWorkspaces(),
+      projectGroups: store.getProjectGroups(),
+      repos: store.getRepos()
+    },
+    id,
+    getConnectionExecutionHostId(connectionId)
+  )
 }
 
 export async function localStartupCwdDirectoryExists(path: string): Promise<boolean> {

@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { getDefaultSettings } from '../../../shared/constants'
-import type { GlobalSettings } from '../../../shared/global-settings-types'
-import { installBrowserGlobals } from './web-preload-api-test-harness'
-import { computeFloatingWorkspaceUpgrade } from './preload-api/web-floating-workspace'
+import { getDefaultSettings } from '../../../shared/orca-profiles/constants'
+import type { GlobalSettings } from '../../../shared/settings/global-settings-types'
+import { installBrowserGlobals } from './testing/web-preload-api-test-harness'
+import { computeFloatingWorkspaceUpgrade } from './preload-api/preferences/web-floating-workspace'
 
 const SETTINGS_KEY = 'orca.web.settings.v1'
 const MARKER_KEY = 'orca.web.floatingWorkspaceDefaults.v1'
@@ -50,9 +50,12 @@ describe('web floating workspace defaults', () => {
     expect(globals.storage.getItem(SETTINGS_KEY)).toBeNull()
   })
 
-  it('leaves the shared (desktop) default directory alone', () => {
+  it('leaves the shared (desktop) default directory alone', async () => {
     expect(getDefaultSettings('~').floatingTerminalCwd).toBe('~')
-    expect(getDefaultSettings('~').floatingTerminalEnabled).toBe(true)
+    // The shared default for "enabled" is upstream's (off); the web client's own defaults, read
+    // through the web preload API for a new user, turn it on.
+    const settings = await installAndRead(installBrowserGlobals('Linux'))
+    expect(settings.floatingTerminalEnabled).toBe(true)
   })
 
   it('upgrades the old forced web defaults once and persists the result', async () => {
