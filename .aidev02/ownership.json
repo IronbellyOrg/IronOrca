@@ -2068,8 +2068,9 @@
       "1c6ac8c3c4d2c3dec2cb5966d225ca2a0e0471d3",
       "4d5547e23f5eccdeb9e88e1b96c90728d07285e2",
       "9507207032ccbb62c1a1c56ce57eb51ed1b6bae2",
-      "508462f32057bf7720bb4e355da852e7574b6735"
+      "508462f32057bf7720bb4e355da852e7574b6735",
+      "1087002b262f60174f7d51d1537866d81094be68"
     ],
-    "reason": "Typecheck repairs for the casts of the added tests and for the floating note root fallback: they change test files and one fallback that other behaviors own, and no behavior of its own; fork infrastructure (commits 8f73393f, 32b43e22, d803a768 and d9ffa683): IronOrca issue 2 fork-boundary guard and secret scan, and IronOrca issue 21 fork guard upstream update mode, no application code; upstream release-snapshot commits of v1.4.245 (1c6ac8c3, 4d5547e2 and 95072070): v1.4.245 is not an ancestor of v1.4.295, so these three upstream commits stay in the range of the manifest check although they are upstream code and no fork change; the one-line import repair of the fork guard test config/scripts/ironorca-upstream-proof.test.mjs after upstream moved its module (commit 508462f3, approved by the coordinator orca-updates, 10 Dec 9:45 PM Central)"
+    "reason": "Typecheck repairs for the casts of the added tests and for the floating note root fallback: they change test files and one fallback that other behaviors own, and no behavior of its own; fork infrastructure (commits 8f73393f, 32b43e22, d803a768 and d9ffa683): IronOrca issue 2 fork-boundary guard and secret scan, and IronOrca issue 21 fork guard upstream update mode, no application code; upstream release-snapshot commits of v1.4.245 (1c6ac8c3, 4d5547e2 and 95072070): v1.4.245 is not an ancestor of v1.4.295, so these three upstream commits stay in the range of the manifest check although they are upstream code and no fork change; the one-line import repair of the fork guard test config/scripts/ironorca-upstream-proof.test.mjs after upstream moved its module (commit 508462f3, approved by the coordinator orca-updates, 10 Dec 9:45 PM Central); hosted-run fix-ups of the fork tests found by the proof run (commit 1087002b: a mock type in the revoke-label test)"
   }
 }
