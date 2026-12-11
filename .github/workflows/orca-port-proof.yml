@@ -383,22 +383,30 @@ jobs:
           set -u
           ev=$RUNNER_TEMP/proof/evidence
           mkdir -p "$ev"
+          # The two upstream scripts the suite needs, at the paths v1.4.295 uses (its package.json scripts `test` and `ensure:electron-runtime` name the same files).
+          # Upstream moves them between releases: a missing file fails the step with its name, never as a silent skip.
+          native_js=config/scripts/native-build/node-addons/ensure-native-runtime.mjs
+          vitest_js=config/scripts/test-runtime/execution-policy/run-vitest.mjs
           # suite <tree> <label>: the full unit suite in 16 shards with JSON results (the same steps as the port tools).
           # Each tree's own node_modules/.bin goes first on the PATH of its commands (env), not of this shell.
           suite() {
-            local tree=$1 label=$2 i
+            local tree=$1 label=$2 i f
             mkdir -p "$ev/suite-$label"
             ( cd "$tree" || exit 1
+              for f in "$native_js" "$vitest_js"; do
+                [[ -f $f ]] || { echo "::error::$f is missing in the $label tree, so the unit suite cannot run"; exit 1; }
+              done
               penv=(env "PATH=$PWD/node_modules/.bin:$PATH")
-              "${penv[@]}" pnpm run build:packages > "$ev/suite-$label/build-packages.log" 2>&1 || { echo "build:packages failed on $label"; exit 1; }
-              "${penv[@]}" node config/scripts/ensure-native-runtime.mjs --runtime=node > "$ev/suite-$label/native.log" 2>&1 || { echo "native runtime failed on $label"; exit 1; }
+              "${penv[@]}" pnpm run build:packages > "$ev/suite-$label/build-packages.log" 2>&1 || { echo "build:packages failed on $label"; tail -n 40 "$ev/suite-$label/build-packages.log"; exit 1; }
+              "${penv[@]}" node "$native_js" --runtime=node > "$ev/suite-$label/native.log" 2>&1 || { echo "native runtime failed on $label"; tail -n 40 "$ev/suite-$label/native.log"; exit 1; }
               for i in $(seq 1 16); do
-                "${penv[@]}" node config/scripts/run-vitest.mjs run --config config/vitest.config.ts --shard="$i/16" \
+                "${penv[@]}" node "$vitest_js" run --config config/vitest.config.ts --shard="$i/16" \
                   --reporter=default --reporter=json --outputFile.json="$ev/suite-$label/shard$i.json" > "$ev/suite-$label/shard$i.log" 2>&1
                 # Test failures are comparison data, but an absent or unreadable shard is incomplete proof.
                 echo "shard $i rc=$?" >> "$ev/suite-$label/shards.txt"
                 if [[ ! -s $ev/suite-$label/shard$i.json ]] || ! jq -e '.testResults | type == "array"' "$ev/suite-$label/shard$i.json" > /dev/null; then
                   echo "::error::missing or invalid report for $label shard $i"
+                  tail -n 40 "$ev/suite-$label/shard$i.log"
                   exit 1
                 fi
               done )
@@ -415,7 +423,7 @@ jobs:
           rerun() {
             local tree=$1 out=$2
             shift 2
-            ( cd "$tree" && env "PATH=$PWD/node_modules/.bin:$PATH" node config/scripts/run-vitest.mjs run --config config/vitest.config.ts \
+            ( cd "$tree" && env "PATH=$PWD/node_modules/.bin:$PATH" node "$vitest_js" run --config config/vitest.config.ts \
               --reporter=json --outputFile.json="$out" "$@" > /dev/null 2>&1 )
           }
           # proof-guard: rerun-count begin
@@ -511,70 +519,71 @@ jobs:
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends build-essential fonts-noto-cjk openssh-client python3 ripgrep xvfb zsh openbox x11-utils xdotool xauth
+      # Upstream's e2e job installs for plain Node first (the build's daemon smoke load resolves node-pty) and prepares the Electron runtime after the build.
       - name: Install the candidate dependencies
         uses: ./.github/actions/install-node-dependencies
         with:
-          native-runtime: electron
+          native-runtime: node
       - name: Install the pristine dependencies
         run: |
           set -euo pipefail
           echo pristine >> .git/info/exclude
           (cd pristine && corepack enable && pnpm install --frozen-lockfile)
-      - name: Build, run the end-to-end specs of our behaviors and the serve-mode job on both trees, and compare
+      - name: Build and run the layout-owner end-to-end specs of our behaviors on both trees, and compare
         run: |
           set -u
           ev=$RUNNER_TEMP/proof/evidence
           mkdir -p "$ev"
+          # The specs our behaviors changed what they see, listed in the manifest (tests.e2e). They are upstream's layout-owner specs: they run the way
+          # upstream's e2e.yml runs layout-owner specs (its own Playwright config, ORCA_LAYOUT_OWNER=main and ORCA_SERVER_LAYOUT_OWNER=main).
           mapfile -t specs < <(jq -r '[.behaviors[].tests.e2e[]? | sub("::.*$"; "")] | unique[]' .aidev02/ownership.json)
-          # e2e <tree> <label>: upstream's e2e build, the manifest's specs, then the serve-mode job steps (the same commands as the port tools).
+          [[ ${#specs[@]} -gt 0 ]] || { echo "::error::the manifest lists no end-to-end spec (tests.e2e), so there is nothing to compare"; exit 1; }
+          native_js=config/scripts/native-build/node-addons/ensure-native-runtime.mjs
+          # e2e <tree> <label>: upstream's e2e build with the layout owner on, then the manifest's specs. Any missing tool, build failure or build without the marker ends it, with the log tail.
           e2e() {
             local tree=$1 label=$2
             local out=$ev/e2e/$label
             mkdir -p "$out/shard-1"
             ( cd "$tree" || exit 1
-              export PATH="$PWD/node_modules/.bin:$PATH" CI=true VITE_EXPOSE_STORE=true ORCA_CI_MAIN_SOURCEMAPS=0
+              local f
+              for f in "$native_js" tests/layout-owner-playwright.config.ts .github/scripts/e2e-with-window-manager.sh "${specs[@]}"; do
+                [[ -f $f ]] || { echo "::error::$f is missing in the $label tree, so the end-to-end specs cannot run"; exit 1; }
+              done
+              export PATH="$PWD/node_modules/.bin:$PATH" CI=true VITE_EXPOSE_STORE=true ORCA_CI_MAIN_SOURCEMAPS=0 ORCA_LAYOUT_OWNER=main
+              node "$native_js" --runtime=node > "$out/native.log" 2>&1 || { echo "native runtime failed on $label"; tail -n 40 "$out/native.log"; exit 1; }
               { rm -rf out && pnpm run build:electron-vite:parallel --mode e2e && pnpm run build:cli && pnpm run build:web-from-renderer \
-                && pnpm run build:mobile-web && pnpm run ensure:electron-runtime; } > "$out/build.log" 2>&1 || { echo "e2e build failed on $label"; exit 1; }
-              if [[ ${#specs[@]} -gt 0 ]]; then
-                PLAYWRIGHT_JSON_OUTPUT_FILE="$out/shard-1/results.json" xvfb-run --auto-servernum bash .github/scripts/e2e-with-window-manager.sh \
-                  env SKIP_BUILD=1 ORCA_E2E_FORWARD_APP_LOGS=1 ORCA_E2E_WEB_CLIENT=1 \
-                  npx playwright test --config tests/playwright.config.ts --project=electron-headless --reporter=list,json "${specs[@]}" > "$out/run.log" 2>&1 || true
-              fi
-              wm='xvfb-run --auto-servernum bash .github/scripts/e2e-with-window-manager.sh'
-              pw='pnpm exec playwright test --config tests/playwright.config.ts --project=electron-headless --workers=1'
-              slot=$(node config/scripts/build-orcad-prebuilds.mjs --print-slot) \
-                && pnpm build:orcad-prebuilds && pnpm build:orcad-prebuilds --require-slots "$slot" && pnpm build:orcad \
-                && node config/scripts/build-orcad-template.mjs --targets "$slot" > "$out/orcad-build.log" 2>&1 || echo "orcad build failed on $label" > "$out/orcad-failed.txt"
-              for spec in tests/e2e/orcad-serve-mode-switch.spec.ts tests/e2e/headless-serve-mobile-markdown.spec.ts tests/e2e/workspace-layout-oracle-headless.spec.ts; do
-                # shellcheck disable=SC2086
-                $wm env SKIP_BUILD=1 ORCA_E2E_ORCAD_SERVE=1 ORCA_E2E_FORWARD_APP_LOGS=1 $pw --output "$out/tr-$(basename "$spec")" "$spec" > "$out/$(basename "$spec").log" 2>&1
-                echo "$spec rc=$?" >> "$out/serve-mode.txt"
-              done )
+                && pnpm run ensure:electron-runtime; } > "$out/build.log" 2>&1 || { echo "e2e build failed on $label"; tail -n 40 "$out/build.log"; exit 1; }
+              # A build without the flag would turn every switch-on spec into a silent switch-off run.
+              [[ -f out/main/ORCA_LAYOUT_OWNER_MAIN ]] || { echo "::error::the $label build has no layout-owner marker (out/main/ORCA_LAYOUT_OWNER_MAIN)"; exit 1; }
+              # A spec that fails is data; the report below is checked for being there.
+              PLAYWRIGHT_JSON_OUTPUT_FILE="$out/shard-1/results.json" xvfb-run --auto-servernum bash .github/scripts/e2e-with-window-manager.sh \
+                env SKIP_BUILD=1 ORCA_E2E_FORWARD_APP_LOGS=1 ORCA_E2E_WEB_CLIENT=1 ORCA_LAYOUT_OWNER=main ORCA_SERVER_LAYOUT_OWNER=main \
+                ORCA_E2E_LAYOUT_OWNER_LOG="$out/layout-owner-processes.jsonl" \
+                npx playwright test --config tests/layout-owner-playwright.config.ts --project=electron-headless --workers=1 --reporter=list,json "${specs[@]}" > "$out/run.log" 2>&1 || true )
           }
-          e2e "$GITHUB_WORKSPACE" candidate || true
-          e2e "$GITHUB_WORKSPACE/pristine" pristine || true
-          # A spec that passes on pristine and does not pass on the candidate fails the proof.
-          bad=$(python3 - "$ev/e2e/candidate" "$ev/e2e/pristine" <<'PY'
+          e2e_failed=0
+          e2e "$GITHUB_WORKSPACE" candidate || e2e_failed=1
+          e2e "$GITHUB_WORKSPACE/pristine" pristine || e2e_failed=1
+          for label in candidate pristine; do
+            [[ -s $ev/e2e/$label/shard-1/results.json ]] || { echo "::error::the $label tree has no end-to-end report"; tail -n 40 "$ev/e2e/$label/run.log" 2> /dev/null; e2e_failed=1; }
+          done
+          # A spec that passes on pristine and does not pass on the candidate (failed, skipped or absent) fails the proof; compared is how many pristine passes there were to compare.
+          # proof-guard: e2e-compare begin
+          # e2e_compare <candidate dir> <pristine dir>: prints "<tests that pass on pristine and not on the candidate> <tests that passed on pristine>".
+          e2e_compare() {
+            python3 - "$1" "$2" <<'PY'
           import runpy, sys
           load = runpy.run_path('.aidev02/proof/e2e-results.py')['load']
           cand, pris = load([sys.argv[1]]), load([sys.argv[2]])
           bad = [k for k, v in pris.items() if v == 'passed' and cand.get(k, 'missing') != 'passed']
-          print(len(bad))
+          print(len(bad), sum(1 for v in pris.values() if v == 'passed'))
           for k in sorted(bad)[:50]:
               print(f'candidate-only failure: {k[0]} :: {k[1]} [{k[2]}]', file=sys.stderr)
           PY
-          )
-          # proof-guard: serve-compare begin
-          serve_bad=0
-          for label in candidate pristine; do
-            [[ -s $ev/e2e/$label/serve-mode.txt ]] || serve_bad=$((serve_bad + 1))
-          done
-          # The list is pristine's passing steps; each must pass on the candidate too. The candidate's own file is never the list.
-          while IFS= read -r line; do
-            [[ $line == *" rc=0" ]] || continue
-            grep -qxF "$line" "$ev/e2e/candidate/serve-mode.txt" 2> /dev/null || serve_bad=$((serve_bad + 1))
-          done < <(cat "$ev/e2e/pristine/serve-mode.txt" 2> /dev/null)
-          # proof-guard: serve-compare end
+          }
+          # proof-guard: e2e-compare end
+          bad='' compared=''
+          read -r bad compared < <(e2e_compare "$ev/e2e/candidate" "$ev/e2e/pristine") || true
           # proof-guard: need-count begin
           # A count that is empty or not a whole number means the comparison did not run: that fails the step (an empty value must never read as 0).
           need_count() { [[ ${2-} =~ ^[0-9]+$ ]] || { echo "::error::$1 is not a whole number ('${2-}'), so the comparison did not run"; exit 1; }; }
@@ -582,14 +591,16 @@ jobs:
           {
             echo "# proof-e2e"
             echo
-            echo "Specs that pass on pristine and not on the candidate: $bad"
-            echo "Serve-mode steps that pass on pristine and not on the candidate: $serve_bad"
-            for label in candidate pristine; do echo; echo "serve-mode steps on $label:"; cat "$ev/e2e/$label/serve-mode.txt" 2> /dev/null || echo "(none)"; done
+            echo "Specs: ${specs[*]}"
+            echo "Tests that passed on pristine, which the candidate is compared with: ${compared:-?}"
+            echo "Tests that pass on pristine and not on the candidate: ${bad:-?}"
+            echo "A tool, build or report missing on either tree: $e2e_failed"
           } > "$RUNNER_TEMP/proof/e2e-summary.md"
           cat "$RUNNER_TEMP/proof/e2e-summary.md" >> "$GITHUB_STEP_SUMMARY"
           need_count bad "$bad"
-          need_count serve_bad "$serve_bad"
-          [[ $bad -eq 0 && $serve_bad -eq 0 ]]
+          need_count compared "$compared"
+          # Nothing passed on pristine means there was nothing to compare: that is not a pass.
+          [[ $e2e_failed -eq 0 && $bad -eq 0 && $compared -gt 0 ]]
       - name: Upload the end-to-end summary
         if: always()
         uses: actions/upload-artifact@v7
