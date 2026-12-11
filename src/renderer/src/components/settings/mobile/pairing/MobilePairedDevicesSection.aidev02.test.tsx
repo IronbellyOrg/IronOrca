@@ -10,8 +10,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 // Fill {{value0}} the way the catalog does, so the label shows which device it revokes.
 vi.mock(import('@/i18n/i18n'), async (importOriginal) => ({
   ...(await importOriginal()),
-  translate: (_key: string, fallback: string, options?: { value0?: string }) =>
-    fallback.replace('{{value0}}', options?.value0 ?? '')
+  translate: (_key: string, fallback: string, options?: Record<string, unknown>) =>
+    fallback.replace('{{value0}}', String(options?.value0 ?? ''))
 }))
 
 import { MobilePairedDevicesSection } from './MobilePairedDevicesSection'
