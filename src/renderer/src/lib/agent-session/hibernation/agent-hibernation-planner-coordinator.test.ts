@@ -233,6 +233,8 @@ describe('coordinator protection while a worker dispatch is open', () => {
 
 describe('coordinator re-check while a worker names the pane', () => {
   beforeEach(() => {
+    // The tests above call the planner (through the same mock) 20 times and leave those snapshots in the list; the count below is of this test's own calls.
+    mocked.snapshots.length = 0
     vi.stubGlobal('window', { api: { pty: { getTerminalAttention: async () => ({}) } } })
   })
 
