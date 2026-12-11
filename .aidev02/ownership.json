@@ -549,7 +549,9 @@
           "src/renderer/src/components/terminal-pane/snapshots/terminal-shutdown-layout-capture.test.ts::captureTerminalShutdownLayout scrollback byte cap keeps a whole-row tail close to the cap from a deep scrollback",
           "src/renderer/src/components/terminal-pane/snapshots/terminal-shutdown-layout-capture.test.ts::captureTerminalShutdownLayout scrollback byte cap keeps a whole-row tail close to the cap when coloured scrollback exceeds it",
           "src/renderer/src/components/terminal-pane/snapshots/terminal-shutdown-layout-capture.test.ts::captureTerminalShutdownLayout scrollback byte cap keeps every row of a deep scrollback that fits",
-          "src/renderer/src/components/terminal-pane/snapshots/terminal-shutdown-layout-capture.test.ts::captureTerminalShutdownLayout scrollback byte cap keeps every row when a dense tail above deep blank history still fits"
+          "src/renderer/src/components/terminal-pane/snapshots/terminal-shutdown-layout-capture.test.ts::captureTerminalShutdownLayout scrollback byte cap keeps every row when a dense tail above deep blank history still fits",
+          "src/main/persistence/existing-profile-default-cohorts.test.ts::existing-profile default cohorts keeps an existing Chat UI opt-in eligible when recording its audience",
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults leaves the shared (desktop) default directory alone"
         ]
       },
       "title": "Defaults and floating workspace"
@@ -1014,8 +1016,26 @@
   "retired": [
     {
       "old_path": "src/cli/index-serve-command.test.ts",
-      "reason": "Listed for loopback-bind. Upstream deleted it in 87631616a8b (test: remove 60 low-value storage and CLI tests (#38631)); no file with this test exists at v1.4.288",
-      "replacement": null
+      "reason": "Listed for loopback-bind. Upstream deleted it in 87631616a8b (test: remove 60 low-value storage and CLI tests (#38631)); no file with this test exists at v1.4.288. Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 4).",
+      "replacement": null,
+      "covered_by": [
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) forwards \" 127.0.0.1 \" to the launcher as the literal IP 127.0.0.1",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) forwards \" ::1 \" to the launcher as the literal IP ::1",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) forwards \"localhost\" to the launcher as the literal IP 127.0.0.1",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) forwards a null bind when --bind is absent, so the launcher pins nothing",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) forwards the literal bind 127.0.0.1 to the launcher",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) forwards the literal bind ::1 to the launcher",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) hands the launcher exit code to the process",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) refuses --bind \" \" before the launcher is called",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) refuses --bind \"\" before the launcher is called",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) refuses --bind \"127.0.0.1:6768\" before the launcher is called",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) refuses --bind \"[::1]\" before the launcher is called",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) refuses --bind \"example.com\" before the launcher is called",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) refuses --bind \"false\" before the launcher is called",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) refuses --bind \"fe80::1%eth0\" before the launcher is called",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) refuses --bind \"https://127.0.0.1\" before the launcher is called",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) refuses --bind true before the launcher is called"
+      ]
     },
     {
       "old_path": "src/cli/runtime/launch.test.ts",
@@ -1024,33 +1044,111 @@
     },
     {
       "old_path": "src/cli/serve-electron-flag-parity.test.ts",
-      "reason": "Listed for loopback-bind. Upstream deleted it in 560a22e00f4 (refactor(cli): organize command dispatch and orchestration owners (#41562)); no file with this test exists at v1.4.288",
-      "replacement": null
+      "reason": "Listed for loopback-bind. Upstream deleted it in 560a22e00f4 (refactor(cli): organize command dispatch and orchestration owners (#41562)); no file with this test exists at v1.4.288. Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 2).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/startup/serve-launch/serve-mode-argv.aidev02.test.ts::serve mode argv keeps a --bind value intact (aidev02 loopback-bind) carries a bind value named serve through the rewrite as a value",
+        "src/main/startup/serve-launch/serve-mode-argv.aidev02.test.ts::serve mode argv keeps a --bind value intact (aidev02 loopback-bind) does not take a --bind value as the subcommand",
+        "src/main/startup/serve-launch/serve-mode-argv.aidev02.test.ts::serve mode argv keeps a --bind value intact (aidev02 loopback-bind) does not take a --serve-bind value as the subcommand",
+        "src/main/startup/serve-launch/serve-mode-argv.aidev02.test.ts::serve mode argv keeps a --bind value intact (aidev02 loopback-bind) leaves a bind after the -- terminator alone for 127.0.0.1",
+        "src/main/startup/serve-launch/serve-mode-argv.aidev02.test.ts::serve mode argv keeps a --bind value intact (aidev02 loopback-bind) leaves a bind after the -- terminator alone for ::1",
+        "src/main/startup/serve-launch/serve-mode-argv.aidev02.test.ts::serve mode argv keeps a --bind value intact (aidev02 loopback-bind) rewrites direct and mixed bind argv for 127.0.0.1",
+        "src/main/startup/serve-launch/serve-mode-argv.aidev02.test.ts::serve mode argv keeps a --bind value intact (aidev02 loopback-bind) rewrites direct and mixed bind argv for ::1",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse bind through the direct entry (aidev02 loopback-bind) keeps the bind value through the direct --serve entry",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse bind through the direct entry (aidev02 loopback-bind) keeps the bind value through the direct serve entry",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse bind through the direct entry (aidev02 loopback-bind) leaves bind out of the direct --serve entry when omitted",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse bind through the direct entry (aidev02 loopback-bind) leaves bind out of the direct serve entry when omitted",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse bind through the direct entry (aidev02 loopback-bind) refuses an unusable bind through the direct --serve entry",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse bind through the direct entry (aidev02 loopback-bind) refuses an unusable bind through the direct serve entry",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse the bind flags (aidev02 loopback-bind) leaves bind out when it is omitted or only appears after the terminator",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse the bind flags (aidev02 loopback-bind) maps localhost and trims blanks for --bind",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse the bind flags (aidev02 loopback-bind) maps localhost and trims blanks for --serve-bind",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse the bind flags (aidev02 loopback-bind) parses both forms of --bind for a literal IP",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse the bind flags (aidev02 loopback-bind) parses both forms of --serve-bind for a literal IP",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse the bind flags (aidev02 loopback-bind) refuses a missing value for --bind",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse the bind flags (aidev02 loopback-bind) refuses a missing value for --serve-bind",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse the bind flags (aidev02 loopback-bind) refuses a non-literal value for --bind",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse the bind flags (aidev02 loopback-bind) refuses a non-literal value for --serve-bind",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse the bind flags (aidev02 loopback-bind) refuses the bind typo --bnd",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse the bind flags (aidev02 loopback-bind) refuses the bind typo --serve-bnd",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse the bind flags (aidev02 loopback-bind) uses the last occurrence of the bind flags, and a missing last value throws",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) falls back to loopback, never to every interface, when no bind is given",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) keeps the literal IP 0.0.0.0 as given",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) keeps the literal IP 127.0.0.1 as given",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) keeps the literal IP 2001:db8::1 as given",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) keeps the literal IP ::1 as given",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) maps localhost to the literal loopback IP instead of passing the name on",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses \"127.0.0.1/8\" because it is not a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses \"127.0.0.1:6768\" because it is not a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses \"999.0.0.1\" because it is not a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses \"[::1]\" because it is not a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses \"example.com\" because it is not a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses \"false\" because it is not a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses \"https://127.0.0.1\" because it is not a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses a scoped IPv6 address",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses the blank value \" \"",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses the blank value \"\"",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses the blank value \"\\t\"",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) trims blanks around \"  ::1\" and still returns a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) trims blanks around \" 127.0.0.1 \" and still returns a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) trims blanks around \" localhost \" and still returns a literal IP"
+      ]
     },
     {
       "old_path": "src/main/persistence/applying-settings/persistence-native-chat-upgrade-tip-audience.test.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 76cf164cf96 (Chat UI leaves Experimental: each agent's Chat or CLI choice decides what opens (#36110)); no file with this test exists at v1.4.288",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 76cf164cf96 (Chat UI leaves Experimental: each agent's Chat or CLI choice decides what opens (#36110)); no file with this test exists at v1.4.288. Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 4).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/persistence/loading-store/profile-loading/loaded-cohort-migrations.aidev02.test.ts::aidev02 carry of the retired Chat UI switch to the default surface keeps chat-first new tabs for a profile that chose them, with its off choices",
+        "src/main/persistence/loading-store/profile-loading/loaded-cohort-migrations.aidev02.test.ts::aidev02 carry of the retired Chat UI switch to the default surface opens every agent in the terminal for Chat UI on with new tabs in the terminal",
+        "src/main/persistence/loading-store/profile-loading/loaded-cohort-migrations.aidev02.test.ts::aidev02 carry of the retired Chat UI switch to the default surface resets explicit per-agent chat opt-ins of a terminal-view profile, as upstream does",
+        "src/main/runtime/agent-session/installation/structured-agent-native-chat-defaults.test.ts::aidev02 native chat defaults opens every structured agent in the terminal on a fresh profile"
+      ]
     },
     {
       "old_path": "src/main/persistence/applying-settings/persistence-settings-ui-defaults.test.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 4aacd00b046 (test: remove 14 low-value suites and trim 15 others (#42999)); no file with this test exists at v1.4.288",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 4aacd00b046 (test: remove 14 low-value suites and trim 15 others (#42999)); no file with this test exists at v1.4.288. Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: CARRIED 2, SUBJECT-REMOVED 1, TABLE 6).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration is on with the marker and a 30 minute idle window for a brand-new profile",
+        "src/main/persistence/existing-profile-default-cohorts.test.ts::existing-profile default cohorts keeps an existing profile with no saved choice on its cards and notice state",
+        "src/main/persistence/existing-profile-default-cohorts.test.ts::existing-profile default cohorts starts a new profile on the new cards without notices and keeps a later Classic choice",
+        "src/main/persistence/terminal-attention-deprecation-notice.test.ts::Terminal attention deprecation notice persistence queues the notice for an opted-in profile, drops the legacy key, and keeps it seen across restarts",
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults ships the fork editor, terminal, diff and tab defaults"
+      ]
     },
     {
       "old_path": "src/main/persistence/applying-settings/persistence-settings-update.test.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 2cffdeda72c (test: cut the suite to the tests that guard real invariants (#46786)); no file with this test exists at v1.4.288",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 2cffdeda72c (test: cut the suite to the tests that guard real invariants (#46786)); no file with this test exists at v1.4.288. Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: CARRIED 2).",
+      "replacement": null,
+      "covered_by": [
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults keeps the Auggie agent out of new installs",
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults ships the fork editor, terminal, diff and tab defaults"
+      ]
     },
     {
       "old_path": "src/main/persistence/loading-store/normalize-loaded-global-settings.test.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream moved it in 386afed0ca5 (refactor(persistence): organize profile state and Store domains (#41106)) and deleted the moved file later; no file with this test exists at v1.4.288",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream moved it in 386afed0ca5 (refactor(persistence): organize profile state and Store domains (#41106)) and deleted the moved file later; no file with this test exists at v1.4.288. Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: CARRIED 2, SUBJECT-REMOVED 1, TABLE 2).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration converts a saved false with no marker on the first load and saves it",
+        "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration keeps a saved false once the marker is set",
+        "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration keeps a stored custom idle window through the conversion",
+        "src/main/persistence/existing-profile-default-cohorts.test.ts::existing-profile default cohorts keeps an existing Chat UI opt-in eligible when recording its audience",
+        "src/main/persistence/loading-store/profile-loading/loaded-cohort-migrations.aidev02.test.ts::aidev02 carry of the retired Chat UI switch to the default surface keeps chat-first new tabs for a profile that chose them, with its off choices",
+        "src/main/persistence/loading-store/profile-loading/loaded-cohort-migrations.aidev02.test.ts::aidev02 carry of the retired Chat UI switch to the default surface opens every agent in the terminal for Chat UI on with new tabs in the terminal",
+        "src/main/persistence/loading-store/profile-loading/loaded-cohort-migrations.aidev02.test.ts::aidev02 carry of the retired Chat UI switch to the default surface resets explicit per-agent chat opt-ins of a terminal-view profile, as upstream does",
+        "src/main/runtime/agent-session/installation/structured-agent-native-chat-defaults.test.ts::aidev02 native chat defaults opens every structured agent in the terminal on a fresh profile"
+      ]
     },
     {
       "old_path": "src/main/runtime/construction/runtime-composition-parity.test.ts",
-      "reason": "Listed for mobile-pairing. Upstream deleted it in 6de93713ef8 (test: remove 439 low-value browser and runtime tests (#39318)); no file with this test exists at v1.4.288",
-      "replacement": null
+      "reason": "Listed for mobile-pairing. Upstream deleted it in 6de93713ef8 (test: remove 439 low-value browser and runtime tests (#39318)); no file with this test exists at v1.4.288. Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/runtime/rpc/server/runtime-rpc-websocket-bind-host-composition.test.ts::Electron serve composition keeps a pinned bind on loopback (aidev02 loopback-bind) composes Electron argv \"--serve\" into lifecycle-safe loopback",
+        "src/main/runtime/rpc/server/runtime-rpc-websocket-bind-host-composition.test.ts::Electron serve composition keeps a pinned bind on loopback (aidev02 loopback-bind) composes Electron argv \"serve\" into lifecycle-safe loopback"
+      ]
     },
     {
       "old_path": "src/main/runtime/mobile-pairing-qr.test.ts",
@@ -1069,8 +1167,9 @@
     },
     {
       "old_path": "src/main/runtime/orchestration/db/dispatch-depth.test.ts",
-      "reason": "Listed for the nested worker depth behavior that the owner dropped on 6 Dec 2026 (O-12). Upstream deleted it in 2cffdeda72c (test: cut the suite to the tests that guard real invariants (#46786)); no file with this test exists at v1.4.288",
-      "replacement": null
+      "reason": "Listed for the nested worker depth behavior that the owner dropped on 6 Dec 2026 (O-12). Upstream deleted it in 2cffdeda72c (test: cut the suite to the tests that guard real invariants (#46786)); no file with this test exists at v1.4.288. Hunk coverage (11 Dec 2026): Owner decision of 6 Dec 2026: the nested worker depth change stays out of the port (the two commits 0019b32a and 128ee203 are in not_carried[]); the OWNER-DECISION rows of this file are in t14-dropped-hunks.md, section 3.",
+      "replacement": null,
+      "owner_decision": "Owner decision of 6 Dec 2026: the nested worker depth change stays out of the port (the two commits 0019b32a and 128ee203 are in not_carried[]); the OWNER-DECISION rows of this file are in t14-dropped-hunks.md, section 3."
     },
     {
       "old_path": "src/main/runtime/rpc/methods/terminal-create-idempotency.test.ts",
@@ -1089,13 +1188,42 @@
     },
     {
       "old_path": "src/main/startup/serve-mode-argv.test.ts",
-      "reason": "Listed for loopback-bind. Upstream moved it in 7fea1779d0f (refactor(startup): group launch and platform startup owners (#41613)) and deleted the moved file later; no file with this test exists at v1.4.288",
-      "replacement": null
+      "reason": "Listed for loopback-bind. Upstream moved it in 7fea1779d0f (refactor(startup): group launch and platform startup owners (#41613)) and deleted the moved file later; no file with this test exists at v1.4.288. Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 2).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/startup/serve-launch/serve-mode-argv.aidev02.test.ts::serve mode argv keeps a --bind value intact (aidev02 loopback-bind) carries a bind value named serve through the rewrite as a value",
+        "src/main/startup/serve-launch/serve-mode-argv.aidev02.test.ts::serve mode argv keeps a --bind value intact (aidev02 loopback-bind) does not take a --bind value as the subcommand",
+        "src/main/startup/serve-launch/serve-mode-argv.aidev02.test.ts::serve mode argv keeps a --bind value intact (aidev02 loopback-bind) does not take a --serve-bind value as the subcommand",
+        "src/main/startup/serve-launch/serve-mode-argv.aidev02.test.ts::serve mode argv keeps a --bind value intact (aidev02 loopback-bind) leaves a bind after the -- terminator alone for 127.0.0.1",
+        "src/main/startup/serve-launch/serve-mode-argv.aidev02.test.ts::serve mode argv keeps a --bind value intact (aidev02 loopback-bind) leaves a bind after the -- terminator alone for ::1",
+        "src/main/startup/serve-launch/serve-mode-argv.aidev02.test.ts::serve mode argv keeps a --bind value intact (aidev02 loopback-bind) rewrites direct and mixed bind argv for 127.0.0.1",
+        "src/main/startup/serve-launch/serve-mode-argv.aidev02.test.ts::serve mode argv keeps a --bind value intact (aidev02 loopback-bind) rewrites direct and mixed bind argv for ::1"
+      ]
     },
     {
       "old_path": "src/main/startup/serve-options.test.ts",
-      "reason": "Listed for loopback-bind. Upstream deleted it in 74df8bf42e5 (test: remove 997 low-value test declarations (#38058)); no file with this test exists at v1.4.288",
-      "replacement": null
+      "reason": "Listed for loopback-bind. Upstream deleted it in 74df8bf42e5 (test: remove 997 low-value test declarations (#38058)); no file with this test exists at v1.4.288. Hunk coverage (11 Dec 2026): Moved: the port holds this file at src/main/startup/serve-launch/serve-options.test.ts (the only file of that name in the port); the text comparison of stage (c) finds the fork's added lines there, except the hunks the dropped-hunk table settles with the tests in covered_by (t14-dropped-hunks.md).",
+      "replacement": "src/main/startup/serve-launch/serve-options.test.ts",
+      "covered_by": [
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse bind through the direct entry (aidev02 loopback-bind) keeps the bind value through the direct --serve entry",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse bind through the direct entry (aidev02 loopback-bind) keeps the bind value through the direct serve entry",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse bind through the direct entry (aidev02 loopback-bind) leaves bind out of the direct --serve entry when omitted",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse bind through the direct entry (aidev02 loopback-bind) leaves bind out of the direct serve entry when omitted",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse bind through the direct entry (aidev02 loopback-bind) refuses an unusable bind through the direct --serve entry",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse bind through the direct entry (aidev02 loopback-bind) refuses an unusable bind through the direct serve entry",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse the bind flags (aidev02 loopback-bind) leaves bind out when it is omitted or only appears after the terminator",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse the bind flags (aidev02 loopback-bind) maps localhost and trims blanks for --bind",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse the bind flags (aidev02 loopback-bind) maps localhost and trims blanks for --serve-bind",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse the bind flags (aidev02 loopback-bind) parses both forms of --bind for a literal IP",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse the bind flags (aidev02 loopback-bind) parses both forms of --serve-bind for a literal IP",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse the bind flags (aidev02 loopback-bind) refuses a missing value for --bind",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse the bind flags (aidev02 loopback-bind) refuses a missing value for --serve-bind",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse the bind flags (aidev02 loopback-bind) refuses a non-literal value for --bind",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse the bind flags (aidev02 loopback-bind) refuses a non-literal value for --serve-bind",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse the bind flags (aidev02 loopback-bind) refuses the bind typo --bnd",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse the bind flags (aidev02 loopback-bind) refuses the bind typo --serve-bnd",
+        "src/main/startup/serve-launch/serve-options.aidev02.test.ts::serve options parse the bind flags (aidev02 loopback-bind) uses the last occurrence of the bind flags, and a missing last value throws"
+      ]
     },
     {
       "old_path": "src/renderer/src/components/editor/editor-autosave-controller.test.ts",
@@ -1129,18 +1257,25 @@
     },
     {
       "old_path": "src/renderer/src/components/settings/OrchestrationPane.test.tsx",
-      "reason": "Listed for the nested worker depth behavior that the owner dropped on 6 Dec 2026 (O-12). Upstream moved it in 11baf7a82e6 (refactor(settings): group agent, account and repository owners (#37817)) and deleted the moved file later; no file with this test exists at v1.4.288",
-      "replacement": null
+      "reason": "Listed for the nested worker depth behavior that the owner dropped on 6 Dec 2026 (O-12). Upstream moved it in 11baf7a82e6 (refactor(settings): group agent, account and repository owners (#37817)) and deleted the moved file later; no file with this test exists at v1.4.288. Hunk coverage (11 Dec 2026): Owner decision of 6 Dec 2026: the nested worker depth change stays out of the port (the two commits 0019b32a and 128ee203 are in not_carried[]); the OWNER-DECISION rows of this file are in t14-dropped-hunks.md, section 3.",
+      "replacement": null,
+      "owner_decision": "Owner decision of 6 Dec 2026: the nested worker depth change stays out of the port (the two commits 0019b32a and 128ee203 are in not_carried[]); the OWNER-DECISION rows of this file are in t14-dropped-hunks.md, section 3."
     },
     {
       "old_path": "src/renderer/src/components/sidebar/AddRepoDialogStepContent.test.tsx",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 1afbd1d5597 (test: remove eight low-value suites and 198 individual cases (#36650)); no file with this test exists at v1.4.288",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 1afbd1d5597 (test: remove eight low-value suites and 198 individual cases (#36650)); no file with this test exists at v1.4.288. Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/renderer/src/components/sidebar/project-admission/create/CreateProjectLocationField.aidev02.test.tsx::aidev02 CreateProjectLocationField manual entry suggests /home/coder/workspaces as the example location for a typed host path"
+      ]
     },
     {
       "old_path": "src/renderer/src/components/sidebar/SidebarNav.test.tsx",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 8d0a23231c7 (test: remove low-value sidebar tests (#38516)); no file with this test exists at v1.4.288",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 8d0a23231c7 (test: remove low-value sidebar tests (#38516)); no file with this test exists at v1.4.288. Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults ships Agent sleep and the dashboard popout on, with the one-time conversion marker set"
+      ]
     },
     {
       "old_path": "src/renderer/src/components/sidebar/clone-defaults.test.ts",
@@ -1149,13 +1284,25 @@
     },
     {
       "old_path": "src/renderer/src/components/sidebar/useAddRepoCloneFlow.test.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 10e35fd76d7 (test: remove 226 low-value tests (#36737)); no file with this test exists at v1.4.288",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 10e35fd76d7 (test: remove 226 low-value tests (#36737)); no file with this test exists at v1.4.288. Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: CARRIED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/renderer/src/components/sidebar/project-admission/dialog/useAddRepoCloneFlow.runtime-prefill.test.ts::useAddRepoCloneFlow runtime destination prefill prefills an empty runtime clone destination with the host workspaces directory"
+      ]
     },
     {
       "old_path": "src/renderer/src/components/sidebar/useCreateProjectDefaults.test.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 0d9e02754e6 (test: remove low-value suites and cases (#36766)); no file with this test exists at v1.4.288",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 0d9e02754e6 (test: remove low-value suites and cases (#36766)); no file with this test exists at v1.4.288. Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: TABLE 2).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/runtime/repositories/default-create-project-parent.aidev02.test.ts::aidev02 Create project parent on this host ignores a seeded default with a Windows home and its backslash separators",
+        "src/main/runtime/repositories/default-create-project-parent.aidev02.test.ts::aidev02 Create project parent on this host ignores an empty and a repo-relative Workspace Directory, which name no folder",
+        "src/main/runtime/repositories/default-create-project-parent.aidev02.test.ts::aidev02 Create project parent on this host local desktop keeps ~/orca/projects for the seeded Workspace Directory",
+        "src/main/runtime/repositories/default-create-project-parent.aidev02.test.ts::aidev02 Create project parent on this host prefers the host override, but ignores an override equal to the seeded default",
+        "src/main/runtime/repositories/default-create-project-parent.aidev02.test.ts::aidev02 Create project parent on this host returns a user-set absolute Workspace Directory as is",
+        "src/main/runtime/repositories/default-create-project-parent.aidev02.test.ts::aidev02 Create project parent on this host returns a user-set absolute directory to a paired client as is",
+        "src/main/runtime/repositories/default-create-project-parent.aidev02.test.ts::aidev02 Create project parent on this host suggests <home>/workspaces to a paired client for an untouched Workspace Directory"
+      ]
     },
     {
       "old_path": "src/renderer/src/components/sidebar/workspace-kanban-card-pointer-drag-dom.test.ts",
@@ -1169,8 +1316,14 @@
     },
     {
       "old_path": "src/renderer/src/components/terminal-pane/terminal-shutdown-layout-capture.test.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream moved it in 7823b122f14 (refactor(renderer): organize terminal pane lifecycle and layout owners (#39242)) and deleted the moved file later; no file with this test exists at v1.4.288",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream moved it in 7823b122f14 (refactor(renderer): organize terminal pane lifecycle and layout owners (#39242)) and deleted the moved file later; no file with this test exists at v1.4.288. Hunk coverage (11 Dec 2026): Moved: the port holds this file at src/renderer/src/components/terminal-pane/snapshots/terminal-shutdown-layout-capture.test.ts (the only file of that name in the port); the text comparison of stage (c) finds the fork's added lines there, except the hunks the dropped-hunk table settles with the tests in covered_by (t14-dropped-hunks.md).",
+      "replacement": "src/renderer/src/components/terminal-pane/snapshots/terminal-shutdown-layout-capture.test.ts",
+      "covered_by": [
+        "src/renderer/src/components/terminal-pane/snapshots/terminal-shutdown-layout-capture.test.ts::captureTerminalShutdownLayout scrollback byte cap keeps a whole-row tail close to the cap from a deep scrollback",
+        "src/renderer/src/components/terminal-pane/snapshots/terminal-shutdown-layout-capture.test.ts::captureTerminalShutdownLayout scrollback byte cap keeps a whole-row tail close to the cap when coloured scrollback exceeds it",
+        "src/renderer/src/components/terminal-pane/snapshots/terminal-shutdown-layout-capture.test.ts::captureTerminalShutdownLayout scrollback byte cap keeps every row of a deep scrollback that fits",
+        "src/renderer/src/components/terminal-pane/snapshots/terminal-shutdown-layout-capture.test.ts::captureTerminalShutdownLayout scrollback byte cap keeps every row when a dense tail above deep blank history still fits"
+      ]
     },
     {
       "old_path": "src/renderer/src/components/terminal/terminal-tab-actions-kill-all.test.ts",
@@ -1189,8 +1342,13 @@
     },
     {
       "old_path": "src/renderer/src/lib/agent-hibernation-coordinator.test.ts",
-      "reason": "Listed for agent-sleep. Upstream moved it in 3228095e973 (refactor(renderer): organize launch, workspace, browser and search owners (#38845)) and deleted the moved file later; no file with this test exists at v1.4.288",
-      "replacement": null
+      "reason": "Listed for agent-sleep. Upstream moved it in 3228095e973 (refactor(renderer): organize launch, workspace, browser and search owners (#38845)) and deleted the moved file later; no file with this test exists at v1.4.288. Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: CARRIED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open keeps the coordinator awake while its worker in another worktree is dispatched",
+        "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open keeps the coordinator awake while its worker in another worktree is pending",
+        "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-planner-coordinator.test.ts::coordinator protection while a worker dispatch is open keeps the coordinator awake while its worker in another worktree is undefined"
+      ]
     },
     {
       "old_path": "src/renderer/src/lib/agent-hibernation-planner.test.ts",
@@ -1214,8 +1372,17 @@
     },
     {
       "old_path": "src/renderer/src/web/web-preload-api-workspace-catalog.test.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream moved it in 225baa2477a (refactor(web): group API and session sync modules by feature (#43403)) and deleted the moved file later; no file with this test exists at v1.4.288",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream moved it in 225baa2477a (refactor(web): group API and session sync modules by feature (#43403)) and deleted the moved file later; no file with this test exists at v1.4.288. Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: LOST 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/runtime/repositories/default-create-project-parent.aidev02.test.ts::aidev02 Create project parent on this host ignores a seeded default with a Windows home and its backslash separators",
+        "src/main/runtime/repositories/default-create-project-parent.aidev02.test.ts::aidev02 Create project parent on this host ignores an empty and a repo-relative Workspace Directory, which name no folder",
+        "src/main/runtime/repositories/default-create-project-parent.aidev02.test.ts::aidev02 Create project parent on this host local desktop keeps ~/orca/projects for the seeded Workspace Directory",
+        "src/main/runtime/repositories/default-create-project-parent.aidev02.test.ts::aidev02 Create project parent on this host prefers the host override, but ignores an override equal to the seeded default",
+        "src/main/runtime/repositories/default-create-project-parent.aidev02.test.ts::aidev02 Create project parent on this host returns a user-set absolute Workspace Directory as is",
+        "src/main/runtime/repositories/default-create-project-parent.aidev02.test.ts::aidev02 Create project parent on this host returns a user-set absolute directory to a paired client as is",
+        "src/main/runtime/repositories/default-create-project-parent.aidev02.test.ts::aidev02 Create project parent on this host suggests <home>/workspaces to a paired client for an untouched Workspace Directory"
+      ]
     },
     {
       "old_path": "src/renderer/src/web/web-workspace-session.test.ts",
@@ -1224,148 +1391,297 @@
     },
     {
       "old_path": "src/shared/ai-vault-search-settings.test.ts",
-      "reason": "Listed for session-search. Upstream deleted it in 4e3ee00eda8 (test: remove 167 low-value shared agent tests (#37791)); no file with this test exists at v1.4.288",
-      "replacement": null
+      "reason": "Listed for session-search. Upstream deleted it in 4e3ee00eda8 (test: remove 167 low-value shared agent tests (#37791)); no file with this test exists at v1.4.288. Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: CARRIED 3, SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/persistence/applying-settings/persistence-ai-vault-search-default.test.ts::session search default is on for a brand-new profile",
+        "src/main/persistence/applying-settings/persistence-ai-vault-search-default.test.ts::session search default reads a stored object without enabled as off instead of merging the default in",
+        "src/shared/ai-vault/search/ai-vault-search-settings.aidev02.test.ts::session search resolver fallback stays off (aidev02 session-search) does not merge the shipped default into a profile that has no stored value",
+        "src/shared/ai-vault/search/ai-vault-search-settings.aidev02.test.ts::session search resolver fallback stays off (aidev02 session-search) reads an absent key as off with no history bound",
+        "src/shared/ai-vault/search/ai-vault-search-settings.aidev02.test.ts::session search resolver fallback stays off (aidev02 session-search) reads anything that is not an explicit opt-in as off",
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults ships session search on with a 15 day history window"
+      ]
     },
     {
       "old_path": "src/shared/constants.test.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in bd684612805 (test: remove 264 low-value tests (#39500)); no file with this test exists at v1.4.288",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in bd684612805 (test: remove 264 low-value tests (#39500)); no file with this test exists at v1.4.288. Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: ADAPTED 1, CARRIED 5, DONE-UPSTREAM 1, SUBJECT-REMOVED 1, TABLE 2).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration is on with the marker and a 30 minute idle window for a brand-new profile",
+        "src/main/persistence/existing-profile-default-cohorts.test.ts::existing-profile default cohorts starts a new profile on the new cards without notices and keeps a later Classic choice",
+        "src/main/persistence/terminal-attention-deprecation-notice.test.ts::Terminal attention deprecation notice persistence queues the notice for an opted-in profile, drops the legacy key, and keeps it seen across restarts",
+        "src/main/runtime/agent-session/installation/structured-agent-native-chat-defaults.test.ts::aidev02 native chat defaults opens every structured agent in the terminal on a fresh profile",
+        "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults leaves the shared (desktop) default directory alone",
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults keeps the Auggie agent out of new installs",
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults puts the default workspace folder at <home>/workspaces/worktrees with the home separator",
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults ships Agent sleep and the dashboard popout on, with the one-time conversion marker set",
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults ships the fork editor, terminal, diff and tab defaults",
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults turns right-click paste on whatever the platform is"
+      ]
     },
     {
       "old_path": "src/shared/nested-worker-depth.test.ts",
-      "reason": "Listed for the nested worker depth behavior that the owner dropped on 6 Dec 2026 (O-12). Upstream deleted it in 95fadd01bab (test: remove 321 low-value main and shared tests (#39429)); no file with this test exists at v1.4.288",
-      "replacement": null
+      "reason": "Listed for the nested worker depth behavior that the owner dropped on 6 Dec 2026 (O-12). Upstream deleted it in 95fadd01bab (test: remove 321 low-value main and shared tests (#39429)); no file with this test exists at v1.4.288. Hunk coverage (11 Dec 2026): Owner decision of 6 Dec 2026: the nested worker depth change stays out of the port (the two commits 0019b32a and 128ee203 are in not_carried[]); the OWNER-DECISION rows of this file are in t14-dropped-hunks.md, section 3.",
+      "replacement": null,
+      "owner_decision": "Owner decision of 6 Dec 2026: the nested worker depth change stays out of the port (the two commits 0019b32a and 128ee203 are in not_carried[]); the OWNER-DECISION rows of this file are in t14-dropped-hunks.md, section 3."
     },
     {
       "old_path": "src/shared/serve-option-validation.test.ts",
-      "reason": "Listed for loopback-bind. Upstream deleted it in a523f1d4c59 (test: remove 32 low-value shared helper tests (#39475)); no file with this test exists at v1.4.288",
-      "replacement": null
+      "reason": "Listed for loopback-bind. Upstream deleted it in a523f1d4c59 (test: remove 32 low-value shared helper tests (#39475)); no file with this test exists at v1.4.288. Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 2).",
+      "replacement": null,
+      "covered_by": [
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) falls back to loopback, never to every interface, when no bind is given",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) keeps the literal IP 0.0.0.0 as given",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) keeps the literal IP 127.0.0.1 as given",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) keeps the literal IP 2001:db8::1 as given",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) keeps the literal IP ::1 as given",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) maps localhost to the literal loopback IP instead of passing the name on",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses \"127.0.0.1/8\" because it is not a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses \"127.0.0.1:6768\" because it is not a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses \"999.0.0.1\" because it is not a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses \"[::1]\" because it is not a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses \"example.com\" because it is not a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses \"false\" because it is not a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses \"https://127.0.0.1\" because it is not a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses a scoped IPv6 address",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses the blank value \" \"",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses the blank value \"\"",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses the blank value \"\\t\"",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) trims blanks around \"  ::1\" and still returns a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) trims blanks around \" 127.0.0.1 \" and still returns a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) trims blanks around \" localhost \" and still returns a literal IP",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve flag typo guard covers the bind flags (aidev02 loopback-bind) accepts the exact flag --bind and skips its value",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve flag typo guard covers the bind flags (aidev02 loopback-bind) accepts the exact flag --serve-bind and skips its value",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve flag typo guard covers the bind flags (aidev02 loopback-bind) does not read a typo after the -- terminator",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve flag typo guard covers the bind flags (aidev02 loopback-bind) refuses the typo --bindd and names the bind flag it was meant to be",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve flag typo guard covers the bind flags (aidev02 loopback-bind) refuses the typo --bnd and names the bind flag it was meant to be",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve flag typo guard covers the bind flags (aidev02 loopback-bind) refuses the typo --serve-bindd and names the bind flag it was meant to be",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve flag typo guard covers the bind flags (aidev02 loopback-bind) refuses the typo --serve-bnd and names the bind flag it was meant to be",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve option validation accepts a resolved bind (aidev02 loopback-bind) reports no error for the literal bind 0.0.0.0",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve option validation accepts a resolved bind (aidev02 loopback-bind) reports no error for the literal bind 127.0.0.1",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve option validation accepts a resolved bind (aidev02 loopback-bind) reports no error for the literal bind 2001:db8::1",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve option validation accepts a resolved bind (aidev02 loopback-bind) reports no error for the literal bind ::1",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve option validation accepts a resolved bind (aidev02 loopback-bind) reports no error when the bind is null",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve option validation accepts a resolved bind (aidev02 loopback-bind) reports no error when the bind is undefined"
+      ]
     },
     {
       "old_path": "src/main/persistence/applying-settings/persistence-nested-worker-depth-default.test.ts",
-      "reason": "Owner decision of 6 Dec 2026 (O-12): the nested worker depth fork change is dropped and the port takes upstream default 4, so this fork-only test of the depth default of 2 is not carried and has no successor",
-      "replacement": null
+      "reason": "Owner decision of 6 Dec 2026 (O-12): the nested worker depth fork change is dropped and the port takes upstream default 4, so this fork-only test of the depth default of 2 is not carried and has no successor. Hunk coverage (11 Dec 2026): Owner decision of 6 Dec 2026: the nested worker depth change stays out of the port (the two commits 0019b32a and 128ee203 are in not_carried[]); the OWNER-DECISION rows of this file are in t14-dropped-hunks.md, section 3.",
+      "replacement": null,
+      "owner_decision": "Owner decision of 6 Dec 2026: the nested worker depth change stays out of the port (the two commits 0019b32a and 128ee203 are in not_carried[]); the OWNER-DECISION rows of this file are in t14-dropped-hunks.md, section 3."
     },
     {
       "old_path": "src/cli/handlers/agent-hooks.test.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 3b5a433247c refactor(cli): group command handlers and support by feature owner (#41534); the port keeps no copy (stage (b) decision files)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 3b5a433247c refactor(cli): group command handlers and support by feature owner (#41534); the port keeps no copy (stage (b) decision files). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: DONE-UPSTREAM 2).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/persistence/existing-profile-default-cohorts.test.ts::existing-profile default cohorts starts an absent profile on the new cards without notices after an offline hooks change"
+      ]
     },
     {
       "old_path": "src/cli/handlers/core.ts",
-      "reason": "Listed for loopback-bind. Upstream deleted it in 560a22e00f4 refactor(cli): organize command dispatch and orchestration owners (#41562); the port keeps no copy (stage (b) decision files)",
-      "replacement": null
+      "reason": "Listed for loopback-bind. Upstream deleted it in 560a22e00f4 refactor(cli): organize command dispatch and orchestration owners (#41562); the port keeps no copy (stage (b) decision files). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: DONE-UPSTREAM 3).",
+      "replacement": null,
+      "covered_by": [
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) forwards \" 127.0.0.1 \" to the launcher as the literal IP 127.0.0.1",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) forwards \" ::1 \" to the launcher as the literal IP ::1",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) forwards \"localhost\" to the launcher as the literal IP 127.0.0.1",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) forwards a null bind when --bind is absent, so the launcher pins nothing",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) forwards the literal bind 127.0.0.1 to the launcher",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) forwards the literal bind ::1 to the launcher",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) hands the launcher exit code to the process",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) refuses --bind \" \" before the launcher is called",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) refuses --bind \"\" before the launcher is called",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) refuses --bind \"127.0.0.1:6768\" before the launcher is called",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) refuses --bind \"[::1]\" before the launcher is called",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) refuses --bind \"example.com\" before the launcher is called",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) refuses --bind \"false\" before the launcher is called",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) refuses --bind \"fe80::1%eth0\" before the launcher is called",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) refuses --bind \"https://127.0.0.1\" before the launcher is called",
+        "src/cli/runtime/commands/cli-lifecycle-handlers.aidev02.test.ts::serve --bind in the lifecycle handler (aidev02 loopback-bind) refuses --bind true before the launcher is called"
+      ]
     },
     {
       "old_path": "src/cli/runtime-client-deferral.test.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 6c3ca0ab6d7 test: remove 34 low-value suites and redundant cases (#40115); the port keeps no copy (stage (b) decision files)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 6c3ca0ab6d7 test: remove 34 low-value suites and redundant cases (#40115); the port keeps no copy (stage (b) decision files). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: CARRIED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults keeps the Auggie agent out of new installs"
+      ]
     },
     {
       "old_path": "src/main/ipc/repos-create.test.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 29fe87e49f7 test: remove 1292 low-value IPC, SSH and workspace tests (#38828); the port keeps no copy (stage (b) decision files)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 29fe87e49f7 test: remove 1292 low-value IPC, SSH and workspace tests (#38828); the port keeps no copy (stage (b) decision files). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: CARRIED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults puts the default workspace folder at <home>/workspaces/worktrees with the home separator"
+      ]
     },
     {
       "old_path": "src/main/persistence/applying-settings/persistence-source-control-ai-migration.test.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 2cffdeda72c test: cut the suite to the tests that guard real invariants (#46786); the port keeps no copy (stage (b) decision files)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 2cffdeda72c test: cut the suite to the tests that guard real invariants (#46786); the port keeps no copy (stage (b) decision files). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: CARRIED 1, SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/persistence/terminal-attention-deprecation-notice.test.ts::Terminal attention deprecation notice persistence queues the notice for an opted-in profile, drops the legacy key, and keeps it seen across restarts",
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults ships the fork editor, terminal, diff and tab defaults"
+      ]
     },
     {
       "old_path": "src/main/persistence/persistence-cohort-and-identity-migration.test.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 2cffdeda72c test: cut the suite to the tests that guard real invariants (#46786); the port keeps no copy (stage (b) decision files)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 2cffdeda72c test: cut the suite to the tests that guard real invariants (#46786); the port keeps no copy (stage (b) decision files). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: LOST 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/persistence/existing-profile-default-cohorts.test.ts::existing-profile default cohorts keeps an existing profile with no saved choice on its cards and notice state"
+      ]
     },
     {
       "old_path": "src/main/persistence/terminal-topology/persistence-terminal-option-key-migration.test.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in ba0fc2d956c test: remove 329 low-value tests (#39560); the port keeps no copy (stage (b) decision files)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in ba0fc2d956c test: remove 329 low-value tests (#39560); the port keeps no copy (stage (b) decision files). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: CARRIED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults turns right-click paste on whatever the platform is"
+      ]
     },
     {
       "old_path": "src/main/runtime/orca-runtime-tests/terminal-creation-and-readiness-part-03.spec.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in fce98d7d213 test: remove 167 low-value cases and 93 suites (#41057); the port keeps no copy (stage (b) decision files)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in fce98d7d213 test: remove 167 low-value cases and 93 suites (#41057); the port keeps no copy (stage (b) decision files). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: DONE-UPSTREAM-NO-TEST 2).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/runtime/files/server-browse/runtime-floating-launch-cwd.test.ts::resolveFloatingLaunchCwd expands ~/workspaces against the server home to an absolute path",
+        "src/main/runtime/terminal/launch/terminal-create-floating-cwd.aidev02.test.ts::aidev02 floating terminal spawn cwd joins a non-absolute cwd onto the floating root instead of expanding it",
+        "src/main/runtime/terminal/launch/terminal-create-floating-cwd.aidev02.test.ts::aidev02 floating terminal spawn cwd starts a floating terminal in the requested absolute cwd"
+      ]
     },
     {
       "old_path": "src/main/runtime/orca-runtime-tests/worktree-selector-resolution.spec.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in ef2daeee803 refactor(tests): colocate runtime and compatibility contracts with owners (#43589); the port keeps no copy (stage (b) decision files)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in ef2daeee803 refactor(tests): colocate runtime and compatibility contracts with owners (#43589); the port keeps no copy (stage (b) decision files). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: CARRIED 1, SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/runtime/construction/runtime-file-command-state.aidev02.test.ts::aidev02 runtime write through the host notes-folder selector refuses a path selector for any other folder and writes nothing",
+        "src/main/runtime/construction/runtime-file-command-state.aidev02.test.ts::aidev02 runtime write through the host notes-folder selector writes a floating note into this host notes folder, creating the folder",
+        "src/main/runtime/files/floating-notes-file-root.test.ts::floating notes selector folder refuses every other path selector without creating anything"
+      ]
     },
     {
       "old_path": "src/main/runtime/runtime-client-agent-launch-settings-durability.test.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 18bab90efa4 refactor(main): group client RPC pairing and host runtime owners (#38584); the port keeps no copy (stage (b) decision files)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 18bab90efa4 refactor(main): group client RPC pairing and host runtime owners (#38584); the port keeps no copy (stage (b) decision files). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: CARRIED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults keeps the Auggie agent out of new installs"
+      ]
     },
     {
       "old_path": "src/renderer/src/components/NewWorkspaceComposerModal.agent-surface.test.tsx",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 9f8515de57c test: remove low-value renderer suites and unused fixtures (#38292); the port keeps no copy (stage (b) decision files)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 9f8515de57c test: remove low-value renderer suites and unused fixtures (#38292); the port keeps no copy (stage (b) decision files). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: TABLE 2).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/runtime/agent-session/installation/structured-agent-native-chat-defaults.test.ts::aidev02 native chat defaults opens every structured agent in the terminal on a fresh profile"
+      ]
     },
     {
       "old_path": "src/renderer/src/components/agent-session-continuation/AgentSessionContinuationDialog.test.tsx",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 2cb4fcf0028 refactor(renderer): colocate hooks and IPC events with feature owners (#43575); the port keeps no copy (stage (b) decision files)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 2cb4fcf0028 refactor(renderer): colocate hooks and IPC events with feature owners (#43575); the port keeps no copy (stage (b) decision files). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/runtime/agent-session/installation/structured-agent-native-chat-defaults.test.ts::aidev02 native chat defaults opens every structured agent in the terminal on a fresh profile"
+      ]
     },
     {
       "old_path": "src/renderer/src/components/dashboard/useLiveDashboardSnapshot.test.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 6dd068e672d test: remove weak suites and duplicate recorder replays (#41234); the port keeps no copy (stage (b) decision files)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 6dd068e672d test: remove weak suites and duplicate recorder replays (#41234); the port keeps no copy (stage (b) decision files). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/runtime/agent-session/installation/structured-agent-native-chat-defaults.test.ts::aidev02 native chat defaults opens every structured agent in the terminal on a fresh profile"
+      ]
     },
     {
       "old_path": "src/renderer/src/components/settings/ChatSettingsSection.test.tsx",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in fced292c55c refactor(settings): group presentation and form-control owners (#37796); the port keeps no copy (stage (b) decision files)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in fced292c55c refactor(settings): group presentation and form-control owners (#37796); the port keeps no copy (stage (b) decision files). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/runtime/agent-session/installation/structured-agent-native-chat-defaults.test.ts::aidev02 native chat defaults opens every structured agent in the terminal on a fresh profile"
+      ]
     },
     {
       "old_path": "src/renderer/src/components/settings/NativeChatProvidersSetting.test.tsx",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in ca2148a30db Settings: choose Chat or CLI in each agent's row; remove Chat → Providers (#36185); the port keeps no copy (stage (b) decision files)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in ca2148a30db Settings: choose Chat or CLI in each agent's row; remove Chat → Providers (#36185); the port keeps no copy (stage (b) decision files). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/runtime/agent-session/installation/structured-agent-native-chat-defaults.test.ts::aidev02 native chat defaults opens every structured agent in the terminal on a fresh profile"
+      ]
     },
     {
       "old_path": "src/renderer/src/components/settings/__fixtures__/settings-persistence-test-fixture.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 2cffdeda72c test: cut the suite to the tests that guard real invariants (#46786); the port keeps no copy (stage (b) decision files)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 2cffdeda72c test: cut the suite to the tests that guard real invariants (#46786); the port keeps no copy (stage (b) decision files). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults keeps the Auggie agent out of new installs"
+      ]
     },
     {
       "old_path": "src/renderer/src/components/settings/repository/RepositoryPane.test.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 1afbd1d5597 test: remove eight low-value suites and 198 individual cases (#36650); the port keeps no copy (stage (b) decision files)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 1afbd1d5597 test: remove eight low-value suites and 198 individual cases (#36650); the port keeps no copy (stage (b) decision files). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults keeps the Auggie agent out of new installs"
+      ]
     },
     {
       "old_path": "src/renderer/src/components/tab-bar/use-new-tab-agent-menu-host-preferences.test.tsx",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 9f96bd57e31 refactor: organize tab and workspace modules by owner (#43167); the port keeps no copy (stage (b) decision files)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 9f96bd57e31 refactor: organize tab and workspace modules by owner (#43167); the port keeps no copy (stage (b) decision files). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/runtime/agent-session/installation/structured-agent-native-chat-defaults.test.ts::aidev02 native chat defaults opens every structured agent in the terminal on a fresh profile"
+      ]
     },
     {
       "old_path": "src/renderer/src/components/tab-bar/use-new-tab-agent-menu-rows-owner.test.tsx",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 7b5f3176f34 test: remove 287 low-value suites from combined audit (#42659); the port keeps no copy (stage (b) decision files)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 7b5f3176f34 test: remove 287 low-value suites from combined audit (#42659); the port keeps no copy (stage (b) decision files). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/runtime/agent-session/installation/structured-agent-native-chat-defaults.test.ts::aidev02 native chat defaults opens every structured agent in the terminal on a fresh profile"
+      ]
     },
     {
       "old_path": "src/renderer/src/components/tab-bar/use-new-tab-agent-menu-rows.test.tsx",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 5683c67f243 test: remove low-value tab-bar and GitHub task tests (#38531); the port keeps no copy (stage (b) decision files)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 5683c67f243 test: remove low-value tab-bar and GitHub task tests (#38531); the port keeps no copy (stage (b) decision files). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/runtime/agent-session/installation/structured-agent-native-chat-defaults.test.ts::aidev02 native chat defaults opens every structured agent in the terminal on a fresh profile"
+      ]
     },
     {
       "old_path": "src/renderer/src/components/terminal-pane/agent-pre-ready-typed-draft.test.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 944ed9f2ca0 refactor(terminal): organize remaining pane features by owner (#39270); the port keeps no copy (stage (b) decision files)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 944ed9f2ca0 refactor(terminal): organize remaining pane features by owner (#39270); the port keeps no copy (stage (b) decision files). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/renderer/src/components/terminal-pane/pty-connection/pane-connection-context.test.ts::pane connection context for the floating terminal routes the web client floating terminal to the paired runtime before any catalog or preference is loaded"
+      ]
     },
     {
       "old_path": "src/renderer/src/components/terminal-pane/pty-connection-remote-runtime-attach.spec.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 051bc5bc157 refactor(terminal): organize PTY connection lifecycle owners (#39188); the port keeps no copy (stage (b) decision files)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 051bc5bc157 refactor(terminal): organize PTY connection lifecycle owners (#39188); the port keeps no copy (stage (b) decision files). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: CARRIED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/renderer/src/components/terminal-pane/pty-connection/pane-connection-context.test.ts::pane connection context for the floating terminal routes the web client floating terminal to the paired runtime before any catalog or preference is loaded"
+      ]
     },
     {
       "old_path": "src/renderer/src/components/terminal-pane/pty-connection/agent-idle-working-handlers.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 051bc5bc157 refactor(terminal): organize PTY connection lifecycle owners (#39188); the port keeps no copy (stage (b) decision files)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 051bc5bc157 refactor(terminal): organize PTY connection lifecycle owners (#39188); the port keeps no copy (stage (b) decision files). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: CARRIED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/renderer/src/components/terminal-pane/pty-connection/pane-connection-context.test.ts::pane connection context for the floating terminal routes the web client floating terminal to the paired runtime before any catalog or preference is loaded"
+      ]
     },
     {
       "old_path": "src/renderer/src/lib/host-chat-program.test.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 2ceaff48699 refactor(renderer): group workspace creation and launch owners (#40688); the port keeps no copy (stage (b) decision files)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 2ceaff48699 refactor(renderer): group workspace creation and launch owners (#40688); the port keeps no copy (stage (b) decision files). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: TABLE 2).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/runtime/agent-session/installation/structured-agent-native-chat-defaults.test.ts::aidev02 native chat defaults opens every structured agent in the terminal on a fresh profile"
+      ]
     },
     {
       "old_path": "src/renderer/src/web/web-preload-api-settings.test.ts",
@@ -1374,63 +1690,591 @@
     },
     {
       "old_path": "tests/e2e/activity-agent-pane-isolation.spec.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in a16afc4e678 refactor(e2e): group journeys by feature and repair browser recovery (#43628) with no replacement; the fork's only change to it neutralized a fork default in the test setup, so no fork behavior lost its test. The surviving e2e specs were audited for the same exposure and three were adjusted (stage (c), decisions X4)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in a16afc4e678 refactor(e2e): group journeys by feature and repair browser recovery (#43628) with no replacement; the fork's only change to it neutralized a fork default in the test setup, so no fork behavior lost its test. The surviving e2e specs were audited for the same exposure and three were adjusted (stage (c), decisions X4). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: TABLE 2).",
+      "replacement": null,
+      "covered_by": [
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults ships the fork editor, terminal, diff and tab defaults"
+      ]
     },
     {
       "old_path": "tests/e2e/codex-ctrl-c-status.spec.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in a16afc4e678 refactor(e2e): group journeys by feature and repair browser recovery (#43628) with no replacement; the fork's only change to it neutralized a fork default in the test setup, so no fork behavior lost its test. The surviving e2e specs were audited for the same exposure and three were adjusted (stage (c), decisions X4)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in a16afc4e678 refactor(e2e): group journeys by feature and repair browser recovery (#43628) with no replacement; the fork's only change to it neutralized a fork default in the test setup, so no fork behavior lost its test. The surviving e2e specs were audited for the same exposure and three were adjusted (stage (c), decisions X4). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults ships the fork editor, terminal, diff and tab defaults"
+      ]
     },
     {
       "old_path": "tests/e2e/helpers/terminal-pane-title-actions.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in a16afc4e678 refactor(e2e): group journeys by feature and repair browser recovery (#43628) with no replacement; the fork's only change to it neutralized a fork default in the test setup, so no fork behavior lost its test. The surviving e2e specs were audited for the same exposure and three were adjusted (stage (c), decisions X4)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in a16afc4e678 refactor(e2e): group journeys by feature and repair browser recovery (#43628) with no replacement; the fork's only change to it neutralized a fork default in the test setup, so no fork behavior lost its test. The surviving e2e specs were audited for the same exposure and three were adjusted (stage (c), decisions X4). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults turns right-click paste on whatever the platform is"
+      ]
     },
     {
       "old_path": "tests/e2e/paired-remote-pane-layout-retry.spec.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in a16afc4e678 refactor(e2e): group journeys by feature and repair browser recovery (#43628) with no replacement; the fork's only change to it neutralized a fork default in the test setup, so no fork behavior lost its test. The surviving e2e specs were audited for the same exposure and three were adjusted (stage (c), decisions X4)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in a16afc4e678 refactor(e2e): group journeys by feature and repair browser recovery (#43628) with no replacement; the fork's only change to it neutralized a fork default in the test setup, so no fork behavior lost its test. The surviving e2e specs were audited for the same exposure and three were adjusted (stage (c), decisions X4). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults turns right-click paste on whatever the platform is"
+      ]
     },
     {
       "old_path": "tests/e2e/pr11346-selected-runtime-add.spec.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in a16afc4e678 refactor(e2e): group journeys by feature and repair browser recovery (#43628) with no replacement; the fork's only change to it neutralized a fork default in the test setup, so no fork behavior lost its test. The surviving e2e specs were audited for the same exposure and three were adjusted (stage (c), decisions X4)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in a16afc4e678 refactor(e2e): group journeys by feature and repair browser recovery (#43628) with no replacement; the fork's only change to it neutralized a fork default in the test setup, so no fork behavior lost its test. The surviving e2e specs were audited for the same exposure and three were adjusted (stage (c), decisions X4). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/renderer/src/components/sidebar/project-admission/create/CreateProjectLocationField.aidev02.test.tsx::aidev02 CreateProjectLocationField manual entry suggests /home/coder/workspaces as the example location for a typed host path"
+      ]
     },
     {
       "old_path": "tests/e2e/sidebar-folder-keyboard-navigation.spec.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in a16afc4e678 refactor(e2e): group journeys by feature and repair browser recovery (#43628) with no replacement; the fork's only change to it neutralized a fork default in the test setup, so no fork behavior lost its test. The surviving e2e specs were audited for the same exposure and three were adjusted (stage (c), decisions X4)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in a16afc4e678 refactor(e2e): group journeys by feature and repair browser recovery (#43628) with no replacement; the fork's only change to it neutralized a fork default in the test setup, so no fork behavior lost its test. The surviving e2e specs were audited for the same exposure and three were adjusted (stage (c), decisions X4). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/persistence/existing-profile-default-cohorts.test.ts::existing-profile default cohorts starts a new profile on the new cards without notices and keeps a later Classic choice"
+      ]
     },
     {
       "old_path": "tests/e2e/structured-agent-session-launch-admission.unit.test.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in a16afc4e678 refactor(e2e): group journeys by feature and repair browser recovery (#43628) with no replacement; the fork's only change to it neutralized a fork default in the test setup, so no fork behavior lost its test. The surviving e2e specs were audited for the same exposure and three were adjusted (stage (c), decisions X4)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in a16afc4e678 refactor(e2e): group journeys by feature and repair browser recovery (#43628) with no replacement; the fork's only change to it neutralized a fork default in the test setup, so no fork behavior lost its test. The surviving e2e specs were audited for the same exposure and three were adjusted (stage (c), decisions X4). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults keeps the Auggie agent out of new installs"
+      ]
     },
     {
       "old_path": "tests/e2e/structured-chat-tabs-open-close.spec.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in d23e47411ae refactor: organize backend agent-session and tab owners (#43268) with no replacement; the fork's only change to it neutralized a fork default in the test setup, so no fork behavior lost its test. The surviving e2e specs were audited for the same exposure and three were adjusted (stage (c), decisions X4)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in d23e47411ae refactor: organize backend agent-session and tab owners (#43268) with no replacement; the fork's only change to it neutralized a fork default in the test setup, so no fork behavior lost its test. The surviving e2e specs were audited for the same exposure and three were adjusted (stage (c), decisions X4). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/runtime/agent-session/installation/structured-agent-native-chat-defaults.test.ts::aidev02 native chat defaults opens every structured agent in the terminal on a fresh profile"
+      ]
     },
     {
       "old_path": "tests/e2e/terminal-pane-title-editing.spec.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 7b724410faa test: remove low-value title editing and drag tests (#43091) with no replacement; the fork's only change to it neutralized a fork default in the test setup, so no fork behavior lost its test. The surviving e2e specs were audited for the same exposure and three were adjusted (stage (c), decisions X4)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 7b724410faa test: remove low-value title editing and drag tests (#43091) with no replacement; the fork's only change to it neutralized a fork default in the test setup, so no fork behavior lost its test. The surviving e2e specs were audited for the same exposure and three were adjusted (stage (c), decisions X4). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults turns right-click paste on whatever the platform is"
+      ]
     },
     {
       "old_path": "tests/e2e/terminal-paste-ownership.spec.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in a16afc4e678 refactor(e2e): group journeys by feature and repair browser recovery (#43628) with no replacement; the fork's only change to it neutralized a fork default in the test setup, so no fork behavior lost its test. The surviving e2e specs were audited for the same exposure and three were adjusted (stage (c), decisions X4)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in a16afc4e678 refactor(e2e): group journeys by feature and repair browser recovery (#43628) with no replacement; the fork's only change to it neutralized a fork default in the test setup, so no fork behavior lost its test. The surviving e2e specs were audited for the same exposure and three were adjusted (stage (c), decisions X4). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: SUBJECT-REMOVED 1).",
+      "replacement": null,
+      "covered_by": [
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults turns right-click paste on whatever the platform is"
+      ]
     },
     {
       "old_path": "tests/e2e/worktree-lineage.spec.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in a6746aa98cb test: remove narrow recovery, board and classifier coverage (#43070) with no replacement; the fork's only change to it neutralized a fork default in the test setup, so no fork behavior lost its test. The surviving e2e specs were audited for the same exposure and three were adjusted (stage (c), decisions X4)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in a6746aa98cb test: remove narrow recovery, board and classifier coverage (#43070) with no replacement; the fork's only change to it neutralized a fork default in the test setup, so no fork behavior lost its test. The surviving e2e specs were audited for the same exposure and three were adjusted (stage (c), decisions X4). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: TABLE 2).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/persistence/existing-profile-default-cohorts.test.ts::existing-profile default cohorts starts a new profile on the new cards without notices and keeps a later Classic choice",
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults ships the fork editor, terminal, diff and tab defaults"
+      ]
     },
     {
       "old_path": "tests/e2e/worktree.spec.ts",
-      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in a16afc4e678 refactor(e2e): group journeys by feature and repair browser recovery (#43628) with no replacement; the fork's only change to it neutralized a fork default in the test setup, so no fork behavior lost its test. The surviving e2e specs were audited for the same exposure and three were adjusted (stage (c), decisions X4)",
-      "replacement": null
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in a16afc4e678 refactor(e2e): group journeys by feature and repair browser recovery (#43628) with no replacement; the fork's only change to it neutralized a fork default in the test setup, so no fork behavior lost its test. The surviving e2e specs were audited for the same exposure and three were adjusted (stage (c), decisions X4). Hunk coverage (11 Dec 2026): The fork hunks of this file were dropped or carried into other files; each is a row of t14-dropped-hunks.md with the tests in covered_by (stage (c) verdicts: TABLE 4).",
+      "replacement": null,
+      "covered_by": [
+        "src/main/persistence/existing-profile-default-cohorts.test.ts::existing-profile default cohorts starts a new profile on the new cards without notices and keeps a later Classic choice"
+      ]
+    },
+    {
+      "old_path": "src/main/runtime/runtime-rpc-browser-mobile-pairing.test.ts",
+      "reason": "Moved: the port holds this file at src/main/runtime/rpc/server/runtime-rpc-browser-mobile-pairing.test.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/main/runtime/rpc/server/runtime-rpc-browser-mobile-pairing.test.ts"
+    },
+    {
+      "old_path": "src/main/runtime/runtime-rpc/runtime-rpc-browser-mobile-pairing.ts",
+      "reason": "Moved: the port holds this file at src/main/runtime/rpc/server/runtime-rpc-browser-mobile-pairing.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/main/runtime/rpc/server/runtime-rpc-browser-mobile-pairing.ts"
+    },
+    {
+      "old_path": "src/main/runtime/runtime-rpc-websocket-bind-host-composition.test.ts",
+      "reason": "Moved: the port holds this file at src/main/runtime/rpc/server/runtime-rpc-websocket-bind-host-composition.test.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/main/runtime/rpc/server/runtime-rpc-websocket-bind-host-composition.test.ts"
+    },
+    {
+      "old_path": "src/renderer/src/lib/agent-hibernation-planner-coordinator.test.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/lib/agent-session/hibernation/agent-hibernation-planner-coordinator.test.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-planner-coordinator.test.ts"
+    },
+    {
+      "old_path": "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-geometry.cwd.test.tsx",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/floating-terminal/geometry/use-floating-terminal-panel-geometry.cwd.test.tsx (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/components/floating-terminal/geometry/use-floating-terminal-panel-geometry.cwd.test.tsx"
+    },
+    {
+      "old_path": "src/renderer/src/components/settings/MobilePane.pending-grants.test.tsx",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/settings/mobile/MobilePane.pending-grants.test.tsx (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/components/settings/mobile/MobilePane.pending-grants.test.tsx"
+    },
+    {
+      "old_path": "src/renderer/src/web/web-workspace-session-floating.test.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/web/preload-api/workspaces/web-workspace-session-floating.test.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/web/preload-api/workspaces/web-workspace-session-floating.test.ts"
+    },
+    {
+      "old_path": "src/main/runtime/rpc/methods/terminal-create-floating-cwd.test.ts",
+      "reason": "Moved: the port holds this file at src/main/runtime/rpc/methods/terminal/terminal-create-floating-cwd.test.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/main/runtime/rpc/methods/terminal/terminal-create-floating-cwd.test.ts"
+    },
+    {
+      "old_path": "src/renderer/src/components/editor/floating-note-web-save.test.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/editor/autosave/floating-note-web-save.test.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/components/editor/autosave/floating-note-web-save.test.ts"
+    },
+    {
+      "old_path": "src/main/runtime/runtime-floating-launch-cwd.test.ts",
+      "reason": "Moved: the port holds this file at src/main/runtime/files/server-browse/runtime-floating-launch-cwd.test.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/main/runtime/files/server-browse/runtime-floating-launch-cwd.test.ts"
+    },
+    {
+      "old_path": "src/renderer/src/lib/editor-file-operation-owner-web-floating.test.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/lib/editor/file-operations/editor-file-operation-owner-web-floating.test.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/lib/editor/file-operations/editor-file-operation-owner-web-floating.test.ts"
+    },
+    {
+      "old_path": "src/renderer/src/components/terminal-pane/remote-runtime-pty-transport-floating-cwd.test.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/terminal-pane/pty-transport/remote-runtime/remote-runtime-pty-transport-floating-cwd.test.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/components/terminal-pane/pty-transport/remote-runtime/remote-runtime-pty-transport-floating-cwd.test.ts"
+    },
+    {
+      "old_path": "src/renderer/src/web/preload-api/web-floating-workspace-cwd.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/web/preload-api/app/web-floating-workspace-cwd.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/web/preload-api/app/web-floating-workspace-cwd.ts"
+    },
+    {
+      "old_path": "src/renderer/src/lib/terminal-worktree-route-web-floating.test.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/lib/workspace/ownership/terminal-worktree-route-web-floating.test.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/lib/workspace/ownership/terminal-worktree-route-web-floating.test.ts"
+    },
+    {
+      "old_path": "src/renderer/src/web/preload-api/web-floating-workspace.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/web/preload-api/preferences/web-floating-workspace.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/web/preload-api/preferences/web-floating-workspace.ts"
+    },
+    {
+      "old_path": "src/renderer/src/web/web-workspace-session.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/web/preload-api/workspaces/web-workspace-session.ts (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/web/preload-api/workspaces/web-workspace-session.ts"
+    },
+    {
+      "old_path": "src/renderer/src/web/preload-api/web-mobile-api.test.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/web/preload-api/host-capabilities/web-mobile-api.test.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/web/preload-api/host-capabilities/web-mobile-api.test.ts"
+    },
+    {
+      "old_path": "src/renderer/src/web/preload-api/web-mobile-api.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/web/preload-api/host-capabilities/web-mobile-api.ts (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/web/preload-api/host-capabilities/web-mobile-api.ts"
+    },
+    {
+      "old_path": "src/renderer/src/components/settings/FloatingWorkspacePane.web-picker.test.tsx",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/settings/floating-workspaces/FloatingWorkspacePane.web-picker.test.tsx (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/components/settings/floating-workspaces/FloatingWorkspacePane.web-picker.test.tsx"
+    },
+    {
+      "old_path": "src/renderer/src/lib/floating-workspace-tab-creation-web-markdown.test.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/floating-terminal/workspace/floating-workspace-tab-creation-web-markdown.test.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/components/floating-terminal/workspace/floating-workspace-tab-creation-web-markdown.test.ts"
+    },
+    {
+      "old_path": "src/renderer/src/components/sidebar/workspace-kanban-card-pointer-drag-overlay.test.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/sidebar/workspace-board/drag/workspace-kanban-card-pointer-drag-overlay.test.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/components/sidebar/workspace-board/drag/workspace-kanban-card-pointer-drag-overlay.test.ts"
+    },
+    {
+      "old_path": "src/main/runtime/runtime-rpc-browser-mobile-pairing-delegated.test.ts",
+      "reason": "Moved: the port holds this file at src/main/runtime/rpc/server/runtime-rpc-browser-mobile-pairing-delegated.test.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/main/runtime/rpc/server/runtime-rpc-browser-mobile-pairing-delegated.test.ts"
+    },
+    {
+      "old_path": "src/renderer/src/lib/agent-hibernation-planner.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/lib/agent-session/hibernation/agent-hibernation-planner.ts (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-planner.ts"
+    },
+    {
+      "old_path": "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-store-state.runtime-key.test.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/floating-terminal/state/use-floating-terminal-panel-store-state.runtime-key.test.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/components/floating-terminal/state/use-floating-terminal-panel-store-state.runtime-key.test.ts"
+    },
+    {
+      "old_path": "src/renderer/src/runtime/runtime-floating-notes-file-address.test.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/runtime/files/addressing/runtime-floating-notes-file-address.test.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/runtime/files/addressing/runtime-floating-notes-file-address.test.ts"
+    },
+    {
+      "old_path": "src/renderer/src/components/terminal-pane/terminal-shutdown-layout-capture.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/terminal-pane/snapshots/terminal-shutdown-layout-capture.ts (the only file of that name in the port); the text comparison of stage (c) finds the fork's added lines there, except the hunks the dropped-hunk table settles with the tests in covered_by (t14-dropped-hunks.md).",
+      "replacement": "src/renderer/src/components/terminal-pane/snapshots/terminal-shutdown-layout-capture.ts",
+      "covered_by": [
+        "src/renderer/src/components/terminal-pane/snapshots/terminal-shutdown-layout-capture.test.ts::captureTerminalShutdownLayout scrollback byte cap keeps a whole-row tail close to the cap from a deep scrollback"
+      ]
+    },
+    {
+      "old_path": "src/shared/default-global-settings.ts",
+      "reason": "Owner decision of 6 Dec 2026: the nested worker depth change stays out of the port (the two commits 0019b32a and 128ee203 are in not_carried[]); the OWNER-DECISION rows of this file are in t14-dropped-hunks.md, section 3.",
+      "replacement": "src/shared/settings/default-global-settings.ts",
+      "covered_by": [
+        "src/main/persistence/existing-profile-default-cohorts.test.ts::existing-profile default cohorts starts a new profile on the new cards without notices and keeps a later Classic choice",
+        "src/main/persistence/terminal-attention-deprecation-notice.test.ts::Terminal attention deprecation notice persistence queues the notice for an opted-in profile, drops the legacy key, and keeps it seen across restarts",
+        "src/main/runtime/agent-session/installation/structured-agent-native-chat-defaults.test.ts::aidev02 native chat defaults opens every structured agent in the terminal on a fresh profile"
+      ],
+      "owner_decision": "Owner decision of 6 Dec 2026: the nested worker depth change stays out of the port (the two commits 0019b32a and 128ee203 are in not_carried[]); the OWNER-DECISION rows of this file are in t14-dropped-hunks.md, section 3."
+    },
+    {
+      "old_path": "src/shared/agent-hibernation-settings.test.ts",
+      "reason": "Moved: the port holds this file at src/shared/settings/agent-hibernation-settings.test.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/shared/settings/agent-hibernation-settings.test.ts"
+    },
+    {
+      "old_path": "src/renderer/src/lib/editor-file-operation-owner.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/lib/editor/file-operations/editor-file-operation-owner.ts (the only file of that name in the port); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/lib/editor/file-operations/editor-file-operation-owner.ts"
+    },
+    {
+      "old_path": "src/renderer/src/web/preload-api/web-pr-bot-author-override.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/web/preload-api/preferences/web-pr-bot-author-override.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/web/preload-api/preferences/web-pr-bot-author-override.ts"
+    },
+    {
+      "old_path": "src/renderer/src/components/sidebar/useAddRepoCloneFlow.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/sidebar/project-admission/dialog/useAddRepoCloneFlow.ts (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/components/sidebar/project-admission/dialog/useAddRepoCloneFlow.ts"
+    },
+    {
+      "old_path": "src/renderer/src/runtime/runtime-floating-notes-file-address.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/runtime/files/addressing/runtime-floating-notes-file-address.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/runtime/files/addressing/runtime-floating-notes-file-address.ts"
+    },
+    {
+      "old_path": "src/main/runtime/runtime-rpc/runtime-rpc-websocket-dispatch.ts",
+      "reason": "Moved: the port holds this file at src/main/runtime/rpc/server/runtime-rpc-websocket-dispatch.ts (the only file of that name in the port); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/main/runtime/rpc/server/runtime-rpc-websocket-dispatch.ts"
+    },
+    {
+      "old_path": "src/renderer/src/lib/terminal-worktree-route.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/lib/workspace/ownership/terminal-worktree-route.ts (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/lib/workspace/ownership/terminal-worktree-route.ts"
+    },
+    {
+      "old_path": "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-geometry.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/floating-terminal/geometry/use-floating-terminal-panel-geometry.ts (the only file of that name in the port); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/components/floating-terminal/geometry/use-floating-terminal-panel-geometry.ts"
+    },
+    {
+      "old_path": "src/main/runtime/runtime-server-environment-commands.ts",
+      "reason": "Moved: the port holds this file at src/main/runtime/files/server-browse/runtime-server-environment-commands.ts (the only file of that name in the port); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/main/runtime/files/server-browse/runtime-server-environment-commands.ts"
+    },
+    {
+      "old_path": "src/renderer/src/web/preload-api/web-preferences-store.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/web/preload-api/preferences/web-preferences-store.ts (the only file of that name in the port); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/web/preload-api/preferences/web-preferences-store.ts"
+    },
+    {
+      "old_path": "src/shared/nested-worker-depth.ts",
+      "reason": "Owner decision of 6 Dec 2026: the nested worker depth change stays out of the port (the two commits 0019b32a and 128ee203 are in not_carried[]); the OWNER-DECISION rows of this file are in t14-dropped-hunks.md, section 3.",
+      "replacement": null,
+      "owner_decision": "Owner decision of 6 Dec 2026: the nested worker depth change stays out of the port (the two commits 0019b32a and 128ee203 are in not_carried[]); the OWNER-DECISION rows of this file are in t14-dropped-hunks.md, section 3."
+    },
+    {
+      "old_path": "src/main/runtime/structured-agent-native-chat-defaults.test.ts",
+      "reason": "Moved: the port holds this file at src/main/runtime/agent-session/installation/structured-agent-native-chat-defaults.test.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/main/runtime/agent-session/installation/structured-agent-native-chat-defaults.test.ts"
+    },
+    {
+      "old_path": "src/renderer/src/components/floating-terminal/use-floating-terminal-create-actions.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/floating-terminal/workspace/use-floating-terminal-create-actions.ts (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/components/floating-terminal/workspace/use-floating-terminal-create-actions.ts"
+    },
+    {
+      "old_path": "src/main/persistence/loading-store/normalize-loaded-global-settings.ts",
+      "reason": "Moved: the port holds this file at src/main/persistence/loading-store/profile-loading/normalize-loaded-global-settings.ts (the only file of that name in the port); the text comparison of stage (c) finds the fork's added lines there, except the hunks the dropped-hunk table settles with the tests in covered_by (t14-dropped-hunks.md).",
+      "replacement": "src/main/persistence/loading-store/profile-loading/normalize-loaded-global-settings.ts",
+      "covered_by": [
+        "src/main/persistence/loading-store/profile-loading/loaded-cohort-migrations.aidev02.test.ts::aidev02 carry of the retired Chat UI switch to the default surface keeps chat-first new tabs for a profile that chose them, with its off choices",
+        "src/main/persistence/loading-store/profile-loading/loaded-cohort-migrations.aidev02.test.ts::aidev02 carry of the retired Chat UI switch to the default surface opens every agent in the terminal for Chat UI on with new tabs in the terminal",
+        "src/main/persistence/loading-store/profile-loading/loaded-cohort-migrations.aidev02.test.ts::aidev02 carry of the retired Chat UI switch to the default surface resets explicit per-agent chat opt-ins of a terminal-view profile, as upstream does"
+      ]
+    },
+    {
+      "old_path": "src/shared/agent-hibernation-settings.ts",
+      "reason": "Moved: the port holds this file at src/shared/settings/agent-hibernation-settings.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/shared/settings/agent-hibernation-settings.ts"
+    },
+    {
+      "old_path": "src/renderer/src/components/right-sidebar/source-control-action-dialog.test-fixture.tsx",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/right-sidebar/source-control/panel/source-control-action-dialog.test-fixture.tsx (the only file of that name in the port); the text comparison of stage (c) finds the fork's added lines there, except the hunks the dropped-hunk table settles with the tests in covered_by (t14-dropped-hunks.md).",
+      "replacement": "src/renderer/src/components/right-sidebar/source-control/panel/source-control-action-dialog.test-fixture.tsx",
+      "covered_by": [
+        "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults keeps the Auggie agent out of new installs"
+      ]
+    },
+    {
+      "old_path": "src/main/runtime/rpc/methods/files-floating-markdown-methods.ts",
+      "reason": "Moved: the port holds this file at src/main/runtime/rpc/methods/files/files-floating-markdown-methods.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/main/runtime/rpc/methods/files/files-floating-markdown-methods.ts"
+    },
+    {
+      "old_path": "src/main/persistence/loading-store/prepare-loaded-profile-settings.ts",
+      "reason": "Owner decision of 6 Dec 2026: the nested worker depth change stays out of the port (the two commits 0019b32a and 128ee203 are in not_carried[]); the OWNER-DECISION rows of this file are in t14-dropped-hunks.md, section 3.",
+      "replacement": "src/main/persistence/loading-store/profile-loading/prepare-loaded-profile-settings.ts",
+      "owner_decision": "Owner decision of 6 Dec 2026: the nested worker depth change stays out of the port (the two commits 0019b32a and 128ee203 are in not_carried[]); the OWNER-DECISION rows of this file are in t14-dropped-hunks.md, section 3."
+    },
+    {
+      "old_path": "src/renderer/src/lib/floating-workspace-tab-creation.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/floating-terminal/workspace/floating-workspace-tab-creation.ts (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/components/floating-terminal/workspace/floating-workspace-tab-creation.ts"
+    },
+    {
+      "old_path": "src/renderer/src/components/sidebar/workspace-kanban-card-pointer-drag-dom.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/sidebar/workspace-board/drag/workspace-kanban-card-pointer-drag-dom.ts (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/components/sidebar/workspace-board/drag/workspace-kanban-card-pointer-drag-dom.ts"
+    },
+    {
+      "old_path": "src/renderer/src/components/settings/FloatingWorkspacePane.tsx",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/settings/floating-workspaces/FloatingWorkspacePane.tsx (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/components/settings/floating-workspaces/FloatingWorkspacePane.tsx"
+    },
+    {
+      "old_path": "src/main/runtime/runtime-rpc/runtime-rpc-pairing.ts",
+      "reason": "Moved: the port holds this file at src/main/runtime/rpc/server/runtime-rpc-pairing.ts (the only file of that name in the port); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/main/runtime/rpc/server/runtime-rpc-pairing.ts"
+    },
+    {
+      "old_path": "src/renderer/src/components/sidebar/create-project-defaults.test.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/sidebar/project-admission/create/create-project-defaults.test.ts (the fork-only file of that name, now in upstream's folder layout); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/components/sidebar/project-admission/create/create-project-defaults.test.ts"
+    },
+    {
+      "old_path": "src/shared/serve-option-validation.ts",
+      "reason": "Moved: the port holds this file at src/shared/remote-runtime/serve-supervisor/serve-option-validation.ts (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there, except the hunks the dropped-hunk table settles with the tests in covered_by (t14-dropped-hunks.md).",
+      "replacement": "src/shared/remote-runtime/serve-supervisor/serve-option-validation.ts",
+      "covered_by": [
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) falls back to loopback, never to every interface, when no bind is given",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) keeps the literal IP 0.0.0.0 as given",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) keeps the literal IP 127.0.0.1 as given",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) keeps the literal IP 2001:db8::1 as given",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) keeps the literal IP ::1 as given",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) maps localhost to the literal loopback IP instead of passing the name on",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses \"127.0.0.1/8\" because it is not a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses \"127.0.0.1:6768\" because it is not a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses \"999.0.0.1\" because it is not a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses \"[::1]\" because it is not a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses \"example.com\" because it is not a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses \"false\" because it is not a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses \"https://127.0.0.1\" because it is not a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses a scoped IPv6 address",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses the blank value \" \"",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses the blank value \"\"",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) refuses the blank value \"\\t\"",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) trims blanks around \"  ::1\" and still returns a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) trims blanks around \" 127.0.0.1 \" and still returns a literal IP",
+        "src/shared/remote-runtime/orcad-lifecycle/orcad-bind-address.aidev02.test.ts::serve bind resolution pins a literal IP (aidev02 loopback-bind) trims blanks around \" localhost \" and still returns a literal IP",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve flag typo guard covers the bind flags (aidev02 loopback-bind) accepts the exact flag --bind and skips its value",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve flag typo guard covers the bind flags (aidev02 loopback-bind) accepts the exact flag --serve-bind and skips its value",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve flag typo guard covers the bind flags (aidev02 loopback-bind) does not read a typo after the -- terminator",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve flag typo guard covers the bind flags (aidev02 loopback-bind) refuses the typo --bindd and names the bind flag it was meant to be",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve flag typo guard covers the bind flags (aidev02 loopback-bind) refuses the typo --bnd and names the bind flag it was meant to be",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve flag typo guard covers the bind flags (aidev02 loopback-bind) refuses the typo --serve-bindd and names the bind flag it was meant to be",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve flag typo guard covers the bind flags (aidev02 loopback-bind) refuses the typo --serve-bnd and names the bind flag it was meant to be",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve option validation accepts a resolved bind (aidev02 loopback-bind) reports no error for the literal bind 0.0.0.0",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve option validation accepts a resolved bind (aidev02 loopback-bind) reports no error for the literal bind 127.0.0.1",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve option validation accepts a resolved bind (aidev02 loopback-bind) reports no error for the literal bind 2001:db8::1",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve option validation accepts a resolved bind (aidev02 loopback-bind) reports no error for the literal bind ::1",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve option validation accepts a resolved bind (aidev02 loopback-bind) reports no error when the bind is null",
+        "src/shared/remote-runtime/serve-supervisor/serve-option-validation.aidev02.test.ts::serve option validation accepts a resolved bind (aidev02 loopback-bind) reports no error when the bind is undefined"
+      ]
+    },
+    {
+      "old_path": "src/renderer/src/lib/agent-hibernation-pane-eligibility.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/lib/agent-session/hibernation/agent-hibernation-pane-eligibility.ts (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-pane-eligibility.ts"
+    },
+    {
+      "old_path": "src/renderer/src/components/settings/MobilePairedDevicesSection.tsx",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/settings/mobile/pairing/MobilePairedDevicesSection.tsx (the only file of that name in the port); the text comparison of stage (c) finds the fork's added lines there, except the hunks the dropped-hunk table settles with the tests in covered_by (t14-dropped-hunks.md).",
+      "replacement": "src/renderer/src/components/settings/mobile/pairing/MobilePairedDevicesSection.tsx",
+      "covered_by": [
+        "src/renderer/src/components/settings/mobile/pairing/MobilePairedDevicesSection.aidev02.test.tsx::aidev02 MobilePairedDevicesSection revoke button names the device in the accessible label of each revoke button",
+        "src/renderer/src/components/settings/mobile/pairing/MobilePairedDevicesSection.aidev02.test.tsx::aidev02 MobilePairedDevicesSection revoke button revokes the device whose labelled button was clicked"
+      ]
+    },
+    {
+      "old_path": "src/main/startup/main-process-runtime-launch.ts",
+      "reason": "Moved: the port holds this file at src/main/startup/runtime-startup/main-process-runtime-launch.ts (the only file of that name in the port); the text comparison of stage (c) finds the fork's added lines there, except the hunks the dropped-hunk table settles with the tests in covered_by (t14-dropped-hunks.md).",
+      "replacement": "src/main/startup/runtime-startup/main-process-runtime-launch.ts",
+      "covered_by": [
+        "src/main/runtime/rpc/server/runtime-rpc-websocket-bind-host-composition.test.ts::Electron serve composition keeps a pinned bind on loopback (aidev02 loopback-bind) composes Electron argv \"--serve\" into lifecycle-safe loopback",
+        "src/main/runtime/rpc/server/runtime-rpc-websocket-bind-host-composition.test.ts::Electron serve composition keeps a pinned bind on loopback (aidev02 loopback-bind) composes Electron argv \"serve\" into lifecycle-safe loopback"
+      ]
+    },
+    {
+      "old_path": "src/renderer/src/web/preload-api/web-workspace-session-api.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/web/preload-api/workspaces/web-workspace-session-api.ts (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/web/preload-api/workspaces/web-workspace-session-api.ts"
+    },
+    {
+      "old_path": "src/renderer/src/web/preload-api/web-app-api.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/web/preload-api/app/web-app-api.ts (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/web/preload-api/app/web-app-api.ts"
+    },
+    {
+      "old_path": "src/renderer/src/web/preload-api/web-settings-api.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/web/preload-api/preferences/web-settings-api.ts (the only file of that name in the port); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/web/preload-api/preferences/web-settings-api.ts"
+    },
+    {
+      "old_path": "src/renderer/src/runtime/runtime-file-watch-client.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/runtime/files/watching/runtime-file-watch-client.ts (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/runtime/files/watching/runtime-file-watch-client.ts"
+    },
+    {
+      "old_path": "src/renderer/src/runtime/runtime-file-routing.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/runtime/files/runtime-file-routing.ts (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/runtime/files/runtime-file-routing.ts"
+    },
+    {
+      "old_path": "src/renderer/src/components/terminal-pane/remote-runtime-pty-transport.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/terminal-pane/pty-transport/remote-runtime/remote-runtime-pty-transport.ts (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/components/terminal-pane/pty-transport/remote-runtime/remote-runtime-pty-transport.ts"
+    },
+    {
+      "old_path": "src/renderer/src/components/floating-terminal/use-floating-terminal-panel-store-state.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/floating-terminal/state/use-floating-terminal-panel-store-state.ts (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/components/floating-terminal/state/use-floating-terminal-panel-store-state.ts"
+    },
+    {
+      "old_path": "src/main/runtime/runtime-rpc/runtime-rpc-state.ts",
+      "reason": "Moved: the port holds this file at src/main/runtime/rpc/server/runtime-rpc-state.ts (the only file of that name in the port); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/main/runtime/rpc/server/runtime-rpc-state.ts"
+    },
+    {
+      "old_path": "src/shared/orcad-serve-argv.ts",
+      "reason": "Moved: the port holds this file at src/shared/remote-runtime/serve-supervisor/orcad-serve-argv.ts (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there, except the hunks the dropped-hunk table settles with the tests in covered_by (t14-dropped-hunks.md).",
+      "replacement": "src/shared/remote-runtime/serve-supervisor/orcad-serve-argv.ts",
+      "covered_by": [
+        "src/shared/remote-runtime/serve-supervisor/orcad-serve-argv.aidev02.test.ts::orcad serve argv carries the bind exactly once (aidev02 loopback-bind) binds every interface only when the caller pinned no bind",
+        "src/shared/remote-runtime/serve-supervisor/orcad-serve-argv.aidev02.test.ts::orcad serve argv carries the bind exactly once (aidev02 loopback-bind) lets a pinned bind win over the bind host the tests pass in",
+        "src/shared/remote-runtime/serve-supervisor/orcad-serve-argv.aidev02.test.ts::orcad serve argv carries the bind exactly once (aidev02 loopback-bind) puts the web client root after the serve options",
+        "src/shared/remote-runtime/serve-supervisor/orcad-serve-argv.aidev02.test.ts::orcad serve argv carries the bind exactly once (aidev02 loopback-bind) uses the pinned bind 127.0.0.1 and writes no second --bind",
+        "src/shared/remote-runtime/serve-supervisor/orcad-serve-argv.aidev02.test.ts::orcad serve argv carries the bind exactly once (aidev02 loopback-bind) uses the pinned bind ::1 and writes no second --bind",
+        "src/shared/remote-runtime/serve-supervisor/orcad-serve-argv.aidev02.test.ts::serve option argv carries the bind flag (aidev02 loopback-bind) keeps the bind among the other serve options in a fixed order",
+        "src/shared/remote-runtime/serve-supervisor/orcad-serve-argv.aidev02.test.ts::serve option argv carries the bind flag (aidev02 loopback-bind) serializes the bind 127.0.0.1 in both argv forms",
+        "src/shared/remote-runtime/serve-supervisor/orcad-serve-argv.aidev02.test.ts::serve option argv carries the bind flag (aidev02 loopback-bind) serializes the bind ::1 in both argv forms",
+        "src/shared/remote-runtime/serve-supervisor/orcad-serve-argv.aidev02.test.ts::serve option argv carries the bind flag (aidev02 loopback-bind) writes no bind flag when the bind is null",
+        "src/shared/remote-runtime/serve-supervisor/orcad-serve-argv.aidev02.test.ts::serve option argv carries the bind flag (aidev02 loopback-bind) writes no bind flag when the bind is undefined"
+      ]
+    },
+    {
+      "old_path": "src/shared/global-settings-types.ts",
+      "reason": "Owner decision of 6 Dec 2026: the nested worker depth change stays out of the port (the two commits 0019b32a and 128ee203 are in not_carried[]); the OWNER-DECISION rows of this file are in t14-dropped-hunks.md, section 3.",
+      "replacement": "src/shared/settings/global-settings-types.ts",
+      "owner_decision": "Owner decision of 6 Dec 2026: the nested worker depth change stays out of the port (the two commits 0019b32a and 128ee203 are in not_carried[]); the OWNER-DECISION rows of this file are in t14-dropped-hunks.md, section 3."
+    },
+    {
+      "old_path": "src/preload/api/mobile-api.ts",
+      "reason": "Moved: the port holds this file at src/preload/api/mobile/mobile-api.ts (the only file of that name in the port); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/preload/api/mobile/mobile-api.ts"
+    },
+    {
+      "old_path": "src/renderer/src/runtime/runtime-file-read-client.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/runtime/files/reads/runtime-file-read-client.ts (the only file of that name in the port); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/runtime/files/reads/runtime-file-read-client.ts"
+    },
+    {
+      "old_path": "src/main/runtime/runtime-rpc/runtime-rpc-pairing-types.ts",
+      "reason": "Moved: the port holds this file at src/main/runtime/rpc/server/runtime-rpc-pairing-types.ts (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/main/runtime/rpc/server/runtime-rpc-pairing-types.ts"
+    },
+    {
+      "old_path": "src/shared/constants.ts",
+      "reason": "Moved: the port holds this file at src/shared/orca-profiles/constants.ts (manual: upstream split (D1.md)); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/shared/orca-profiles/constants.ts"
+    },
+    {
+      "old_path": "src/renderer/src/components/settings/MobilePane.tsx",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/settings/mobile/MobilePane.tsx (the only file of that name in the port); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/components/settings/mobile/MobilePane.tsx"
+    },
+    {
+      "old_path": "src/main/startup/serve-options.ts",
+      "reason": "Moved: the port holds this file at src/main/startup/serve-launch/serve-options.ts (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there, except the hunks the dropped-hunk table settles with the tests in covered_by (t14-dropped-hunks.md).",
+      "replacement": "src/main/startup/serve-launch/serve-options.ts",
+      "covered_by": [
+        "src/main/runtime/rpc/server/runtime-rpc-websocket-bind-host-composition.test.ts::Electron serve composition keeps a pinned bind on loopback (aidev02 loopback-bind) composes Electron argv \"--serve\" into lifecycle-safe loopback",
+        "src/main/runtime/rpc/server/runtime-rpc-websocket-bind-host-composition.test.ts::Electron serve composition keeps a pinned bind on loopback (aidev02 loopback-bind) composes Electron argv \"serve\" into lifecycle-safe loopback"
+      ]
+    },
+    {
+      "old_path": "tests/e2e/helpers/terminal-restart-persistence.ts",
+      "reason": "Moved: the port holds this file at tests/layout-owner-e2e/helpers/terminal-restart-persistence.ts (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "tests/layout-owner-e2e/helpers/terminal-restart-persistence.ts"
+    },
+    {
+      "old_path": "src/shared/rpc-contract/files-params.ts",
+      "reason": "Moved: the port holds this file at src/shared/rpc-contract/filesystem/files-params.ts (the only file of that name in the port); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/shared/rpc-contract/filesystem/files-params.ts"
+    },
+    {
+      "old_path": "src/renderer/src/web/preload-api/web-preference-normalization.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/web/preload-api/preferences/web-preference-normalization.ts (the only file of that name in the port); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/web/preload-api/preferences/web-preference-normalization.ts"
+    },
+    {
+      "old_path": "src/main/startup/serve-mode-argv.ts",
+      "reason": "Moved: the port holds this file at src/main/startup/serve-launch/serve-mode-argv.ts (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/main/startup/serve-launch/serve-mode-argv.ts"
+    },
+    {
+      "old_path": "src/main/runtime/structured-chat-dispatch-worker.test.ts",
+      "reason": "Owner decision of 6 Dec 2026: the nested worker depth change stays out of the port (the two commits 0019b32a and 128ee203 are in not_carried[]); the OWNER-DECISION rows of this file are in t14-dropped-hunks.md, section 3.",
+      "replacement": null,
+      "owner_decision": "Owner decision of 6 Dec 2026: the nested worker depth change stays out of the port (the two commits 0019b32a and 128ee203 are in not_carried[]); the OWNER-DECISION rows of this file are in t14-dropped-hunks.md, section 3."
+    },
+    {
+      "old_path": "src/main/runtime/rpc/methods/files.ts",
+      "reason": "Moved: the port holds this file at src/main/runtime/rpc/methods/files/files.ts (manual: upstream moved); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/main/runtime/rpc/methods/files/files.ts"
+    },
+    {
+      "old_path": ".github/workflows/ci-closed-pr-caches.yml",
+      "reason": "Owner decision O-23 of 10 Dec 2026: the port takes upstream's blob of this workflow as it is and the two cache-cleanup lines come back later in their own pull request; row in t14-dropped-hunks.md, section 6.",
+      "replacement": null,
+      "owner_decision": "Owner decision O-23 of 10 Dec 2026: the port takes upstream's blob of this workflow as it is and the two cache-cleanup lines come back later in their own pull request; row in t14-dropped-hunks.md, section 6."
+    },
+    {
+      "old_path": "src/shared/tui-agent-selection.ts",
+      "reason": "Moved: the port holds this file at src/shared/agent-launch/catalog/tui-agent-selection.ts (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/shared/agent-launch/catalog/tui-agent-selection.ts"
+    },
+    {
+      "old_path": "src/renderer/src/components/sidebar/create-project-defaults.ts",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/sidebar/project-admission/create/create-project-defaults.ts (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/components/sidebar/project-admission/create/create-project-defaults.ts"
+    },
+    {
+      "old_path": "src/renderer/src/components/sidebar/CreateProjectLocationField.tsx",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/sidebar/project-admission/create/CreateProjectLocationField.tsx (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/components/sidebar/project-admission/create/CreateProjectLocationField.tsx"
+    },
+    {
+      "old_path": "src/renderer/src/components/sidebar/AddRepoCloneStep.tsx",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/sidebar/project-admission/dialog/AddRepoCloneStep.tsx (upstream renamed or moved it); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/components/sidebar/project-admission/dialog/AddRepoCloneStep.tsx"
+    },
+    {
+      "old_path": "src/renderer/src/components/TerminalSurface.tsx",
+      "reason": "Moved: the port holds this file at src/renderer/src/components/terminal/workbench/TerminalSurface.tsx (the only file of that name in the port); the text comparison of stage (c) finds the fork's added lines there.",
+      "replacement": "src/renderer/src/components/terminal/workbench/TerminalSurface.tsx"
     }
   ],
   "rows": [
@@ -2069,7 +2913,8 @@
       "4d5547e23f5eccdeb9e88e1b96c90728d07285e2",
       "9507207032ccbb62c1a1c56ce57eb51ed1b6bae2",
       "508462f32057bf7720bb4e355da852e7574b6735",
-      "1087002b262f60174f7d51d1537866d81094be68"
+      "1087002b262f60174f7d51d1537866d81094be68",
+      "22c7c4c94ddcaaf4d8cd55eb8b2660859d509e51"
     ],
     "reason": "Typecheck repairs for the casts of the added tests and for the floating note root fallback: they change test files and one fallback that other behaviors own, and no behavior of its own; fork infrastructure (commits 8f73393f, 32b43e22, d803a768 and d9ffa683): IronOrca issue 2 fork-boundary guard and secret scan, and IronOrca issue 21 fork guard upstream update mode, no application code; upstream release-snapshot commits of v1.4.245 (1c6ac8c3, 4d5547e2 and 95072070): v1.4.245 is not an ancestor of v1.4.295, so these three upstream commits stay in the range of the manifest check although they are upstream code and no fork change; the one-line import repair of the fork guard test config/scripts/ironorca-upstream-proof.test.mjs after upstream moved its module (commit 508462f3, approved by the coordinator orca-updates, 10 Dec 9:45 PM Central); hosted-run fix-ups of the fork tests found by the proof run (commit 1087002b: a mock type in the revoke-label test)"
   }
