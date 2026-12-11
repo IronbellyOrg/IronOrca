@@ -1,9 +1,10 @@
 schema: ironorca-register/1
 basis:
-  commit: 5fa1a6608658947f5dbe56616fffa93f7802c90e
+  upstream_tag: v1.4.245
+  commit: 1c6ac8c3c4d2c3dec2cb5966d225ca2a0e0471d3
   file_count: 120
   workflow_count: 73
-  read_on: 2026-12-08
+  read_on: 2026-12-10
 branches:
   recorded: 2026-12-08
   main: upstream mirror and default branch; takes no fork commits and holds no fork file
@@ -511,7 +512,17 @@ fork_files:
   - .github/ironorca/guard/generate-inherited-file-baseline.mjs
   - .github/ironorca/guard/inherited-file-baseline.json
   - .github/ironorca/guard/check-fork-boundary.mjs
+  - .github/ironorca/guard/git-views.mjs
+  - .github/ironorca/guard/guard-description.mjs
+  - .github/ironorca/guard/baseline-source.mjs
+  - .github/ironorca/guard/approval-freeze.mjs
+  - .github/ironorca/guard/proof-workflow-rules.mjs
+  - .github/ironorca/guard/tests/fork-boundary-fixtures.mjs
   - config/scripts/ironorca-fork-boundary.test.mjs
+  - config/scripts/ironorca-approval-freeze.test.mjs
+  - config/scripts/ironorca-upstream-proof.test.mjs
+  - config/scripts/ironorca-proof-workflow.test.mjs
+  - config/scripts/ironorca-workflow-wiring.test.mjs
   - .github/workflows/ironorca-guards.yml
   - .github/workflows/ironorca-secret-scan.yml
   - .github/ironorca/secret-scan/gitleaks.toml
@@ -572,8 +583,9 @@ coverage:
     - Fork-file survival against the manifest and against the base commit
     - Inventory exactly once for every inherited .github file
     - Inherited files unchanged against the baseline, with one approved edit
-    - Baseline file unchanged against the base commit
+    - Baseline file equals the named upstream tag's files and is regenerated from that tag (the tag is fetched by CI; with no base given the proof is skipped and says so)
     - Fork-workflow rules for each ironorca-*.yml
+    - Proof-workflow rule set for .github/workflows/orca-port-proof.yml (all common rules, the three-branch push pin and the trigger pin; only the workflow_dispatch ban and the concurrency pattern are skipped)
     - Whole-repository secret scan on pull requests and pushes to aidev02, report-only to start
   not_provided:
     - Daily or manual runs (scheduled and manual workflows run only from the default branch, main)
@@ -582,8 +594,12 @@ coverage:
     - Runner edit-point checks
     - Runner-gate checks
     - Exposure checks
-    - GitHub-reading checks (upstream basis commit exists, disabled-workflow state, schedule health)
+    - GitHub-reading checks (disabled-workflow state, schedule health); the upstream tag proof is offline in the guard and the tag is network-supplied by the workflow
     - The two-branch identity check
+    - The contents of .aidev02/ (unscanned; the guard does not read what the proof scripts do)
+    - Permissions and step-level continue-on-error of the proof workflow (unchecked)
+    - The fork workflows depend on upstream's config/.bun-version and @orca/process-host; a later bump of config/.bun-version needs a regenerated baseline
+    - Weekly syncs: most weekly syncs need row edits when inventory lists added or removed paths, and an approval must be dropped when upstream changes the approved file
     - Full-history secret scanning in CI (one local full-history run is recorded instead)
     - Detection of the guard workflow's own deletion (a check cannot detect its own removal)
 notes:

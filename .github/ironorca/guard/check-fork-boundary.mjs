@@ -1,19 +1,22 @@
-import { execFileSync } from 'node:child_process'
-import { lstatSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { isForkFilePath } from './fork-file-paths.mjs'
-import { readWorkflowFacts } from './workflow-reader.mjs'
+import { approvalEntries, checkApprovalFreezeFromViews } from './approval-freeze.mjs'
+import { checkBaselineSource, runUpstreamTag, STABLE_TAG } from './baseline-source.mjs'
+import { isForkFilePath, PROOF_WORKFLOW_PATH } from './fork-file-paths.mjs'
+import { UPSTREAM_PROOF_NOTES } from './guard-description.mjs'
+import { ConfigError, git, readGitRefView, readWorkTreeView } from './git-views.mjs'
+import { proofBranchMessages, proofTriggerMessages } from './proof-workflow-rules.mjs'
+import { readTriggers, readWorkflowFacts } from './workflow-reader.mjs'
+
+export { ConfigError, readGitRefView, readWorkTreeView } from './git-views.mjs'
 
 export const REGISTER_PATH = '.github/ironorca/register.yml'
 export const BASELINE_PATH = '.github/ironorca/guard/inherited-file-baseline.json'
-const SCAN_ROOTS = ['.github', 'config/scripts']
 const SCHEMA = 'ironorca-register/1'
 const DECISIONS = ['KEEP', 'DROP', 'ADAPT', 'OPEN']
 const FORK_BRANCH = 'aidev02'
 const SHA = /^[0-9a-f]{40}$/
 const USAGE =
-  'Usage: check-fork-boundary.mjs check [--base <sha>] [--head <ref|worktree>] | describe'
+  'Usage: check-fork-boundary.mjs check [--base <sha>] [--head <ref|worktree>] | upstream-tag [--head <ref|worktree>] | describe'
 
 export const CHECK_NAMES = [
   'register-shape',
@@ -21,7 +24,7 @@ export const CHECK_NAMES = [
   'fork-file-survival',
   'inventory',
   'inherited-unchanged',
-  'baseline-unchanged',
+  'baseline-source',
   'fork-workflow-rules'
 ]
 
@@ -32,13 +35,14 @@ export const NOT_PROVIDED = [
   'runner edit-point checks',
   'runner-gate checks',
   'exposure checks',
-  'GitHub-reading checks (upstream basis commit, disabled-workflow state, schedule health)',
+  'GitHub-reading checks (disabled-workflow state, schedule health); the upstream tag proof is offline in the guard and the tag is network-supplied by the workflow',
+  '.aidev02/ contents (the guard does not scan it or read what the proof scripts do)',
+  'permissions and step-level continue-on-error of the proof workflow',
+  "the fork workflows' dependence on upstream's config/.bun-version and @orca/process-host",
   'the two-branch identity check',
   'full-history secret scanning in CI',
   "detection of this guard workflow's own deletion (a check cannot detect its own removal)"
 ]
-
-export class ConfigError extends Error {}
 
 const finding = (check, path, message) => ({ check, path, message })
 const isInherited = (path) => path.startsWith('.github/') && !isForkFilePath(path)
@@ -47,77 +51,6 @@ const filled = (value) => typeof value === 'string' && value.trim() !== ''
 const listOf = (value) => (Array.isArray(value) ? value : [])
 // Untrusted file names can forge runner log commands, so control characters print as ?.
 const printable = (text) => String(text).replaceAll(/\p{Cc}/gu, '?')
-
-function git(context, args, { input, encoding = 'utf8' } = {}) {
-  try {
-    return execFileSync('git', args, {
-      cwd: context.cwd,
-      input,
-      encoding,
-      stdio: [input === undefined ? 'ignore' : 'pipe', 'pipe', 'pipe'],
-      maxBuffer: 256 * 1024 * 1024
-    })
-  } catch (error) {
-    throw new ConfigError(`git ${args[0]} failed: ${String(error.stderr ?? error.message).trim()}`)
-  }
-}
-
-// A view hides whether files come from a git ref or the work tree: paths maps a path to its blob id.
-export function readGitRefView(context, ref) {
-  const commit = git(context, ['rev-parse', '--verify', `${ref}^{commit}`]).trim()
-  // Git paths are arbitrary bytes; latin1 round-trips them, as in .github/scripts/check-root-directory-entries.mjs.
-  const listing = git(
-    context,
-    ['ls-tree', '-r', '-z', '--full-tree', commit, '--', ...SCAN_ROOTS],
-    { encoding: 'latin1' }
-  )
-  const paths = new Map()
-  for (const record of listing.split('\0').filter(Boolean)) {
-    const tab = record.indexOf('\t')
-    paths.set(record.slice(tab + 1), record.slice(0, tab).split(' ')[2])
-  }
-  return {
-    label: `ref ${ref}`,
-    paths,
-    read: (path) => (paths.has(path) ? git(context, ['cat-file', 'blob', paths.get(path)]) : null)
-  }
-}
-
-export function readWorkTreeView(context) {
-  const listed = git(
-    context,
-    ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', ...SCAN_ROOTS],
-    { encoding: 'latin1' }
-  )
-  const onDisk = (path) =>
-    join(
-      context.cwd,
-      ...path.split('/').map((part) => Buffer.from(part, 'latin1').toString('utf8'))
-    )
-  // A listed path missing from the work tree is a deleted file: it is left out, never a crash.
-  const present = [...new Set(listed.split('\0').filter(Boolean))].filter((path) => {
-    try {
-      lstatSync(onDisk(path))
-      return true
-    } catch {
-      return false
-    }
-  })
-  const hashes =
-    present.length === 0
-      ? []
-      : git(context, ['hash-object', '--stdin-paths'], {
-          input: present.map((path) => onDisk(path)).join('\n')
-        })
-          .trim()
-          .split('\n')
-  const paths = new Map(present.map((path, index) => [path, hashes[index]]))
-  return {
-    label: 'the work tree',
-    paths,
-    read: (path) => (paths.has(path) ? readFileSync(onDisk(path), 'utf8') : null)
-  }
-}
 
 function validDate(value) {
   const text = value instanceof Date ? value.toISOString().slice(0, 10) : value
@@ -133,6 +66,11 @@ export function checkRegisterShape(register) {
   const need = (ok, path, message) => ok || out.push(finding('register-shape', path, message))
   need(register?.schema === SCHEMA, REGISTER_PATH, `schema must be ${SCHEMA}`)
   need(SHA.test(register?.basis?.commit ?? ''), REGISTER_PATH, 'basis.commit must be a 40-hex id')
+  need(
+    STABLE_TAG.test(register?.basis?.upstream_tag ?? ''),
+    REGISTER_PATH,
+    'basis.upstream_tag must be a stable upstream tag such as v1.4.295'
+  )
   need(validDate(register?.basis?.read_on), REGISTER_PATH, 'basis.read_on must be a valid date')
   need(
     validDate(register?.branches?.recorded),
@@ -224,13 +162,22 @@ export function checkRegisterShape(register) {
   return out
 }
 
-// Parsed facts of every ironorca-*.yml in the view; a file that does not parse carries its error.
+// Parsed facts of every ironorca-*.yml and the proof workflow in the view; a file that does not parse carries its error.
 function readForkWorkflows(view, parseYaml) {
-  return [...view.paths.keys()].filter(isForkWorkflow).map((path) => {
+  const wanted = (path) => isForkWorkflow(path) || path === PROOF_WORKFLOW_PATH
+  return [...view.paths.keys()].filter(wanted).map((path) => {
+    const proof = path === PROOF_WORKFLOW_PATH
     try {
-      return { path, facts: readWorkflowFacts(view.read(path), parseYaml) }
+      const text = view.read(path)
+      const facts = readWorkflowFacts(text, parseYaml)
+      if (!proof) {
+        return { path, facts }
+      }
+      const parsed = parseYaml(text.replace(/^﻿/, ''))
+      const push = readTriggers(parsed && typeof parsed === 'object' ? parsed : {}).map.push
+      return { path, facts, proof, push }
     } catch (error) {
-      return { path, error }
+      return { path, error, proof }
     }
   })
 }
@@ -247,9 +194,11 @@ export function checkBranchPlacement(register, workflows) {
       )
     )
   }
-  for (const { path, facts } of workflows) {
+  for (const { path, facts, proof } of workflows) {
     const branches = facts?.pushBranches
-    if (
+    if (facts && proof) {
+      out.push(...proofBranchMessages(branches).map((m) => finding('branch-placement', path, m)))
+    } else if (
       facts &&
       !(Array.isArray(branches) && branches.length === 1 && branches[0] === FORK_BRANCH)
     ) {
@@ -316,7 +265,7 @@ export function checkInventory(register, view) {
 
 export function checkInheritedUnchanged(register, baseline, view) {
   const out = []
-  const edits = new Map(listOf(register?.approved_inherited_edits).map((edit) => [edit.path, edit]))
+  const edits = new Map(approvalEntries(register).map((edit) => [edit.path, edit]))
   const expected = new Map(baseline.entries.map((entry) => [entry.path, entry.blob]))
   for (const [path, blob] of expected) {
     const now = view.paths.get(path)
@@ -357,7 +306,7 @@ export function checkInheritedUnchanged(register, baseline, view) {
         finding(
           'inherited-unchanged',
           edit.path,
-          'approved edit base_blob_id does not equal the baseline blob id'
+          'approved edit base_blob_id does not equal the baseline blob id; drop the entry in the update PR; re-approve in a later PR'
         )
       )
     }
@@ -377,24 +326,9 @@ export function checkInheritedUnchanged(register, baseline, view) {
   return out
 }
 
-export function checkBaselineUnchanged(view, baseView) {
-  if (!baseView?.paths.has(BASELINE_PATH)) {
-    return []
-  }
-  return baseView.paths.get(BASELINE_PATH) === view.paths.get(BASELINE_PATH)
-    ? []
-    : [
-        finding(
-          'baseline-unchanged',
-          BASELINE_PATH,
-          `baseline file differs from ${baseView.label}; regenerate it only for a deliberate upstream catch-up`
-        )
-      ]
-}
-
 export function checkForkWorkflowRules(workflows) {
   const out = []
-  for (const { path, facts, error } of workflows) {
+  for (const { path, facts, error, proof, push } of workflows) {
     const bad = (message) => out.push(finding('fork-workflow-rules', path, message))
     if (error) {
       bad(`workflow does not parse: ${error.message}`)
@@ -403,17 +337,24 @@ export function checkForkWorkflowRules(workflows) {
     if (facts.hasPathsKey) {
       bad('a trigger has a paths: filter')
     }
-    for (const trigger of ['pull_request_target', 'schedule', 'workflow_dispatch']) {
+    // The proof workflow's trigger subset rule already refuses these, and workflow_dispatch is allowed there.
+    for (const trigger of proof ? [] : ['pull_request_target', 'schedule', 'workflow_dispatch']) {
       if (facts.triggers.includes(trigger)) {
         bad(`trigger ${trigger} is not allowed`)
       }
+    }
+    if (proof) {
+      proofTriggerMessages(facts, push).forEach(bad)
     }
     const name = path
       .split('/')
       .pop()
       .replace(/\.yml$/, '')
     const group = `${name}-\${{ github.event.pull_request.number || github.sha }}`
-    if (facts.concurrency?.group !== group || facts.concurrency?.cancelInProgress !== true) {
+    if (
+      !proof &&
+      (facts.concurrency?.group !== group || facts.concurrency?.cancelInProgress !== true)
+    ) {
       bad(`concurrency must be group "${group}" with cancel-in-progress: true`)
     }
     if (facts.usesSecrets && !facts.jobs.some((job) => job.usesSecrets)) {
@@ -467,6 +408,7 @@ export function runGuard({ cwd = process.cwd(), head = 'HEAD', base = null, pars
     }
     context.cwd = git(context, ['rev-parse', '--show-toplevel']).trim()
     const view = head === 'worktree' ? readWorkTreeView(context) : readGitRefView(context, head)
+    const baseGiven = base !== null
     const baseView = base && !/^0+$/.test(base) ? readGitRefView(context, base) : null
     if (![...view.paths.keys()].some(isForkFilePath)) {
       throw new ConfigError(`No file in ${view.label} matches the fork-file globs; wrong head?`)
@@ -512,14 +454,33 @@ export function runGuard({ cwd = process.cwd(), head = 'HEAD', base = null, pars
             )
           ]
     )
-    add('baseline-unchanged', checkBaselineUnchanged(view, baseView))
+    add(
+      'inherited-unchanged',
+      checkApprovalFreezeFromViews({ register, baseView, registerPath: REGISTER_PATH, parseYaml })
+    )
+    const source = checkBaselineSource({
+      register,
+      view,
+      context,
+      parseYaml,
+      baseGiven,
+      registerPath: REGISTER_PATH,
+      baselinePath: BASELINE_PATH
+    })
+    add('baseline-source', source.findings)
     add('fork-workflow-rules', checkForkWorkflowRules(workflows))
-    const lines = [
-      `Fork boundary check of ${view.label}${baseView ? ` against ${baseView.label}` : ' (no base commit given)'}`
-    ]
+    const against = baseView
+      ? ` against ${baseView.label}`
+      : baseGiven
+        ? ' (base is all zeros; proof still checked)'
+        : ' (no base commit given)'
+    const lines = [`Fork boundary check of ${view.label}${against}`]
     let total = 0
     for (const [name, list] of results) {
-      lines.push(`${list.length === 0 ? 'PASS' : 'FAIL'} ${name}`)
+      const skipped = name === 'baseline-source' && source.skip
+      lines.push(
+        list.length > 0 ? `FAIL ${name}` : skipped ? `SKIP ${name}: ${source.skip}` : `PASS ${name}`
+      )
       for (const item of list) {
         lines.push(`  ${printable(item.path)}: ${printable(item.message)}`)
       }
@@ -547,8 +508,9 @@ export function describeGuard() {
     '  fork-file-survival: manifest paths exist; fork-glob files are in the manifest; none present at the base is missing',
     '  inventory: each inherited .github file has exactly one register row; each row names an existing path',
     '  inherited-unchanged: each inherited file keeps its baseline blob id, except one approved edit with an owner record',
-    '  baseline-unchanged: the baseline file equals its version at the base commit',
+    "  baseline-source: the baseline file equals the named upstream tag's files, regenerated from the tag (needs the tag fetched by CI)",
     '  fork-workflow-rules: no paths filter, schedule, dispatch or pull_request_target; timeouts below 360; no secrets; literal hosted runner; fixed concurrency group',
+    ...UPSTREAM_PROOF_NOTES,
     'Exit codes: 0 pass, 1 problems found, 2 usage or configuration error.',
     'NOT PROVIDED:',
     ...NOT_PROVIDED.map((item) => `  - ${item}`)
@@ -560,14 +522,15 @@ function parseArguments(argv) {
   if (command === 'describe' && rest.length === 0) {
     return { command }
   }
-  if (command !== 'check') {
+  if (command !== 'check' && command !== 'upstream-tag') {
     throw new ConfigError(USAGE)
   }
+  const flags = command === 'check' ? ['--base', '--head'] : ['--head']
   const options = { command, head: 'HEAD', base: null }
   for (let index = 0; index < rest.length; index += 2) {
     const flag = rest[index]
     const value = rest[index + 1]
-    if ((flag !== '--base' && flag !== '--head') || value === undefined || value.startsWith('-')) {
+    if (!flags.includes(flag) || value === undefined || value.startsWith('-')) {
       throw new ConfigError(`Unknown or incomplete option "${flag}". ${USAGE}`)
     }
     options[flag.slice(2)] = value
@@ -579,14 +542,14 @@ function main(argv) {
   let result
   try {
     const options = parseArguments(argv)
-    result =
-      options.command === 'describe'
-        ? { exitCode: 0, lines: describeGuard() }
-        : runGuard({
-            head: options.head,
-            base: options.base,
-            parseYaml: globalThis.Bun?.YAML?.parse
-          })
+    const parseYaml = globalThis.Bun?.YAML?.parse
+    if (options.command === 'describe') {
+      result = { exitCode: 0, lines: describeGuard() }
+    } else if (options.command === 'upstream-tag') {
+      result = runUpstreamTag({ head: options.head, parseYaml, registerPath: REGISTER_PATH })
+    } else {
+      result = runGuard({ head: options.head, base: options.base, parseYaml })
+    }
   } catch (error) {
     if (!(error instanceof ConfigError)) {
       throw error

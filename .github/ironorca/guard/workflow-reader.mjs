@@ -11,7 +11,7 @@ function usesSecrets(value) {
   return SECRETS_USE.test(JSON.stringify(value) ?? '')
 }
 
-function readTriggers(workflow) {
+export function readTriggers(workflow) {
   // Why: YAML 1.1 parsers turn the bare key `on` into boolean true.
   const on = workflow.on ?? workflow.true
   if (typeof on === 'string') {
