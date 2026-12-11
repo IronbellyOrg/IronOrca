@@ -222,7 +222,9 @@ jobs:
           # count_unexplained <manifest> <hunk-coverage.md>: prints the number of missing lines in files the manifest does not explain.
           # A file is explained when a behavior owns it (files[] or rows[]), or when retired[] lists its old path with a reason and one of:
           # a replacement path (the file moved), covered_by (a non-empty list of test ids that are all in some behavior's tests.survival),
-          # or owner_decision (text that names a recorded owner decision with its date, for hunks that have no test by design).
+          # or owner_decision (text that starts with a recorded owner decision of the plan: the nested worker depth change of 6 Dec 2026 or
+          # O-23 of 10 Dec 2026, for hunks that have no test by design). The list is in the jq program below, in Coder main, never in the
+          # candidate: a new decision is a reviewed change of this file.
           # Any other retired entry explains nothing. The fork guard files that the port regenerates or owns, .aidev02/ and this workflow are skipped.
           count_unexplained() {
             local manifest=$1 report=$2 owned path count total=0
@@ -231,7 +233,7 @@ jobs:
                  (.retired[]? | select((.old_path | type) == "string" and (.reason | type) == "string" and (.reason | length) > 0
                      and (((.replacement | type) == "string" and (.replacement | length) > 0)
                           or ((.covered_by | type) == "array" and (.covered_by | length) > 0 and all(.covered_by[]; . as $t | $ids | any(. == $t)))
-                          or ((.owner_decision | type) == "string" and (.owner_decision | test("[0-9]{1,2} [A-Z][a-z]{2} 20[0-9]{2}")))))
+                          or ((.owner_decision | type) == "string" and (.owner_decision | test("^Owner decision (of 6 Dec 2026: the nested worker depth|O-23 of 10 Dec 2026: )")))))
                   | .old_path)] | unique[]' "$manifest") || return 1
             # "## <path> (<n>/<m> missing)" or "## <path> (FILE ABSENT in port, <n> added lines)": the missing count per file.
             while IFS=$'\t' read -r path count; do
