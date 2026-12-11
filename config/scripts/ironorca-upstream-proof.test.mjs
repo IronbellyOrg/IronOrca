@@ -23,7 +23,7 @@ import {
   teardownFixtures,
   write
 } from '../../.github/ironorca/guard/tests/fork-boundary-fixtures.mjs'
-import { resolvePinnedBunExecutable } from './pinned-bun-executable.mjs'
+import { resolvePinnedBunExecutable } from './tool-invocation/pinned-bun-executable.mjs'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
 // The vitest worker's process.execPath is Node even when process.versions.bun is set; the generator needs Bun.YAML.
