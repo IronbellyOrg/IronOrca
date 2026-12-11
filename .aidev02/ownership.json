@@ -255,7 +255,11 @@
       ],
       "sensitive": false,
       "tests": {
-        "e2e": [],
+        "e2e": [
+          "tests/layout-owner-e2e/paired-desktop-server-layout-writes.spec.ts::paired desktop writes to a switch-on server’s workspace land in its main > close, rename, split and create change the server’s layout, drawn from its frames",
+          "tests/layout-owner-e2e/paired-desktop-server-editor-handover.spec.ts::paired desktop hands its editor tabs to a switch-on server > a tab opened while mirror-drawn survives the server’s frames and is the server’s",
+          "tests/layout-owner-e2e/editor-model-host-isolation.spec.ts::keeps same-path host models and undo history separate"
+        ],
         "recipe": [
           "src/main/runtime/rpc/methods/terminal/terminal-create-floating-cwd.test.ts::terminal.create floating cwd also accepts the bare floating sentinel",
           "src/main/runtime/rpc/methods/terminal/terminal-create-floating-cwd.test.ts::terminal.create floating cwd applies the same rule to a paired viewer (terminal.create is in the mobile allowlist)",
