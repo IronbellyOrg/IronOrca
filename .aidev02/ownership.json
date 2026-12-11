@@ -133,7 +133,8 @@
           "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-coordinator.aidev02.test.ts::agent sleep coordinator end to end with workers (aidev02 agent-sleep) hibernates an idle coordinator that has no worker on the second stable tick",
           "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-coordinator.aidev02.test.ts::agent sleep coordinator end to end with workers (aidev02 agent-sleep) does not hibernate a coordinator while a worker dispatch is open",
           "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-coordinator.aidev02.test.ts::agent sleep coordinator end to end with workers (aidev02 agent-sleep) hibernates a coordinator whose worker settled, its re-check seeing that worker",
-          "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-coordinator.aidev02.test.ts::agent sleep coordinator end to end with workers (aidev02 agent-sleep) does not hibernate a coordinator whose worker opens a dispatch before the re-check"
+          "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-coordinator.aidev02.test.ts::agent sleep coordinator end to end with workers (aidev02 agent-sleep) does not hibernate a coordinator whose worker opens a dispatch before the re-check",
+          "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-planner-coordinator.test.ts::coordinator re-check while a worker names the pane hands the re-check the workers that name the pane so its guard sees them"
         ]
       },
       "title": "Agent sleep"
@@ -555,7 +556,9 @@
           "src/renderer/src/components/terminal-pane/snapshots/terminal-shutdown-layout-capture.test.ts::captureTerminalShutdownLayout scrollback byte cap keeps every row of a deep scrollback that fits",
           "src/renderer/src/components/terminal-pane/snapshots/terminal-shutdown-layout-capture.test.ts::captureTerminalShutdownLayout scrollback byte cap keeps every row when a dense tail above deep blank history still fits",
           "src/main/persistence/existing-profile-default-cohorts.test.ts::existing-profile default cohorts keeps an existing Chat UI opt-in eligible when recording its audience",
-          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults leaves the shared (desktop) default directory alone"
+          "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults leaves the shared (desktop) default directory alone",
+          "src/main/runtime/orchestration/db/schema/v52-fork-upgrade.test.ts::opening a v51-v55 database from main or an earlier sharing build lets origin/main OrchestrationDb open, create, and read dispatches on a DB stamped by this branch",
+          "src/renderer/src/components/tab-bar/create-menu/tab-bar-create-menu-lazy.test.tsx::TabBar lazy create-menu and hidden tab-bar isolation does zero picker-row work while the + menu is closed across title batches and computes rows on open"
         ]
       },
       "title": "Defaults and floating workspace"
