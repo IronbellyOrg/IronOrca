@@ -406,8 +406,8 @@ jobs:
                 [[ -f $f ]] || { echo "::error::$f is missing in the $label tree, so the unit suite cannot run"; exit 1; }
               done
               penv=(env "PATH=$PWD/node_modules/.bin:$PATH")
-              "${penv[@]}" pnpm run build:packages > "$ev/suite-$label/build-packages.log" 2>&1 || { echo "build:packages failed on $label"; tail -n 40 "$ev/suite-$label/build-packages.log"; exit 1; }
-              "${penv[@]}" node "$native_js" --runtime=node > "$ev/suite-$label/native.log" 2>&1 || { echo "native runtime failed on $label"; tail -n 40 "$ev/suite-$label/native.log"; exit 1; }
+              "${penv[@]}" pnpm run build:packages > "$ev/suite-$label/build-packages.log" 2>&1 || { echo "build:packages failed on $label"; tail -n 40 "$ev/suite-$label/build-packages.log" | sed 's/^/    | /'; exit 1; }
+              "${penv[@]}" node "$native_js" --runtime=node > "$ev/suite-$label/native.log" 2>&1 || { echo "native runtime failed on $label"; tail -n 40 "$ev/suite-$label/native.log" | sed 's/^/    | /'; exit 1; }
               for i in $(seq 1 16); do
                 "${penv[@]}" node "$vitest_js" run --config config/vitest.config.ts --shard="$i/16" \
                   --reporter=default --reporter=json --outputFile.json="$ev/suite-$label/shard$i.json" > "$ev/suite-$label/shard$i.log" 2>&1
@@ -415,11 +415,19 @@ jobs:
                 echo "shard $i rc=$?" >> "$ev/suite-$label/shards.txt"
                 if [[ ! -s $ev/suite-$label/shard$i.json ]] || ! jq -e '.testResults | type == "array"' "$ev/suite-$label/shard$i.json" > /dev/null; then
                   echo "::error::missing or invalid report for $label shard $i"
-                  tail -n 40 "$ev/suite-$label/shard$i.log"
+                  tail -n 40 "$ev/suite-$label/shard$i.log" | sed 's/^/    | /'
                   exit 1
                 fi
               done )
           }
+          # proof-guard: stale-ref begin
+          # Upstream's v52 test runs `git archive origin/main` and opens the candidate's database with that code. In the candidate checkout origin/main is
+          # IronOrca's old mirror of upstream main, which cannot open a current database; the pristine checkout (the tag, depth 1) has no origin/main, and
+          # the test then only checks two column names. Dropping the ref in both trees makes them take the same branch (run 48870680325, the v52 test).
+          drop_origin_main() { git -C "$1" update-ref -d refs/remotes/origin/main || true; }
+          # proof-guard: stale-ref end
+          drop_origin_main "$GITHUB_WORKSPACE"
+          drop_origin_main "$GITHUB_WORKSPACE/pristine"
           suite "$GITHUB_WORKSPACE" port || exit 1
           suite "$GITHUB_WORKSPACE/pristine" pristine || exit 1
           python3 .aidev02/proof/suite-compare.py "$ev" "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/pristine" || { echo "::error::suite-compare.py failed, so the comparison is incomplete"; exit 1; }
@@ -433,8 +441,18 @@ jobs:
             local tree=$1 out=$2
             shift 2
             ( cd "$tree" && env "PATH=$PWD/node_modules/.bin:$PATH" node "$vitest_js" run --config config/vitest.config.ts \
-              --reporter=json --outputFile.json="$out" "$@" > /dev/null 2>&1 )
+              --reporter=json --outputFile.json="$out" "$@" > "$out.log" 2>&1 )
           }
+          # proof-guard: rerun-messages begin
+          # rerun_messages <report>: the failing tests of a re-run report with their failure messages (at most 1500 characters each, 200 lines), every line
+          # indented: a line of candidate output must never start with "::" and so be read as a workflow command.
+          rerun_messages() {
+            jq -r '.testResults[]? | .name as $n
+              | ((.assertionResults // []) | map(select(.status == "failed")) | .[] | "\($n)::\(.fullName)\n\((.failureMessages // []) | join("\n") | .[0:1500])"),
+                (if ((.assertionResults // []) | length) == 0 and .status == "failed" then "\($n)::<file failed to load>\n\((.message // "") | .[0:1500])" else empty end)' "$1" 2> /dev/null \
+              | head -n 200 | sed 's/^/    | /' || true
+          }
+          # proof-guard: rerun-messages end
           # proof-guard: rerun-count begin
           # rerun_count <port report> <pristine report> <port root/> <pristine root/> <re-run file>...: failures only on the candidate; a test file that fails to load counts too.
           rerun_count() {
@@ -459,6 +477,9 @@ jobs:
             rerun "$GITHUB_WORKSPACE" "$ev/rerun-port.json" "${cand[@]}" || true
             rerun "$GITHUB_WORKSPACE/pristine" "$ev/rerun-pristine.json" "${cand[@]}" || true
             fork_only=$(rerun_count "$ev/rerun-port.json" "$ev/rerun-pristine.json" "$GITHUB_WORKSPACE/" "$GITHUB_WORKSPACE/pristine/" "${cand[@]}") || exit 1
+            # The log is the only place a failure message survives the job: print what failed on the candidate's re-run.
+            echo "failing tests of the candidate's re-run, with their messages:"
+            rerun_messages "$ev/rerun-port.json"
           fi
           echo "fork-only failures after the re-run: $fork_only" | tee "$ev/rerun-summary.txt"
           # lint <tree> <label>: every step of the lint script chain separately, the exit status of each. The script is
@@ -467,12 +488,14 @@ jobs:
           # proof-guard: lint begin
           # A failing lint step is data: the capture must survive bash -e, or the first red step ends the whole step.
           lint() {
-            local tree=$1 label=$2 chain step lrc
+            local tree=$1 label=$2 chain step lrc n=0
             chain=$(jq -r --arg n "$lint_script" '.scripts[$n] // empty' "$tree/package.json")
             : > "$ev/lint-$label.txt"
             while IFS= read -r step; do
               [[ -n $step ]] || continue
-              ( cd "$tree" && env "PATH=$PWD/node_modules/.bin:$PATH" bash -c "$step" > /dev/null 2>&1 ) && lrc=0 || lrc=$?
+              n=$((n + 1))
+              # The output of each step is kept: it is the only place a lint failure explains itself.
+              ( cd "$tree" && env "PATH=$PWD/node_modules/.bin:$PATH" bash -c "$step" > "$ev/lint-$label-$n.log" 2>&1 ) && lrc=0 || lrc=$?
               printf '%s\t%s\n' "$step" "$lrc" >> "$ev/lint-$label.txt"
             done < <(printf '%s\n' "$chain" | sed 's/ && /\n/g')
           }
@@ -485,8 +508,22 @@ jobs:
             [[ $rc == 0 ]] || continue
             grep -qxF "$step"$'\t'0 "$ev/lint-port.txt" || { echo "lint step fails only on the candidate: $step"; lint_bad=$((lint_bad + 1)); }
           done < "$ev/lint-pristine.txt"
+          # A step that fails on both trees is not a difference, so it never fails this check; it is listed here so it cannot hide.
+          lint_n=0
+          while IFS=$'\t' read -r step rc; do
+            lint_n=$((lint_n + 1))
+            [[ $rc == 0 ]] && continue
+            echo "lint step $lint_n fails on the candidate (exit $rc): $step"
+            tail -n 40 "$ev/lint-port-$lint_n.log" | sed 's/^/    | /'
+          done < "$ev/lint-port.txt"
           cp "$ev/suite-compare.md" "$RUNNER_TEMP/proof/suite-summary.md"
-          { echo; echo "Fork-only unit failures after the re-run: $fork_only"; echo "Lint steps failing only on the candidate: $lint_bad"; } >> "$RUNNER_TEMP/proof/suite-summary.md"
+          {
+            echo; echo "Fork-only unit failures after the re-run: $fork_only"; echo "Lint steps failing only on the candidate: $lint_bad"
+            echo; echo "Lint steps, exit status on the candidate / on pristine (a step that fails on both trees is not counted above):"
+            while IFS=$'\t' read -r step rc; do
+              printf -- '- `%s`: %s / %s\n' "$step" "$rc" "$(awk -F'\t' -v s="$step" '$1 == s { print $2; exit }' "$ev/lint-pristine.txt")"
+            done < "$ev/lint-port.txt"
+          } >> "$RUNNER_TEMP/proof/suite-summary.md"
           cat "$RUNNER_TEMP/proof/suite-summary.md" >> "$GITHUB_STEP_SUMMARY"
           need_count fork_only "$fork_only"
           need_count lint_bad "$lint_bad"
@@ -559,9 +596,9 @@ jobs:
                 [[ -f $f ]] || { echo "::error::$f is missing in the $label tree, so the end-to-end specs cannot run"; exit 1; }
               done
               export PATH="$PWD/node_modules/.bin:$PATH" CI=true VITE_EXPOSE_STORE=true ORCA_CI_MAIN_SOURCEMAPS=0 ORCA_LAYOUT_OWNER=main
-              node "$native_js" --runtime=node > "$out/native.log" 2>&1 || { echo "native runtime failed on $label"; tail -n 40 "$out/native.log"; exit 1; }
+              node "$native_js" --runtime=node > "$out/native.log" 2>&1 || { echo "native runtime failed on $label"; tail -n 40 "$out/native.log" | sed 's/^/    | /'; exit 1; }
               { rm -rf out && pnpm run build:electron-vite:parallel --mode e2e && pnpm run build:cli && pnpm run build:web-from-renderer \
-                && pnpm run ensure:electron-runtime; } > "$out/build.log" 2>&1 || { echo "e2e build failed on $label"; tail -n 40 "$out/build.log"; exit 1; }
+                && pnpm run ensure:electron-runtime; } > "$out/build.log" 2>&1 || { echo "e2e build failed on $label"; tail -n 40 "$out/build.log" | sed 's/^/    | /'; exit 1; }
               # A build without the flag would turn every switch-on spec into a silent switch-off run.
               [[ -f out/main/ORCA_LAYOUT_OWNER_MAIN ]] || { echo "::error::the $label build has no layout-owner marker (out/main/ORCA_LAYOUT_OWNER_MAIN)"; exit 1; }
               # A spec that fails is data; the report below is checked for being there.
@@ -574,7 +611,7 @@ jobs:
           e2e "$GITHUB_WORKSPACE" candidate || e2e_failed=1
           e2e "$GITHUB_WORKSPACE/pristine" pristine || e2e_failed=1
           for label in candidate pristine; do
-            [[ -s $ev/e2e/$label/shard-1/results.json ]] || { echo "::error::the $label tree has no end-to-end report"; tail -n 40 "$ev/e2e/$label/run.log" 2> /dev/null; e2e_failed=1; }
+            [[ -s $ev/e2e/$label/shard-1/results.json ]] || { echo "::error::the $label tree has no end-to-end report"; tail -n 40 "$ev/e2e/$label/run.log" 2> /dev/null | sed 's/^/    | /'; e2e_failed=1; }
           done
           # A spec that passes on pristine and does not pass on the candidate (failed, skipped or absent) fails the proof; compared is how many pristine passes there were to compare.
           # proof-guard: e2e-compare begin
