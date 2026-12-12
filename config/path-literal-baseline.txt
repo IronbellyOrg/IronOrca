@@ -1,6 +1,16 @@
 # `<file> <src/... literal>` pairs in config/, .github/ and tests/ that name no tracked file.
 # This is a RATCHET: the list may only SHRINK. Fix the reference, then prune:
 # pnpm check:path-literal-ratchet --prune
+# coordinator orca-updates, 11 Dec 2026: the proof workflow's owner-decision list must name the dropped nested-worker-depth files, which do not exist in the port on purpose
+.github/workflows/orca-port-proof.yml src/main/persistence/applying-settings/persistence-nested-worker-depth-default.test.ts
+.github/workflows/orca-port-proof.yml src/main/persistence/loading-store/prepare-loaded-profile-settings.ts
+.github/workflows/orca-port-proof.yml src/main/runtime/orchestration/db/dispatch-depth.test.ts
+.github/workflows/orca-port-proof.yml src/main/runtime/structured-chat-dispatch-worker.test.ts
+.github/workflows/orca-port-proof.yml src/renderer/src/components/settings/OrchestrationPane.test.tsx
+.github/workflows/orca-port-proof.yml src/shared/default-global-settings.ts
+.github/workflows/orca-port-proof.yml src/shared/global-settings-types.ts
+.github/workflows/orca-port-proof.yml src/shared/nested-worker-depth.test.ts
+.github/workflows/orca-port-proof.yml src/shared/nested-worker-depth.ts
 config/scripts/performance/session-search/session-search-tool-heavy-corpus.ts src/main/ai-vault/session-transcript-reader.ts
 config/scripts/runtime-verification/desktop-transport/run-linux-lid-sleep-assertion-docker.mjs src/main/linux-lid-sleep-assertion.ts
 config/scripts/static-analysis/ratchets/renderer-state/check-layout-writer-ratchets.mjs src/renderer/src/runtime/remote-workspace-frozen/

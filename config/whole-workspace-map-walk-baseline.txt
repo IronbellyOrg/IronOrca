@@ -137,3 +137,4 @@
 2 src/renderer/src/store/workspace-layout/frames/workspace-layout-frame-slices.ts
 1 src/renderer/src/store/workspace-layout/frames/workspace-layout-frame-store-patch.ts
 1 src/renderer/src/store/workspace-layout/frames/workspace-layout-frame-store-view.ts
+1 src/renderer/src/web/preload-api/workspaces/web-workspace-session.ts # aidev02: fork code walks the saved session blob's terminalLayoutsByTabId, keeping only the floating workspace's own tab ids; the blob is not a teammate's workspace view

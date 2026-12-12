@@ -2,18 +2,21 @@ import { execFile } from 'node:child_process'
 import { z } from 'zod'
 import { normalizePairingUrl } from '../../../../shared/network/pairing-url'
 import { classifyRemotePairingHostname } from '../../../../shared/remote-runtime/pairing/remote-pairing-address'
+import { lazyZodSchema } from '../../../../shared/schema/lazy-zod-schema'
 import { encodeMobilePairingQr } from './pairing/mobile-pairing-qr'
 import type { RuntimeRpcPairing } from './runtime-rpc-pairing'
 
-const CreateParams = z
-  .object({
-    address: z.string().max(2048).optional(),
-    connectionMode: z.enum(['local-only', 'automatic']).optional(),
-    rotate: z.boolean().optional()
-  })
-  .strict()
-const RevokeParams = z.object({ deviceId: z.string().uuid() }).strict()
-const EmptyParams = z.object({}).strict()
+const CreateParams = lazyZodSchema(() =>
+  z
+    .object({
+      address: z.string().max(2048).optional(),
+      connectionMode: z.enum(['local-only', 'automatic']).optional(),
+      rotate: z.boolean().optional()
+    })
+    .strict()
+)
+const RevokeParams = lazyZodSchema(() => z.object({ deviceId: z.string().uuid() }).strict())
+const EmptyParams = lazyZodSchema(() => z.object({}).strict())
 
 export const BROWSER_MOBILE_PAIRING_METHODS = new Set([
   'mobile.pairing.endpoints',
