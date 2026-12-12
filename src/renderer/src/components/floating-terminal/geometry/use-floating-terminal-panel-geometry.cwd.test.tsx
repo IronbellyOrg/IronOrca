@@ -56,6 +56,7 @@ describe('floating terminal panel cwd resolution', () => {
     getFloatingTerminalCwd.mockReset()
     getFloatingMarkdownDirectory.mockReset().mockResolvedValue('')
     setCwd.mockReset()
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the cwd path calls only window.api.app.getFloatingTerminalCwd and getFloatingMarkdownDirectory.
     ;(window as unknown as { api: unknown }).api = {
       app: { getFloatingTerminalCwd, getFloatingMarkdownDirectory }
     }

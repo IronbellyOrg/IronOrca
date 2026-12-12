@@ -107,6 +107,7 @@ export function createEncryptedWsResponseReader(session: AuthenticatedMobileWs):
       session.sharedKey
     )
     expect(decrypted).toBeTruthy()
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: every reply of the server is a JSON object; the waiters read only its id and the members they await.
     const response = JSON.parse(decrypted!) as Record<string, unknown>
     const waiterIndex = waiters.findIndex(
       (waiter) => response.id === waiter.id && waiter.predicate(response)

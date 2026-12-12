@@ -57,6 +57,7 @@ describe('aidev02 floating markdown directory resolution', () => {
     getFloatingTerminalCwd.mockReset().mockResolvedValue('')
     getFloatingMarkdownDirectory.mockReset()
     setMarkdownCwd.mockReset()
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the markdown cwd path calls only window.api.app.getFloatingTerminalCwd and getFloatingMarkdownDirectory.
     ;(window as unknown as { api: unknown }).api = {
       app: { getFloatingTerminalCwd, getFloatingMarkdownDirectory }
     }
