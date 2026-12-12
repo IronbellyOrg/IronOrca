@@ -12,6 +12,8 @@ import { tmpdir } from 'node:os'
 import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
 import { getDefaultPersistedState } from '../../../shared/orca-profiles/constants'
 import { prepareLoadedProfileSettings } from '../loading-store/profile-loading/prepare-loaded-profile-settings'
+import { prepareLoadedTerminalSettings } from '../loading-store/profile-loading/prepare-loaded-terminal-settings'
+import { normalizeLoadedProfileState } from '../loading-store/profile-loading/normalize-loaded-profile-state'
 
 vi.mock('electron', () => ({
   app: { getPath: () => testState.dir },
@@ -125,13 +127,16 @@ describe('Agent sleep default-on migration', () => {
   })
 
   it('asks for a save only because the marker is missing', () => {
-    const defaults = getDefaultPersistedState(testState.dir)
-    const withoutMarker = savedProfile({ hibernation: false })
-    const withMarker = savedProfile({ hibernation: false, marker: true })
-    const absentSpy = vi.fn()
-    const presentSpy = vi.fn()
-    prepareLoadedProfileSettings(withoutMarker, defaults, absentSpy)
-    prepareLoadedProfileSettings(withMarker, defaults, presentSpy)
-    expect(absentSpy.mock.calls.length).toBe(presentSpy.mock.calls.length + 1)
+    // The loader's own chain: the marker's save request is made while the profile state is normalized.
+    const saveRequests = (state: PersistedState): number => {
+      const askForSave = vi.fn()
+      const terminal = prepareLoadedTerminalSettings(state, askForSave)
+      const profile = prepareLoadedProfileSettings(state, terminal.defaults, askForSave)
+      normalizeLoadedProfileState(state, terminal, profile, askForSave)
+      return askForSave.mock.calls.length
+    }
+    const withoutMarker = saveRequests(savedProfile({ hibernation: false }))
+    const withMarker = saveRequests(savedProfile({ hibernation: false, marker: true }))
+    expect(withoutMarker).toBe(withMarker + 1)
   })
 })
