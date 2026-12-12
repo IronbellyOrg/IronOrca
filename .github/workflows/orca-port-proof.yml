@@ -359,7 +359,8 @@ jobs:
     needs: [resolve, proof-fast]
     if: ${{ needs.resolve.outputs.run_full == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    # Runs 48914856610 and 48921077975 were cut at the old 120 minutes with the suite step still running; the shard timeout below now names a hung shard long before this limit.
+    timeout-minutes: 240
     steps:
       - name: Free disk space on the hosted runner
         run: |
@@ -388,6 +389,8 @@ jobs:
           echo pristine >> .git/info/exclude
           (cd pristine && corepack enable && pnpm install --frozen-lockfile)
       - name: Run the unit suite on both trees and compare
+        # Below the job's limit, so that the steps that save the logs still run when this one is cut.
+        timeout-minutes: 210
         run: |
           set -u
           ev=$RUNNER_TEMP/proof/evidence
@@ -396,6 +399,8 @@ jobs:
           # Upstream moves them between releases: a missing file fails the step with its name, never as a silent skip.
           native_js=config/scripts/native-build/node-addons/ensure-native-runtime.mjs
           vitest_js=config/scripts/test-runtime/execution-policy/run-vitest.mjs
+          # One shard is a sixteenth of the suite: runs 48892204845 and 48870680325 finished the whole proof-full in about 1h30 to 1h40, so a shard that needs 40 minutes is hung.
+          shard_timeout=40m
           # suite <tree> <label>: the full unit suite in 16 shards with JSON results (the same steps as the port tools).
           # Each tree's own node_modules/.bin goes first on the PATH of its commands (env), not of this shell.
           suite() {
@@ -408,11 +413,19 @@ jobs:
               penv=(env "PATH=$PWD/node_modules/.bin:$PATH")
               "${penv[@]}" pnpm run build:packages > "$ev/suite-$label/build-packages.log" 2>&1 || { echo "build:packages failed on $label"; tail -n 40 "$ev/suite-$label/build-packages.log" | sed 's/^/    | /'; exit 1; }
               "${penv[@]}" node "$native_js" --runtime=node > "$ev/suite-$label/native.log" 2>&1 || { echo "native runtime failed on $label"; tail -n 40 "$ev/suite-$label/native.log" | sed 's/^/    | /'; exit 1; }
+              echo "$label tree ready for the shards after ${SECONDS}s"
               for i in $(seq 1 16); do
-                "${penv[@]}" node "$vitest_js" run --config config/vitest.config.ts --shard="$i/16" \
+                started=$SECONDS
+                # A shard that hangs is killed at shard_timeout: it then has no report, and the step names the shard instead of running until the job limit.
+                timeout --kill-after=60 "$shard_timeout" "${penv[@]}" node "$vitest_js" run --config config/vitest.config.ts --shard="$i/16" \
                   --reporter=default --reporter=json --outputFile.json="$ev/suite-$label/shard$i.json" > "$ev/suite-$label/shard$i.log" 2>&1
+                rc=$?
                 # Test failures are comparison data, but an absent or unreadable shard is incomplete proof.
-                echo "shard $i rc=$?" >> "$ev/suite-$label/shards.txt"
+                echo "shard $i rc=$rc" >> "$ev/suite-$label/shards.txt"
+                echo "$label shard $i of 16: exit $rc after $((SECONDS - started))s"
+                if [[ $rc == 124 || $rc == 137 ]]; then
+                  echo "::error::$label shard $i did not finish within $shard_timeout (exit $rc)"
+                fi
                 if [[ ! -s $ev/suite-$label/shard$i.json ]] || ! jq -e '.testResults | type == "array"' "$ev/suite-$label/shard$i.json" > /dev/null; then
                   echo "::error::missing or invalid report for $label shard $i"
                   tail -n 40 "$ev/suite-$label/shard$i.log" | sed 's/^/    | /'
@@ -495,6 +508,18 @@ jobs:
           name: suite
           path: ${{ runner.temp }}/proof/suite-summary.md
           if-no-files-found: error
+      # The logs of every finished or stuck shard, also when the step above failed or hit its time limit: without them a stall leaves nothing to read.
+      - name: Upload the shard logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: suite-logs
+          path: |
+            ${{ runner.temp }}/proof/evidence/suite-*/shard*.log
+            ${{ runner.temp }}/proof/evidence/suite-*/shards.txt
+            ${{ runner.temp }}/proof/evidence/suite-*/build-packages.log
+            ${{ runner.temp }}/proof/evidence/suite-*/native.log
+          if-no-files-found: warn
 
   proof-lint:
     name: proof-lint
