@@ -1,12 +1,12 @@
-diff --git a/src/shared/settings/default-global-settings.ts b/src/shared/settings/default-global-settings.ts
---- a/src/shared/settings/default-global-settings.ts
-+++ b/src/shared/settings/default-global-settings.ts
-@@ -312,7 +312,7 @@
-     ...DEFAULT_EXPERIMENTAL_SETTINGS,
+diff --git a/src/shared/settings/default-global-settings-fork.ts b/src/shared/settings/default-global-settings-fork.ts
+--- a/src/shared/settings/default-global-settings-fork.ts
++++ b/src/shared/settings/default-global-settings-fork.ts
+@@ -17,7 +17,7 @@
+     aiVaultSearch: { enabled: true, historyDays: 15 },
      // Why: Agent sleep ships on for new profiles; the marker keeps the one-time conversion of a saved
      // false (the old default) from running again on a profile that already has the new default.
 -    experimentalAgentHibernation: true,
 +    experimentalAgentHibernation: false,
      agentHibernationDefaultedOn: true,
-     experimentalAgentDashboardPopout: true,
-     compactWorktreeCards: false,
+     experimentalAgentDashboardPopout: true
+   }

@@ -1,12 +1,12 @@
-diff --git a/src/shared/settings/default-global-settings.ts b/src/shared/settings/default-global-settings.ts
---- a/src/shared/settings/default-global-settings.ts
-+++ b/src/shared/settings/default-global-settings.ts
-@@ -289,7 +289,7 @@
-     codexSharedServerWarning: true,
-     tabAutoGenerateTitle: true,
-     // aidev02: session search on for new profiles; a stored object (even off) replaces this whole value on load.
+diff --git a/src/shared/settings/default-global-settings-fork.ts b/src/shared/settings/default-global-settings-fork.ts
+--- a/src/shared/settings/default-global-settings-fork.ts
++++ b/src/shared/settings/default-global-settings-fork.ts
+@@ -14,7 +14,7 @@
+ > {
+   return {
+     // Session search on for new profiles; a stored object (even off) replaces this whole value on load.
 -    aiVaultSearch: { enabled: true, historyDays: 15 },
 +    aiVaultSearch: { enabled: false, historyDays: 15 },
-     confirmClosePinnedTab: true,
-     editorPreviewTabsEnabled: true,
-     keepComputerAwakeWhileAgentsRun: false,
+     // Why: Agent sleep ships on for new profiles; the marker keeps the one-time conversion of a saved
+     // false (the old default) from running again on a profile that already has the new default.
+     experimentalAgentHibernation: true,
