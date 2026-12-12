@@ -534,21 +534,23 @@ jobs:
           set -u
           lint_dir=$RUNNER_TEMP/proof/lint
           mkdir -p "$lint_dir"
-          # lint <tree> <label>: every step of the lint script chain separately, the exit status of each. The script is
-          # the manifest's commands.lint (the candidate holds the manifest), the same name on both trees.
+          # lint <tree> <label> [base]: every step of the lint script chain separately, the exit status of each. The script is
+          # the manifest's commands.lint (the candidate holds the manifest), the same name on both trees. [base] is a commit for ORCA_CODE_QUALITY_BASE:
+          # check:code-quality:changed checks the lines changed since it and otherwise reads origin/main, which the pristine checkout (a tag) does not
+          # have and the candidate checkout holds as IronOrca's old mirror (run 48914856610: pristine stopped at once, the candidate checked 19,455 files).
           lint_script=$(jq -r '.commands.lint // "lint"' .aidev02/ownership.json)
           ev=$lint_dir
           # proof-guard: lint begin
           # A failing lint step is data: the capture must survive bash -e, or the first red step ends the whole step.
           lint() {
-            local tree=$1 label=$2 chain step lrc n=0
+            local tree=$1 label=$2 base=${3-} chain step lrc n=0
             chain=$(jq -r --arg n "$lint_script" '.scripts[$n] // empty' "$tree/package.json")
             : > "$ev/lint-$label.txt"
             while IFS= read -r step; do
               [[ -n $step ]] || continue
               n=$((n + 1))
               # The output of each step is kept: it is the only place a lint failure explains itself.
-              ( cd "$tree" && env "PATH=$PWD/node_modules/.bin:$PATH" bash -c "$step" > "$ev/lint-$label-$n.log" 2>&1 ) && lrc=0 || lrc=$?
+              ( cd "$tree" && env "PATH=$PWD/node_modules/.bin:$PATH" "ORCA_CODE_QUALITY_BASE=$base" bash -c "$step" > "$ev/lint-$label-$n.log" 2>&1 ) && lrc=0 || lrc=$?
               printf '%s\t%s\n' "$step" "$lrc" >> "$ev/lint-$label.txt"
             done < <(printf '%s\n' "$chain" | sed 's/ && /\n/g')
           }
@@ -603,8 +605,12 @@ jobs:
             # The lint steps read the workspace packages' build output, as the unit suite does.
             ( cd "$t" && env "PATH=$PWD/node_modules/.bin:$PATH" pnpm run build:packages > "$lint_dir/build-packages-$(basename "$t").log" 2>&1 ) || { echo "build:packages failed in $t"; tail -n 40 "$lint_dir/build-packages-$(basename "$t").log" | sed 's/^/    | /'; exit 1; }
           done
-          lint "$GITHUB_WORKSPACE" port
-          lint "$GITHUB_WORKSPACE/pristine" pristine
+          # Both trees measure their changed lines from the upstream tag commit: the candidate holds it (the manifest check requires the tag to be merged
+          # into it), so its changed lines are the fork's own; the pristine checkout is that commit, so nothing is changed there.
+          tag_commit=$(git -C "$GITHUB_WORKSPACE/pristine" rev-parse --verify HEAD)
+          [[ $tag_commit =~ ^[0-9a-f]{40}$ ]] && git -C "$GITHUB_WORKSPACE" cat-file -e "$tag_commit^{commit}" || { echo "::error::the candidate checkout does not hold the upstream tag commit '$tag_commit'"; exit 1; }
+          lint "$GITHUB_WORKSPACE" port "$tag_commit"
+          lint "$GITHUB_WORKSPACE/pristine" pristine "$tag_commit"
           # The candidate passes every lint sub-step that passes on pristine.
           only_candidate=$(lint_compare "$lint_dir")
           lint_bad=0
