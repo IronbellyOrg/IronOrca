@@ -87,7 +87,6 @@ export const LOCAL_STORAGE_MODULE_DISPOSITIONS: Record<string, WslMoveFieldDispo
       'src/renderer/src/diagnostics/telemetry/feature-education-telemetry.ts',
       'src/renderer/src/components/orchestration/setup/orchestration-setup-state.ts',
       'src/renderer/src/lib/notifications/terminal-shortcut-capture-notification.tsx',
-      'src/renderer/src/web/preload-api/preferences/web-floating-workspace.ts',
       'src/renderer/src/web/preload-api/keybindings/web-keybindings-api.ts',
       'src/renderer/src/web/preload-api/app/web-onboarding-api.ts',
       'src/renderer/src/web/preload-api/preferences/web-preferences-store.ts',

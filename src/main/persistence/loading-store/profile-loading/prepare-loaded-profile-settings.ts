@@ -5,7 +5,6 @@ import { deriveGlobalWindowsRuntimeDefaultFromLegacySettings } from '../../../..
 import { normalizeTaskProviderSettings } from '../../../../shared/work-items/task-providers'
 import { normalizeAutoRenameBranchFromWorkDefaultOn } from '../../../../shared/source-control/ai/settings/auto-rename-branch-from-work-settings'
 import { normalizePluginSystemEnabledDefaultOn } from '../../../../shared/plugins/plugin-system-settings'
-import { normalizeAgentHibernationDefaultOn } from '../../../../shared/settings/agent-hibernation-settings'
 import { migrateNestedWorkerMaxDepthDefault } from '../../../../shared/orchestration/workers/nested-worker-depth'
 import {
   addMobilePairingCustomAddress,
@@ -39,7 +38,6 @@ export type PreparedLoadedProfileSettings = {
     'autoRenameBranchFromWork' | 'autoRenameBranchFromWorkDefaultedOn'
   >
   migratedPluginSystemEnabled: ReturnType<typeof normalizePluginSystemEnabledDefaultOn>
-  migratedAgentHibernation: ReturnType<typeof normalizeAgentHibernationDefaultOn>
   migratedNestedWorkerMaxDepth: ReturnType<typeof migrateNestedWorkerMaxDepthDefault>
   migratedTerminalCursorStyle: Pick<
     GlobalSettings,
@@ -95,10 +93,6 @@ export function prepareLoadedProfileSettings(
   )
   const migratedPluginSystemEnabled = normalizePluginSystemEnabledDefaultOn(parsed.settings)
   if (parsed.settings?.pluginSystemDefaultedOn !== true) {
-    markNeedsSave()
-  }
-  const migratedAgentHibernation = normalizeAgentHibernationDefaultOn(parsed.settings)
-  if (parsed.settings?.agentHibernationDefaultedOn !== true) {
     markNeedsSave()
   }
   // normalizeLoadedGlobalSettings applies the WSL hosts default-on rollout; persist its guard.
@@ -289,7 +283,6 @@ export function prepareLoadedProfileSettings(
     migratedExperimentalActivity,
     migratedAutoRenameBranchFromWork,
     migratedPluginSystemEnabled,
-    migratedAgentHibernation,
     migratedNestedWorkerMaxDepth,
     migratedTerminalCursorStyle,
     migratedTerminalLineHeight,

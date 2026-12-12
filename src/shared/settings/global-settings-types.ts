@@ -1,7 +1,7 @@
 import type { AgentLaunchChoices } from '../agent-launch/choices/agent-launch-choices'
 import type { TelemetrySettings } from '../telemetry/telemetry-settings-types'
 import type { BrowserProfileScope } from '../browser/profiles/browser-profile-scope'
-import type { GlobalSettingsBase } from './global-settings-base'
+import type { GlobalSettingsBase } from './global-settings-fork-fields'
 import type { ExecutionHostId } from '../execution-host/execution-host'
 import type { OrcaWorkspaceLayout } from '../worktree/paths/orca-workspace-layout'
 import type { GitHubProjectSettings } from '../github/projects/project-types'
@@ -470,8 +470,6 @@ export type GlobalSettings = GlobalSettingsBase & {
   experimentalActivityDefaultedOffForAllUsers?: boolean
   /** Experimental: automatically sleep completed, resumable background agent terminals. */
   experimentalAgentHibernation?: boolean
-  /** One-shot guard for the default-on rollout of Agent sleep: a saved false from the old default flips on once; a later explicit false sticks. */
-  agentHibernationDefaultedOn?: boolean
   /** Milliseconds a completed agent must stay idle before hibernation can be considered. */
   agentHibernationIdleMs?: number
   /** Experimental: opt-in preview of the updated worktree-card layout and metadata behavior. */

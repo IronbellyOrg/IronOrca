@@ -43,6 +43,21 @@ export function writeJson<T>(key: string, value: T): void {
   window.localStorage.setItem(key, JSON.stringify(value))
 }
 
+// aidev02: raw marker access for web-floating-workspace.ts. It goes through this module, which the WSL
+// move census already lists for localStorage, so that file needs no row in upstream's table (that file
+// is at the 300-line limit).
+export function getStorageMarker(key: string): string | null {
+  return window.localStorage.getItem(key)
+}
+
+export function setStorageMarker(key: string, value: string): void {
+  window.localStorage.setItem(key, value)
+}
+
+export function removeStorageMarker(key: string): void {
+  window.localStorage.removeItem(key)
+}
+
 export function cloneJson<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T
 }

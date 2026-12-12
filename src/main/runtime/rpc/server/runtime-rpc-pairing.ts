@@ -33,7 +33,6 @@ import type { DelegatedPhone } from '../../../../shared/remote-runtime/pairing/d
 import { relayedPhoneRoster } from './relayed-device-roster'
 import { allocateTerminalSubscriptionStreamId } from '../methods/terminal/terminal-subscription-stream-id'
 import { isStructuredNativeChatDefaultFor } from '../methods/structured-sessions/structured-agent-session-policy'
-import { browserMobilePairingRequest } from './runtime-rpc-browser-mobile-pairing'
 import {
   createWebClientUrl,
   DEVICE_REGISTRY_UNAVAILABLE_GUIDANCE,
@@ -51,13 +50,7 @@ export class RuntimeRpcPairing extends RuntimeRpcNetworkExposure {
     method: string,
     params: unknown
   ): Promise<unknown> {
-    return browserMobilePairingRequest(
-      this,
-      this.browserMobilePairingAddress,
-      method,
-      params,
-      this.nativeMobilePairingFile
-    )
+    return this.browserMobilePairingRequestFor(this, method, params)
   }
 
   getDeviceRegistry(): DeviceRegistry | null {

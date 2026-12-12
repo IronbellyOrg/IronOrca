@@ -3445,9 +3445,6 @@
             "creation": {
               "f3785eddc2": "New Browser Tab"
             }
-          },
-          "availability": {
-            "desktopOnly": "Only in the desktop app."
           }
         }
       },
@@ -10724,8 +10721,7 @@
           "legacyEncryption": "Uses older encryption. Update the Orca app on this device.",
           "olderPairingMethod": "Uses an older pairing method. Update the Orca app on this phone.",
           "5f539ff331": "Paired devices",
-          "pending": "Pending — not connected",
-          "revokeNamedDevice": "Revoke {{value0}}"
+          "pending": "Pending — not connected"
         },
         "MobileSettingsPane": {
           "b5a2ed83ff": "App Store",

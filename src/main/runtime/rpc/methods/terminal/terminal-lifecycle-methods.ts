@@ -15,10 +15,7 @@ import {
   resolveRuntimeNavigationTarget
 } from '../../../../../shared/remote-runtime/session-graph/runtime-navigation'
 import { withTerminalCloseAttribution } from '../../terminal/terminal-close-attribution'
-import {
-  isFloatingTerminalSelector,
-  resolveFloatingLaunchCwd
-} from '../../../files/server-browse/runtime-server-environment-commands'
+import { createTerminalInFloatingCwd } from './terminal-create-floating-cwd'
 import {
   AgentTeamsPrepareLaunch,
   AgentTeamsTmuxCompat,
@@ -99,18 +96,11 @@ export const TERMINAL_LIFECYCLE_METHODS = [
         params.worktree,
         params.clientMutationId,
         params.reconcileExisting === true,
-        async (canonicalWorktreeSelector, preAllocatedHandle) => {
-          // Why only the floating sentinel: it has no worktree root to anchor a relative cwd,
-          // and it is the one scope whose launch path is the server's floating directory. Any
-          // other selector keeps its own root; an unreadable/missing dir keeps that default.
-          const floatingCwd = isFloatingTerminalSelector(canonicalWorktreeSelector)
-            ? await resolveFloatingLaunchCwd(params.cwd)
-            : undefined
-          return runtime.createTerminal(canonicalWorktreeSelector, {
+        (canonicalWorktreeSelector, preAllocatedHandle) =>
+          createTerminalInFloatingCwd(runtime, canonicalWorktreeSelector, params.cwd, {
             // A CLI command (typed or an agent's) or a window's create is the user's act.
             wslUserAct: true,
             command: params.command,
-            ...(floatingCwd ? { cwd: floatingCwd } : {}),
             terminalImageViewerSupported: terminalImageViewerSupported(context),
             ...(params.shell ? { shellOverride: params.shell } : {}),
             startupCommandDelivery: params.startupCommandDelivery,
@@ -145,8 +135,7 @@ export const TERMINAL_LIFECYCLE_METHODS = [
             ...(clientKind === 'runtime' ? { reopensPane: true as const } : {}),
             ...(preAllocatedHandle ? { preAllocatedHandle } : {}),
             ...(holder ? { holder } : {})
-          })
-        },
+          }),
         { wslUserAct: true }
       )
       // Switch point. A CLI start is work in the workspace; a window or phone tab is a person opening one.

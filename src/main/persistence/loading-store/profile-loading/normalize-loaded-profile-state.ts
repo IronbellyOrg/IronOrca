@@ -75,6 +75,10 @@ export function normalizeLoadedProfileState(
   if (sharesMove.moved) {
     markNeedsSave()
   }
+  // aidev02: normalizeLoadedGlobalSettings applies the Agent sleep default-on rollout; this saves its marker.
+  if (parsed.settings?.agentHibernationDefaultedOn !== true) {
+    markNeedsSave()
+  }
   const botShares = sharesMove.store
   const allBots = (
     normalizedBots && parsedBotOrder

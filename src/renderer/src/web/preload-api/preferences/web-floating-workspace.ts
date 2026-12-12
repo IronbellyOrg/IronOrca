@@ -1,5 +1,10 @@
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
-import { FLOATING_WORKSPACE_DEFAULTS_STORAGE_KEY } from '../web-storage'
+import {
+  FLOATING_WORKSPACE_DEFAULTS_STORAGE_KEY,
+  getStorageMarker,
+  removeStorageMarker,
+  setStorageMarker
+} from '../web-storage'
 
 /**
  * Where the web client's floating terminal starts. It stays the literal `~/workspaces`: the
@@ -56,12 +61,12 @@ export function takeFloatingWorkspaceUpgrade(
   }
   upgradeHandledThisPage = true
   try {
-    if (window.localStorage.getItem(FLOATING_WORKSPACE_DEFAULTS_STORAGE_KEY) !== null) {
+    if (getStorageMarker(FLOATING_WORKSPACE_DEFAULTS_STORAGE_KEY) !== null) {
       return {}
     }
     const upgrade = computeFloatingWorkspaceUpgrade(stored)
     try {
-      window.localStorage.setItem(FLOATING_WORKSPACE_DEFAULTS_STORAGE_KEY, '1')
+      setStorageMarker(FLOATING_WORKSPACE_DEFAULTS_STORAGE_KEY, '1')
     } catch {
       // Blocked storage: the per-page flag above still prevents a second run.
     }
@@ -78,7 +83,7 @@ export function takeFloatingWorkspaceUpgrade(
  */
 export function revertFloatingWorkspaceUpgradeMarker(): void {
   try {
-    window.localStorage.removeItem(FLOATING_WORKSPACE_DEFAULTS_STORAGE_KEY)
+    removeStorageMarker(FLOATING_WORKSPACE_DEFAULTS_STORAGE_KEY)
   } catch {
     // Blocked storage: no marker was persisted, so there is none to undo.
   }

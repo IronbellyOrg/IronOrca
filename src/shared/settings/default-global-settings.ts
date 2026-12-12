@@ -1,5 +1,6 @@
 import type { GlobalSettings } from './global-settings-types'
 import { DEFAULT_EXPERIMENTAL_SETTINGS } from './default-experimental-settings'
+import { getForkDefaultSettings } from './default-global-settings-fork'
 import type { NotificationSettings } from '../notifications/notification-settings-types'
 import type { VoiceSettings } from '../speech/speech-types'
 import { DEFAULT_TERMINAL_FONT_WEIGHT_BOLD } from '../terminal/appearance/terminal-fonts'
@@ -288,8 +289,6 @@ export function buildDefaultSettings(args: {
     codexTerminalServerIsolation: true,
     codexSharedServerWarning: true,
     tabAutoGenerateTitle: true,
-    // aidev02: session search on for new profiles; a stored object (even off) replaces this whole value on load.
-    aiVaultSearch: { enabled: true, historyDays: 15 },
     confirmClosePinnedTab: true,
     editorPreviewTabsEnabled: true,
     keepComputerAwakeWhileAgentsRun: false,
@@ -310,11 +309,7 @@ export function buildDefaultSettings(args: {
     mobilePairingCustomAddresses: [],
     machineName: '',
     ...DEFAULT_EXPERIMENTAL_SETTINGS,
-    // Why: Agent sleep ships on for new profiles; the marker keeps the one-time conversion of a saved
-    // false (the old default) from running again on a profile that already has the new default.
-    experimentalAgentHibernation: true,
-    agentHibernationDefaultedOn: true,
-    experimentalAgentDashboardPopout: true,
+    ...getForkDefaultSettings(),
     compactWorktreeCards: false,
     // Why: local desktop stays the default until the user picks a saved runtime environment.
     activeRuntimeEnvironmentId: null,

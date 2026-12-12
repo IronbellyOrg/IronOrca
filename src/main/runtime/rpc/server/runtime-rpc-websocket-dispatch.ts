@@ -1,9 +1,5 @@
 import type { WebSocket } from 'ws'
 import {
-  BROWSER_MOBILE_PAIRING_METHODS,
-  browserMobilePairingError
-} from './runtime-rpc-browser-mobile-pairing'
-import {
   botShareCallerScopeOf,
   botSharePrincipalOf,
   callerScopeOf,
@@ -13,7 +9,7 @@ import type { AuthenticatedMobileSocket } from '../mobile/mobile-socket-wiring'
 import type { RpcContext, RpcRequest } from '../core'
 import type { DeviceEntry } from './pairing/device-entry'
 import type { WebSocketTransport } from '../transports/websocket/ws-transport'
-import { RuntimeRpcDeviceDispatch } from './runtime-rpc-device-dispatch'
+import { RuntimeRpcMobilePairingDispatch } from './runtime-rpc-mobile-pairing-dispatch'
 import type { RpcBinarySender } from '../transports/rpc-binary-sender'
 import { readTerminalStreamFrameId } from '../../../../shared/terminal/stream/terminal-stream-protocol'
 import { MOBILE_RPC_METHOD_ALLOWLIST } from './runtime-rpc-mobile-method-allowlist'
@@ -30,15 +26,7 @@ import {
   routePeerViewRequest
 } from '../../../bots/team-share/teammate-peer-view-request'
 
-export class RuntimeRpcWebSocketDispatch extends RuntimeRpcDeviceDispatch {
-  // The pairing subclass supplies credential operations; dispatch alone fails closed.
-  protected async handleBrowserMobilePairingRequest(
-    _method: string,
-    _params: unknown
-  ): Promise<unknown> {
-    throw new Error('mobile_pairing_unavailable')
-  }
-
+export class RuntimeRpcWebSocketDispatch extends RuntimeRpcMobilePairingDispatch {
   // Relay only to configured execution hosts; unreachable targets fail, never run locally. Return null after relay/reply.
   private relayMobileRequest(
     request: RpcRequest,
@@ -293,31 +281,8 @@ export class RuntimeRpcWebSocketDispatch extends RuntimeRpcDeviceDispatch {
       return
     }
 
-    if (BROWSER_MOBILE_PAIRING_METHODS.has(request.method)) {
-      // A request-body token alone is not sufficient for credential management: the socket itself
-      // must have proved the runtime identity (bound token, or an upstream keyed E2EE session).
-      if (device.scope !== 'runtime' || (!authenticatedDeviceToken && !authenticatedSocket)) {
-        reply(
-          JSON.stringify(
-            this.buildError(request.id, 'forbidden', 'Runtime authentication required.')
-          )
-        )
-        return
-      }
-      try {
-        const result = await this.handleBrowserMobilePairingRequest(request.method, request.params)
-        reply(
-          JSON.stringify({
-            id: request.id,
-            ok: true,
-            result,
-            _meta: { runtimeId: this.runtime.getRuntimeId() }
-          })
-        )
-      } catch (error) {
-        const safe = browserMobilePairingError(error)
-        reply(JSON.stringify(this.buildError(request.id, safe.code, safe.message)))
-      }
+    const channelProven = authenticatedSocket ?? authenticatedDeviceToken
+    if (await this.browserMobilePairing(request, device, reply, channelProven)) {
       return
     }
 
