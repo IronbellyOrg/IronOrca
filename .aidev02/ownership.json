@@ -2289,6 +2289,11 @@
       "old_path": "src/renderer/src/components/TerminalSurface.tsx",
       "reason": "Moved: the port holds this file at src/renderer/src/components/terminal/workbench/TerminalSurface.tsx (the only file of that name in the port); the text comparison of stage (c) finds the fork's added lines there.",
       "replacement": "src/renderer/src/components/terminal/workbench/TerminalSurface.tsx"
+    },
+    {
+      "old_path": "src/shared/wsl-move/wsl-move-storage-dispositions.ts",
+      "reason": "The fork added one row to this table, for web-floating-workspace.ts, and the file went over the 300-line limit with it. The row is dropped on purpose: web-floating-workspace.ts now reads and writes its marker through web-storage.ts, which the table already lists, so this file is upstream's again (hosted run 48914856610, oxlint max-lines).",
+      "replacement": "src/renderer/src/web/preload-api/web-storage.ts"
     }
   ],
   "rows": [
