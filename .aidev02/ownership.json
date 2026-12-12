@@ -23,7 +23,6 @@
         "src/main/persistence/applying-settings/default-on-migration-guards.ts",
         "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts",
         "src/main/persistence/loading-store/profile-loading/normalize-loaded-global-settings.ts",
-        "src/main/persistence/loading-store/profile-loading/prepare-loaded-profile-settings.ts",
         "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-pane-eligibility.ts",
         "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-planner-coordinator.test.ts",
         "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-planner.ts",
@@ -35,7 +34,10 @@
         "src/shared/settings/agent-hibernation-settings.ts",
         "src/shared/settings/default-global-settings.ts",
         "src/shared/settings/global-settings-types.ts",
-        "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-coordinator.aidev02.test.ts"
+        "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-coordinator.aidev02.test.ts",
+        "src/main/persistence/loading-store/profile-loading/normalize-loaded-profile-state.ts",
+        "src/shared/settings/global-settings-fork-fields.ts",
+        "src/shared/settings/default-global-settings-fork.ts"
       ],
       "id": "agent-sleep",
       "known_conflicts": [
@@ -229,7 +231,6 @@
         "src/shared/rpc-contract/filesystem/files-params.ts",
         "src/shared/rpc-contract/rpc-params-catalog.generated.ts",
         "src/shared/agent-launch/catalog/tui-agent-selection.ts",
-        "src/shared/wsl-move/wsl-move-storage-dispositions.ts",
         "tests/layout-owner-e2e/helpers/terminal-restart-persistence.ts",
         "src/main/runtime/files/chat-scratch-file-root.aidev02.test.ts",
         "src/main/runtime/terminal/launch/terminal-create-floating-cwd.aidev02.test.ts",
@@ -245,7 +246,14 @@
         "src/shared/orca-profiles/constants.aidev02-defaults.test.ts",
         "src/main/runtime/files/floating-notes-file-root.test.ts",
         "src/renderer/src/components/sidebar/project-admission/dialog/useAddRepoCloneFlow.runtime-prefill.test.ts",
-        "src/renderer/src/components/terminal-pane/pty-connection/pane-connection-context.test.ts"
+        "src/renderer/src/components/terminal-pane/pty-connection/pane-connection-context.test.ts",
+        "src/shared/settings/default-global-settings-fork.ts",
+        "src/main/runtime/rpc/methods/terminal/terminal-create-floating-cwd.ts",
+        "src/renderer/src/i18n/locales/de.json",
+        "src/renderer/src/i18n/locales/pt.json",
+        "src/renderer/src/i18n/locales/ru.json",
+        "src/renderer/src/i18n/locales/tr.json",
+        "src/renderer/src/i18n/locales/zh-Hant.json"
       ],
       "id": "defaults-and-floating-workspace",
       "known_conflicts": [],
@@ -819,7 +827,6 @@
         "src/main/runtime/rpc/server/runtime-rpc-browser-mobile-pairing.ts",
         "src/main/runtime/rpc/server/runtime-rpc-pairing-types.ts",
         "src/main/runtime/rpc/server/runtime-rpc-pairing.ts",
-        "src/main/runtime/rpc/server/runtime-rpc-state.ts",
         "src/main/runtime/rpc/server/runtime-rpc-websocket-dispatch.ts",
         "src/main/startup/runtime-startup/main-process-runtime-launch.ts",
         "src/preload/api/mobile/mobile-api.ts",
@@ -837,7 +844,8 @@
         "src/renderer/src/components/settings/mobile/MobilePane.tsx",
         "src/renderer/src/web/preload-api/host-capabilities/web-mobile-api.test.ts",
         "src/renderer/src/web/preload-api/host-capabilities/web-mobile-api.ts",
-        "src/renderer/src/components/settings/mobile/pairing/MobilePairedDevicesSection.aidev02.test.tsx"
+        "src/renderer/src/components/settings/mobile/pairing/MobilePairedDevicesSection.aidev02.test.tsx",
+        "src/main/runtime/rpc/server/runtime-rpc-mobile-pairing-dispatch.ts"
       ],
       "id": "mobile-pairing",
       "known_conflicts": [],
@@ -938,7 +946,8 @@
         "src/main/persistence/applying-settings/persistence-ai-vault-search-default.test.ts",
         "src/shared/settings/default-global-settings.ts",
         "src/shared/settings/global-settings-types.ts",
-        "src/shared/ai-vault/search/ai-vault-search-settings.aidev02.test.ts"
+        "src/shared/ai-vault/search/ai-vault-search-settings.aidev02.test.ts",
+        "src/shared/settings/default-global-settings-fork.ts"
       ],
       "id": "session-search",
       "known_conflicts": [],
@@ -2297,10 +2306,6 @@
     },
     {
       "behavior": "agent-sleep",
-      "path": "src/main/persistence/loading-store/profile-loading/prepare-loaded-profile-settings.ts"
-    },
-    {
-      "behavior": "agent-sleep",
       "path": "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-pane-eligibility.ts"
     },
     {
@@ -2649,10 +2654,6 @@
     },
     {
       "behavior": "defaults-and-floating-workspace",
-      "path": "src/shared/wsl-move/wsl-move-storage-dispositions.ts"
-    },
-    {
-      "behavior": "defaults-and-floating-workspace",
       "path": "tests/layout-owner-e2e/helpers/terminal-restart-persistence.ts"
     },
     {
@@ -2714,10 +2715,6 @@
     {
       "behavior": "mobile-pairing",
       "path": "src/main/runtime/rpc/server/runtime-rpc-pairing.ts"
-    },
-    {
-      "behavior": "mobile-pairing",
-      "path": "src/main/runtime/rpc/server/runtime-rpc-state.ts"
     },
     {
       "behavior": "mobile-pairing",
@@ -2902,6 +2899,54 @@
     {
       "behavior": "session-search",
       "path": "src/shared/ai-vault/search/ai-vault-search-settings.aidev02.test.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/main/persistence/loading-store/profile-loading/normalize-loaded-profile-state.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/shared/settings/global-settings-fork-fields.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/shared/settings/default-global-settings-fork.ts"
+    },
+    {
+      "behavior": "session-search",
+      "path": "src/shared/settings/default-global-settings-fork.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/shared/settings/default-global-settings-fork.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/main/runtime/rpc/methods/terminal/terminal-create-floating-cwd.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/i18n/locales/de.json"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/i18n/locales/pt.json"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/i18n/locales/ru.json"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/i18n/locales/tr.json"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/i18n/locales/zh-Hant.json"
+    },
+    {
+      "behavior": "mobile-pairing",
+      "path": "src/main/runtime/rpc/server/runtime-rpc-mobile-pairing-dispatch.ts"
     }
   ],
   "schema": "aidev02.ownership.v1",
@@ -2924,8 +2969,10 @@
       "54ad7eaff1fbcb3083a15c6538e650fdbecab1a4",
       "a093504abaf4525bdec95f222bb729ac88f0d0f2",
       "844fc05cec4dc8c09adea5a2b370956ed5f31d3f",
-      "652f63fc09369c3df2d7f46dedddd6b0d46630db"
+      "652f63fc09369c3df2d7f46dedddd6b0d46630db",
+      "0a53df5444be3de3fa064aee041d594d278870c6",
+      "1e84b054b2987b5314e769f31e18cbcfa792500d"
     ],
-    "reason": "Typecheck repairs for the casts of the added tests and for the floating note root fallback: they change test files and one fallback that other behaviors own, and no behavior of its own; fork infrastructure (commits 8f73393f, 32b43e22, d803a768 and d9ffa683): IronOrca issue 2 fork-boundary guard and secret scan, and IronOrca issue 21 fork guard upstream update mode, no application code; upstream release-snapshot commits of v1.4.245 (1c6ac8c3, 4d5547e2 and 95072070): v1.4.245 is not an ancestor of v1.4.295, so these three upstream commits stay in the range of the manifest check although they are upstream code and no fork change; the one-line import repair of the fork guard test config/scripts/ironorca-upstream-proof.test.mjs after upstream moved its module (commit 508462f3, approved by the coordinator orca-updates, 10 Dec 9:45 PM Central); hosted-run fix-ups of the fork tests found by the proof run (commit 1087002b: a mock type in the revoke-label test); the one-line seed of the empty disabled-agent list in upstream tab-bar-create-menu-lazy.test.tsx (commit a093504a): our default disables aug, and a changed disabled list makes the store drop the agent detection that the test seeds in the same write, so the menu opened without agent rows (decision of the coordinator, 11 Dec 2026, option 2), and the removal of the throwaway diagnostic test that found it (commit 844fc05c); the lint ratchet baselines of the fork files found by the hosted proof run (focus-read rows 6 and 15, one whole-workspace-walk row, nine path-literal lines for the nested-worker-depth paths named in the proof workflow, signed off by the coordinator orca-updates, 11 Dec 2026) (commit 652f63fc)"
+    "reason": "Typecheck repairs for the casts of the added tests and for the floating note root fallback: they change test files and one fallback that other behaviors own, and no behavior of its own; fork infrastructure (commits 8f73393f, 32b43e22, d803a768 and d9ffa683): IronOrca issue 2 fork-boundary guard and secret scan, and IronOrca issue 21 fork guard upstream update mode, no application code; upstream release-snapshot commits of v1.4.245 (1c6ac8c3, 4d5547e2 and 95072070): v1.4.245 is not an ancestor of v1.4.295, so these three upstream commits stay in the range of the manifest check although they are upstream code and no fork change; the one-line import repair of the fork guard test config/scripts/ironorca-upstream-proof.test.mjs after upstream moved its module (commit 508462f3, approved by the coordinator orca-updates, 10 Dec 9:45 PM Central); hosted-run fix-ups of the fork tests found by the proof run (commit 1087002b: a mock type in the revoke-label test); the one-line seed of the empty disabled-agent list in upstream tab-bar-create-menu-lazy.test.tsx (commit a093504a): our default disables aug, and a changed disabled list makes the store drop the agent detection that the test seeds in the same write, so the menu opened without agent rows (decision of the coordinator, 11 Dec 2026, option 2), and the removal of the throwaway diagnostic test that found it (commit 844fc05c); the lint ratchet baselines of the fork files found by the hosted proof run (focus-read rows 6 and 15, one whole-workspace-walk row, nine path-literal lines for the nested-worker-depth paths named in the proof workflow, signed off by the coordinator orca-updates, 11 Dec 2026) (commit 652f63fc); the split of eight upstream files that the fork had pushed over the 300-line limit, with the two catalog keys that nothing references any more (commit 0a53df54), and the SAFETY comments on three fork test assertions (commit 1e84b054)"
   }
 }
