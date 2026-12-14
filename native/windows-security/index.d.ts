@@ -48,6 +48,17 @@ export declare function readFileWithDacl(
 /** Missing returns null; native read failures carry syscall='CredReadW' and numeric win32Code. */
 export declare function readGenericCredential(target: string): Uint8Array | null
 export declare function writeGenericCredential(target: string, user: string, data: Uint8Array): void
+/**
+ * Reads and compares the stored blob against `expected` (null requires absence) immediately before
+ * `CredWriteW` in one synchronous native call; returns whether it wrote. Win32 Credential Manager
+ * has no cross-process atomic CAS, so this narrows the window rather than eliminating it entirely.
+ */
+export declare function compareAndWriteGenericCredential(
+  target: string,
+  user: string,
+  data: Uint8Array,
+  expected: Uint8Array | null
+): boolean
 
 /**
  * Adds an allow rule for `sid` to the existing DACL, keeping its protection state; Windows orders
@@ -74,12 +85,19 @@ export type StdHandleInheritanceFailure = { stream: 'stdin' | 'stdout' | 'stderr
  */
 export declare function clearStdHandleInheritance(): StdHandleInheritanceFailure[]
 
-/** `exitWatchError` is the Win32 code when the exit can't be observed; the child still runs. */
-export type IsolatedSpawnResult = { pid: number; exitWatchError: number | null }
+/**
+ * `exitWatchError` is the Win32 code when the exit can't be observed; the child still runs.
+ * `breakawayDenied`: a job this process is in forbids breakaway, so the child stays in it.
+ */
+export type IsolatedSpawnResult = {
+  pid: number
+  exitWatchError: number | null
+  breakawayDenied: boolean
+}
 
 /**
- * Starts `file` detached and hidden, inheriting only a NUL handle for its stdio, so none of this
- * process's other inheritable handles reach it. `commandLine` is the full, already quoted line
+ * Starts `file` detached, hidden and outside this process's jobs where they allow it, inheriting
+ * only a NUL handle for its stdio, so none of this process's other inheritable handles reach it. `commandLine` is the full, already quoted line
  * (argv[0] included); an empty `cwd` keeps ours; `environmentBlock` is `K=V\0…\0\0`. `onExit` gets the exit code and never
  * keeps the event loop alive. Throws an Error naming the failed Win32 call.
  */
@@ -91,5 +109,22 @@ export declare function spawnDetachedIsolated(
   onExit: (code: number) => void
 ): IsolatedSpawnResult
 
+/** `error` names the failed Win32 call when the owning process or its token can't be read. */
+export type TcpClientOwner = { pid: number; sid: string } | { pid: number; error: string }
+
+/**
+ * Owner of the live IPv4 connection from `client` to `server`, read from the connecting side's
+ * row, or null when none is listed. Rejects when the connection table can't be read.
+ */
+export declare function tcpClientOwnerAsync(
+  clientHost: string,
+  clientPort: number,
+  serverHost: string,
+  serverPort: number
+): Promise<TcpClientOwner | null>
+
 /** Whether the resolved binary exports `name`; loads it, but calls nothing else. */
 export declare function hasNativeExport(name: string): boolean
+
+/** True on builds whose isolated spawn requests job breakaway; older binaries lack the export. */
+export declare function isolatedSpawnBreaksAwayFromJob(): boolean

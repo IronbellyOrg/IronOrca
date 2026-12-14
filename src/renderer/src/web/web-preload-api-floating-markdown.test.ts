@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   installBrowserGlobals,
   writeStoredRuntimeEnvironment
-} from './web-preload-api-test-harness'
+} from './testing/web-preload-api-test-harness'
 
 const SERVER_NOTES_DIR = '/srv/user-data/floating-workspace'
 
@@ -16,7 +16,7 @@ vi.mock('sonner', () => ({ toast: { error: vi.fn() } }))
 
 // A fake runtime that answers files.floatingMarkdownDirectory the way the server method does
 // (the path ensureDefaultFloatingWorkspacePath returns). Only the RPC client is replaced.
-vi.mock('../runtime/runtime-rpc-client', async (importOriginal) => ({
+vi.mock('../runtime/rpc/calls/runtime-rpc-call', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   callRuntimeRpc: vi.fn(async (target: unknown, method: string) => {
     hoisted.calls.push({ target, method })

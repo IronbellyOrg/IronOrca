@@ -4,10 +4,10 @@ import { render, cleanup } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useAppStore } from '@/store'
 import type { AppState } from '@/store/types'
-import type * as RuntimeFileMutationRpc from '@/runtime/runtime-file-mutation-rpc'
-import { setWebFloatingRuntimeOwnerResolver } from '@/lib/terminal-worktree-route'
-import { requestEditorFileSave } from '@/components/editor/editor-autosave'
-import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../shared/constants'
+import type * as RuntimeFileMutationRpc from '@/runtime/files/mutations/runtime-file-mutation-rpc'
+import { setWebFloatingRuntimeOwnerResolver } from '@/lib/workspace/ownership/terminal-worktree-route'
+import { requestEditorFileSave } from '@/components/editor/autosave/editor-autosave'
+import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../shared/workspace/identity/floating-workspace-id'
 import { AppBackgroundServices } from './AppBackgroundServices'
 
 const NOTES = '/home/coder/.config/orca/floating-workspace'
@@ -17,7 +17,7 @@ const calls = vi.hoisted(() => {
 })
 
 // Only the wire is replaced: the background services, save controller, save queue and file client are real.
-vi.mock('@/runtime/runtime-file-mutation-rpc', async (importOriginal) => ({
+vi.mock('@/runtime/files/mutations/runtime-file-mutation-rpc', async (importOriginal) => ({
   ...(await importOriginal<typeof RuntimeFileMutationRpc>()),
   // Why: an editor save is a guarded write upstream; a current host advertises the capability.
   callRuntimeFileMutationWithCapabilities: vi.fn(
@@ -37,6 +37,55 @@ vi.mock('@/runtime/runtime-file-mutation-rpc', async (importOriginal) => ({
   callRuntimeFileMutation: vi.fn(async (_target: unknown, method: string, params: unknown) => {
     calls.writes.push({ method, params })
   })
+}))
+
+// Only the save controller (EditorAutosaveController) is real. The other children of the root each need their own host API and
+// store state and none of them takes part in a save, so each renders nothing here.
+const renderNothing = vi.hoisted(() => () => null)
+vi.mock('../lib/agent-session/hibernation/AgentHibernationGate', () => ({
+  AgentHibernationGate: renderNothing
+}))
+vi.mock('../lib/agent-session/history/title-sync/AiVaultTabTitleSyncGate', () => ({
+  AiVaultTabTitleSyncGate: renderNothing
+}))
+vi.mock('../lib/agent-session/history/session-names/TerminalSessionNameSyncGate', () => ({
+  TerminalSessionNameSyncGate: renderNothing
+}))
+vi.mock('../components/ports/WorkspacePortScanner', () => ({ WorkspacePortScanner: renderNothing }))
+vi.mock('../components/sidebar/worktree-list/listing/SavedHostScopeWidenGate', () => ({
+  SavedHostScopeWidenGate: renderNothing
+}))
+vi.mock('../hooks/MacosTccPromptNoticeHost', () => ({ MacosTccPromptNoticeHost: renderNothing }))
+vi.mock(
+  '../components/browser-pane/remote-host-control/RemoteHostBrowserControlNoticeHost',
+  () => ({
+    RemoteHostBrowserControlNoticeHost: renderNothing
+  })
+)
+vi.mock('./ActiveWorkspaceSyncGate', () => ({ ActiveWorkspaceSyncGate: renderNothing }))
+vi.mock(
+  '../components/native-chat/session/attention/StructuredAgentSessionAttentionBridge',
+  () => ({
+    StructuredAgentSessionAttentionBridge: renderNothing
+  })
+)
+vi.mock('../components/native-chat/session/status/StructuredAgentSessionStatusBridge', () => ({
+  StructuredAgentSessionStatusBridge: renderNothing
+}))
+vi.mock(
+  '../components/native-chat/media/visuals/NativeChatVisualGuestThemePublisher',
+  async (importOriginal) => ({
+    ...(await importOriginal<Record<string, unknown>>()),
+    NativeChatVisualGuestThemePublisher: renderNothing
+  })
+)
+vi.mock('../components/mobile/paired-mobile-devices', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  usePairedMobileDevices: () => ({ hasPairedDevice: false })
+}))
+vi.mock('../components/bots/use-bot-slack-icons', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  useBotSlackIcons: () => undefined
 }))
 
 function seedNoProjectOpen(): string {
@@ -73,7 +122,7 @@ describe('editor save with no project open (#325)', () => {
   beforeEach(() => {
     calls.writes.length = 0
     setWebFloatingRuntimeOwnerResolver(() => 'web-env')
-    // The background services' own subscriptions; none of them takes part in the save.
+    // The host API the root and the store read while mounting; nothing in it takes part in the save.
     vi.stubGlobal('api', { fs: { onFsChanged: () => () => {} }, gh: {} })
   })
 

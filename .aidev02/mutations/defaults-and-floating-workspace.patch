@@ -1,0 +1,12 @@
+diff --git a/src/renderer/src/components/sidebar/project-admission/create/create-project-defaults.ts b/src/renderer/src/components/sidebar/project-admission/create/create-project-defaults.ts
+--- a/src/renderer/src/components/sidebar/project-admission/create/create-project-defaults.ts
++++ b/src/renderer/src/components/sidebar/project-admission/create/create-project-defaults.ts
+@@ -40,7 +40,7 @@
+   if (!trimmedHomeDir) {
+     return ''
+   }
+-  return joinCreateProjectPath(trimmedHomeDir, 'workspaces')
++  return joinCreateProjectPath(joinCreateProjectPath(trimmedHomeDir, 'orca'), 'projects')
+ }
+ 
+ export function getCreateProjectDefaultParentAutoFill({

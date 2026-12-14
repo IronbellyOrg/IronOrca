@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { translate } from '@/i18n/i18n'
+import { useTranslate } from '@/i18n/use-translate'
 import { AddressPicker, type AddressOption } from '../network/AddressPicker'
 import { parseManualNetworkAddress } from '../../../../shared/network/manual-address'
-import type { MobileApi } from '../../../../preload/api/mobile-api'
-import type { MobileNetworkInterface } from '../settings/mobile-network-interface-selection'
+import type { MobileApi } from '../../../../preload/api/mobile/mobile-api'
+import type { PairingNetworkInterface } from '../../../../shared/remote-runtime/pairing/pairing-address-auto-selection'
 
 function formatCustomAddressLabel(address: string): string {
   return translate(
@@ -14,7 +15,7 @@ function formatCustomAddressLabel(address: string): string {
 }
 
 export type NetworkInterfacePickerProps = {
-  networkInterfaces: readonly MobileNetworkInterface[]
+  networkInterfaces: readonly PairingNetworkInterface[]
   customAddresses: readonly string[]
   selectedAddress: string | undefined
   selectedAddressIsCustom: boolean
@@ -40,6 +41,7 @@ export function NetworkInterfacePicker({
   className,
   id
 }: NetworkInterfacePickerProps): React.JSX.Element {
+  const t = useTranslate()
   const [configuredEndpoints, setConfiguredEndpoints] = useState<
     Awaited<ReturnType<NonNullable<MobileApi['listPairingEndpoints']>>>['endpoints']
   >([])
@@ -91,11 +93,11 @@ export function NetworkInterfacePicker({
   // Bridge-only hosts have selectable options but no default address; do not label that list empty.
   const placeholder =
     options.length > 0 || customOptions.length > 0
-      ? translate(
+      ? t(
           'auto.components.mobile.NetworkInterfacePicker.no-address-selected',
           'No address selected'
         )
-      : translate(
+      : t(
           'auto.components.settings.MobileNetworkInterfaceSection.b2c384cfd6',
           'No interfaces found'
         )
@@ -105,11 +107,11 @@ export function NetworkInterfacePicker({
       {listPairingEndpoints && (
         <p role="status">
           {endpointError
-            ? translate(
+            ? t(
                 'auto.components.mobile.NetworkInterfacePicker.configured-route-unavailable',
                 'Configured route unavailable. Check native ingress and reopen pairing; browser access is unchanged.'
               )
-            : translate(
+            : t(
                 'auto.components.mobile.NetworkInterfacePicker.configured-route',
                 'Use the configured route. This is not NIC discovery or proof of phone connectivity. Tailnet access follows tailnet policy, not Coder login. Pending codes have no automatic expiry; replace or revoke unused codes.'
               )}
@@ -128,23 +130,21 @@ export function NetworkInterfacePicker({
         className={className}
         id={id}
         formatCustomLabel={formatCustomAddressLabel}
-        customSectionLabel={translate(
+        customSectionLabel={t(
           'auto.components.mobile.NetworkInterfacePicker.custom-section',
           'Custom'
         )}
         removeCustomLabel={(address) =>
-          translate(
-            'auto.components.mobile.NetworkInterfacePicker.remove-custom',
-            'Remove {{address}}',
-            { address }
-          )
+          t('auto.components.mobile.NetworkInterfacePicker.remove-custom', 'Remove {{address}}', {
+            address
+          })
         }
-        addCustomLabel={translate(
+        addCustomLabel={t(
           'auto.components.mobile.NetworkInterfacePicker.add-custom',
           'Add custom address…'
         )}
         placeholder={placeholder}
-        triggerAriaLabel={translate(
+        triggerAriaLabel={t(
           'auto.components.mobile.NetworkInterfacePicker.trigger-label',
           'Network address to advertise'
         )}
@@ -157,34 +157,28 @@ export function NetworkInterfacePicker({
           return parsed.ok ? { ok: true, value: parsed.address } : { ok: false }
         }}
         customDialogCopy={{
-          title: translate(
+          title: t(
             'auto.components.mobile.CustomNetworkAddressDialog.title',
             'Custom network address'
           ),
-          description: translate(
+          description: t(
             'auto.components.mobile.CustomNetworkAddressDialog.description',
             'Advertise an address your phone can reach — for example a Tailscale hostname, IP address, or reverse-proxy URL.'
           ),
-          inputLabel: translate(
-            'auto.components.mobile.CustomNetworkAddressDialog.label',
-            'Address'
-          ),
-          placeholder: translate(
+          inputLabel: t('auto.components.mobile.CustomNetworkAddressDialog.label', 'Address'),
+          placeholder: t(
             'auto.components.mobile.CustomNetworkAddressDialog.placeholder',
             'home.example.com:8443 or https://example.com/orca'
           ),
-          hint: translate(
+          hint: t(
             'auto.components.mobile.CustomNetworkAddressDialog.hint',
             'Enter an IPv4/IPv6 address, hostname, or full HTTP(S)/WebSocket URL. Ports are optional.'
           ),
-          cancel: translate('auto.components.mobile.CustomNetworkAddressDialog.cancel', 'Cancel'),
-          confirm: translate(
-            'auto.components.mobile.CustomNetworkAddressDialog.use',
-            'Use address'
-          ),
+          cancel: t('auto.components.mobile.CustomNetworkAddressDialog.cancel', 'Cancel'),
+          confirm: t('auto.components.mobile.CustomNetworkAddressDialog.use', 'Use address'),
           confirmationError: listPairingEndpoints
             ? 'Pairing unavailable. Use the configured route in LAN mode; reconnect if runtime access has expired.'
-            : translate(
+            : t(
                 'auto.components.mobile.CustomNetworkAddressDialog.confirmationError',
                 'This address could not produce a scannable pairing code. Check the address and try again.'
               )

@@ -1,0 +1,10 @@
+diff --git a/src/main/startup/serve-launch/serve-pinned-bind-host.ts b/src/main/startup/serve-launch/serve-pinned-bind-host.ts
+--- a/src/main/startup/serve-launch/serve-pinned-bind-host.ts
++++ b/src/main/startup/serve-launch/serve-pinned-bind-host.ts
+@@ -10,5 +10,5 @@
+   if (input.orcadSidecar) {
+     return WS_BIND_HOST_LOOPBACK
+   }
+-  return input.serveOptions?.bind
++  return undefined
+ }

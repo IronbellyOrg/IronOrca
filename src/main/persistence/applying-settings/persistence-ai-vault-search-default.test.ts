@@ -9,8 +9,8 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { rmSync, mkdtempSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { getDefaultPersistedState } from '../../../shared/constants'
-import { resolveAiVaultSearchSettings } from '../../../shared/ai-vault-search-settings'
+import { getDefaultPersistedState } from '../../../shared/orca-profiles/constants'
+import { resolveAiVaultSearchSettings } from '../../../shared/ai-vault/search/ai-vault-search-settings'
 
 vi.mock('electron', () => ({
   app: {
