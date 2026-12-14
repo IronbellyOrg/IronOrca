@@ -235,7 +235,7 @@ rows:
   - path: .github/workflows/bot-app-catalog-smoke.yml
     decision: KEEP
     qualifier: INERT
-    reason: '1 guard line at :18 (github.repository == ''stablyai/orca''); its only job skips in IronOrca. Triggers: workflow_dispatch, schedule.'
+    reason: "1 guard line at :18 (github.repository == 'stablyai/orca'); its only job skips in IronOrca. Triggers: workflow_dispatch, schedule."
   - path: .github/workflows/ci-branch-cache-sweep.yml
     decision: ADAPT
     qualifier: conditional on the pool exception
@@ -256,7 +256,7 @@ rows:
   - path: .github/workflows/ci-closed-pr-caches.yml
     decision: KEEP
     qualifier: hosted-only
-    reason: 'Trigger is pull_request_target, which the fork guard rules treat as untrusted, and it runs trusted code for fork pull requests; stays hosted. No inherited edit: upstream''s blob is taken as it is; the two cache-cleanup lines the fork added are not carried (owner decision of 10 Dec 2026) and come back later in their own pull request.'
+    reason: "Trigger is pull_request_target, which the fork guard rules treat as untrusted, and it runs trusted code for fork pull requests; stays hosted. No inherited edit: upstream's blob is taken as it is; the two cache-cleanup lines the fork added are not carried (owner decision of 10 Dec 2026) and come back later in their own pull request."
   - path: .github/workflows/ci-runner-demand.yml
     decision: ADAPT
     qualifier: conditional on the pool exception
