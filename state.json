@@ -1,1 +1,17 @@
-{"observations":[],"revision":0,"schema":"orca-sync.ledger.v1","schema_version":1,"targets":[]}
+{
+  "observations": [],
+  "revision": 1,
+  "schema": "orca-sync.ledger.v1",
+  "schema_version": 1,
+  "targets": [
+    {
+      "base_commit": "1c6ac8c3c4d2c3dec2cb5966d225ca2a0e0471d3",
+      "proposal_id": "v1.4.296-04199b8e70d8-1c6ac8c3c4d2",
+      "resolver_attempts": 0,
+      "resolver_reserved_seconds": 0,
+      "tag_object": "645cfe7538c9fd6b3439a743fe792f6f452ff62a",
+      "tag_ref": "v1.4.296",
+      "target_commit": "04199b8e70d892a770493eef5b8f66d05bfaa590"
+    }
+  ]
+}
