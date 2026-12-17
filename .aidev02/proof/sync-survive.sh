@@ -18,12 +18,12 @@ die() { echo "sync-survive: $*" >&2; exit 1; }
 
 # said LABEL FILE: what a failing command printed (its last 20 lines, each cut at 300 characters) goes to stderr as
 # "sync-survive: <LABEL> said: <line>", a fixed prefix so that a line can never be read as a workflow command. Nothing is printed for an empty file.
-# A credential in a url (user:password@ and a query value of a token, key, secret, password, auth or signature name, percent-encoded names included) is
-# masked BEFORE the cut, so that no cut can leave a piece of it (a best effort by name, not a guarantee for every secret). Only the output of a command that failed is said, never a passing one, and never text of a pull request or an issue.
+# A credential in a url (user:password@, and everything after the ? or # of a url: the query and the fragment, whatever the names, encoded or not) is
+# masked BEFORE the cut, so that no cut can leave a piece of it; a ? outside a url (a?.b) is left alone. Only the output of a command that failed is said, never a passing one, and never text of a pull request or an issue.
 said() {
   [ -s "${2:-}" ] || return 0
   tail -n 20 "$2" | sed -E -e 's#(://)[^/@[:space:]]*@#\1***@#g' \
-    -e 's#([?&;][A-Za-z0-9_.%-]*(token|key|secret|password|passwd|auth|signature|sig)[A-Za-z0-9_.%-]*=)[^&[:space:]]*#\1***#Ig' | cut -c1-300 | while IFS= read -r l; do
+    -e 's#(://[^[:space:]?\#]*[?\#])[^[:space:]]*#\1***#g' | cut -c1-300 | while IFS= read -r l; do
     printf 'sync-survive: %s said: %s\n' "${1//[$'\n\r']/ }" "$l" >&2
   done
 }
