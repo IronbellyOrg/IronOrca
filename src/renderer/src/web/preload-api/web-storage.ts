@@ -10,8 +10,14 @@ export const GITHUB_CACHE_STORAGE_KEY = 'orca.web.githubCache.v1'
 
 export const KEYBINDINGS_STORAGE_KEY = 'orca.web.keybindings.v1'
 
+<<<<<<< HEAD
 // Presence marks that the one-time floating-workspace defaults upgrade already ran in this browser.
 export const FLOATING_WORKSPACE_DEFAULTS_STORAGE_KEY = 'orca.web.floatingWorkspaceDefaults.v1'
+=======
+export const SEARCH_DEFAULTS_STORAGE_KEY = 'orca.web.searchKeybindingSeed.v1'
+
+export const NON_MAC_SEARCH_DEFAULTS_STORAGE_KEY = 'orca.web.nonMacSearchKeybindingSeed.v1'
+>>>>>>> 04199b8e70d892a770493eef5b8f66d05bfaa590
 
 export function getBrowserPlatform(): NodeJS.Platform {
   if (navigator.userAgent.includes('Windows')) {
