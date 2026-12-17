@@ -16,6 +16,18 @@ set -o pipefail
 
 die() { echo "sync-survive: $*" >&2; exit 1; }
 
+# said LABEL FILE: what a failing command printed (its last 20 lines, each cut at 300 characters) goes to stderr as
+# "sync-survive: <LABEL> said: <line>", a fixed prefix so that a line can never be read as a workflow command. Nothing is printed for an empty file.
+# A credential in a url (user:password@, and everything after the ? or # of a url: the query and the fragment, whatever the names, encoded or not) is
+# masked BEFORE the cut, so that no cut can leave a piece of it; a ? outside a url (a?.b) is left alone. Only the output of a command that failed is said, never a passing one, and never text of a pull request or an issue.
+said() {
+  [ -s "${2:-}" ] || return 0
+  tail -n 20 "$2" | sed -E -e 's#(://)[^/@[:space:]]*@#\1***@#g' \
+    -e 's#(://[^[:space:]?\#]*[?\#])[^[:space:]]*#\1***#g' | cut -c1-300 | while IFS= read -r l; do
+    printf 'sync-survive: %s said: %s\n' "${1//[$'\n\r']/ }" "$l" >&2
+  done
+}
+
 id='' cand=. mdir=.aidev02
 while [ $# -gt 0 ]; do
   case $1 in
@@ -51,12 +63,13 @@ for k in compile typecheck test_json; do
   [ -n "$(script_body "$name")" ] || die "package.json has no script $name (commands.$k)"
 done
 
-# run_script <script name> [args...]: the package.json script body in the checkout; returns its exit status.
+# run_script <script name> [args...]: the package.json script body in the checkout; returns its exit status. Both streams go to
+# $tmp/script.out (the caller says them with `said` when the step must be explained; a failing test run is data and is not said).
 run_script() {
   local name=$1 body
   shift
   body=$(script_body "$name")
-  ( cd "$candidate" && PATH="$candidate/node_modules/.bin:$PATH" bash -c "$body \"\$@\"" sync-survive "$@" ) > /dev/null 2>&1
+  ( cd "$candidate" && PATH="$candidate/node_modules/.bin:$PATH" bash -c "$body \"\$@\"" sync-survive "$@" ) > "$tmp/script.out" 2>&1
 }
 
 # run_tests <report path>: the test files of the expect_fail ids, vitest JSON reporter. Failing tests are data.
@@ -120,12 +133,20 @@ done
 restore_tree || die "could not restore the baseline checkout"
 compile_exit=null typecheck_exit=null completed=false
 failed=()
-if [ -n "$patch" ] && [ -f "$patchfile" ] && git -C "$candidate" apply --check --whitespace=nowarn "$patchfile" 2> /dev/null; then
-  git -C "$candidate" apply --whitespace=nowarn "$patchfile" 2> /dev/null && applied=true
+if [ -z "$patch" ]; then
+  echo "sync-survive: behavior $id has no break.patch in the manifest" >&2
+elif [ ! -f "$patchfile" ]; then
+  echo "sync-survive: the break patch of $id is not a file: $mdir/mutations/${patch:0:200}" >&2
+elif git -C "$candidate" apply --check --whitespace=nowarn "$patchfile" 2> "$tmp/apply.err"; then
+  git -C "$candidate" apply --whitespace=nowarn "$patchfile" 2> "$tmp/apply.err" && applied=true || said "git apply" "$tmp/apply.err"
+else
+  said "git apply --check" "$tmp/apply.err"
 fi
 if [ "$applied" = true ]; then
   run_script "$(cmd_name compile)"; compile_exit=$?
+  [ "$compile_exit" = 0 ] || said "the compile command" "$tmp/script.out"
   run_script "$(cmd_name typecheck)"; typecheck_exit=$?
+  [ "$typecheck_exit" = 0 ] || said "the typecheck command" "$tmp/script.out"
   if [ "$compile_exit" = 0 ] && [ "$typecheck_exit" = 0 ]; then
     run_tests "$tmp/mutated.json"
     if [ -s "$tmp/mutated.json" ] && jq -e '.testResults | type == "array"' "$tmp/mutated.json" > /dev/null 2>&1; then
