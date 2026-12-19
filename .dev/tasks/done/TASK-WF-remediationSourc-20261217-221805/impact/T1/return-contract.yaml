@@ -1,0 +1,67 @@
+schema_version: 1
+command: impact
+status: partial
+caller: sc-implement-protocol
+output_dir: /home/coder/workspaces/worktrees/IronOrca/issue-32/.dev/tasks/to-do/TASK-WF-remediationSourc-20261217-221805/impact/T1
+report_path: /home/coder/workspaces/worktrees/IronOrca/issue-32/.dev/tasks/to-do/TASK-WF-remediationSourc-20261217-221805/impact/T1/impact.md
+contract_path: /home/coder/workspaces/worktrees/IronOrca/issue-32/.dev/tasks/to-do/TASK-WF-remediationSourc-20261217-221805/impact/T1/return-contract.yaml
+input:
+  {
+    mode: symbols,
+    symbols: [delegatedPhoneServerOffers],
+    diff_base: null,
+    changed_files: [],
+    depth: 1,
+    limit: 10,
+    tests: false,
+    test_depth: null
+  }
+readiness:
+  access: mcp
+  index_state: fresh
+  checked_at: 2026-12-17T22:25:16Z
+  cli_version: 1.6.2
+  pin: 1.6.2
+  pin_match: true
+  worktree_root: /home/coder/workspaces/worktrees/IronOrca/issue-32
+  project_path: /home/coder/workspaces/worktrees/IronOrca/issue-32
+  worktree_relation: own
+advisory: false
+degraded: [graph:ambiguous, graph:empty]
+symbols:
+  - {
+      name: delegatedPhoneServerOffers,
+      file: src/main/runtime/rpc/server/runtime-rpc-websocket-dispatch.ts,
+      start_line: 317,
+      end_line: 321,
+      mapped_by: name,
+      prod: { shown: 1, total: 1 },
+      test: { shown: 0, total: 0 },
+      unknown: { shown: 0, total: 0 },
+      transitive: { count: 0, depth: 1 },
+      truncated: false
+    }
+ambiguous:
+  - name: delegatedPhoneServerOffers
+    definitions:
+      - { file: src/main/runtime/rpc/core.ts, line: 242 }
+      - { file: src/main/runtime/rpc/server/runtime-rpc-device-dispatch.ts, line: 67 }
+      - { file: src/main/runtime/rpc/server/runtime-rpc-mobile-pairing.ts, line: 35 }
+unmapped_files: []
+dependents:
+  - {
+      symbol: delegatedPhoneServerOffers,
+      caller: pairedDeviceContext,
+      file: src/main/runtime/rpc/server/runtime-rpc-device-dispatch.ts,
+      def_line: 74,
+      call_site_line: 127,
+      resolution: call-site-verified,
+      partition: prod,
+      hop: 1,
+      source: grep
+    }
+dependents_omitted: 0
+call_sites: { verified: 1, unresolved: 0, dropped: 0, budget: '5/symbol, 20/run' }
+tests: []
+selection_source: null
+errors: []

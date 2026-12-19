@@ -1,0 +1,19 @@
+contract_version: '1.1'
+status: success
+slug: TASK-WF-remediationSourc-20261217-221805
+plan_path: ./TASK-WF-remediationSourc-20261217-221805.md
+source_path: ./source.md
+source_origin: .dev/troubleshoot/build-merging-upstream-orca-v1-4-296-or-20261217204702/remediation-source.md
+strategy: systematic
+depth: standard
+handoff_action: none
+handoff_output_path: null
+reflect_status: success # re-review 2 of 3 verdict PASS, scope: changed lines plus prior blockers (first review of the original plan: FAIL, 2 blocking)
+reflect_report_path: /home/coder/workspaces/worktrees/IronOrca/issue-32/.dev/reflect/pre-remediationSourc-20261217211003/re-review-2.md
+unresolved:
+  - 'Medium pass skipped: remediate.py medium-ids counted 2 Medium findings (M-03 and re-review finding F1) but read 0 ids from the reports (re-review-2.md and artifacts/prior-findings.md); they are follow-up candidates, not repaired: M-03 (the pull request body and result file are not checked for the upstream-line-deletion wording) and F1 (the jq diff cannot see a dropped supporting.reason clause). Notes M-04, M-06, M-08, F2 and F3 are also left as written.'
+supersedes: TASK-WF-remediationSourc-20261217-210752
+remediation_route: surgical
+finding_counts: { 'blocking': 2, 'label_high': 0, 'medium': 1, 'note': 5 }
+fix_cycles: 1
+reviewed_plan_sha256: 93b95c5a21c7f9ff938cfac8b8cca0f5dcb26c9be2717836f8b3fb6cdb338ba7
