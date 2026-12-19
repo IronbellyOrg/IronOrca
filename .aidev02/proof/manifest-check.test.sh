@@ -31,7 +31,7 @@ manifest() {
 
 # history: U0 (package.json) <- rel1 (S, tag v1.0.0); U0 <- rel2 (T, tag v1.1.0, no S); fork: U0 <- F1 <- F2, merges v1.0.0 then v1.1.0
 base=$tmp/base
-mkdir "$base" && git init -q -b fork "$base" || exit 1
+mkdir "$base" && git init -q "$base" && git -C "$base" symbolic-ref HEAD refs/heads/fork || exit 1
 echo '{"scripts":{"i":"x","c":"x","t":"x","j":"x"}}' > "$base/package.json"
 echo u0 > "$base/u0.txt"; g "$base" add -A; g "$base" commit -q -m U0; U0=$(git -C "$base" rev-parse HEAD)
 g "$base" checkout -q -b rel1; echo s > "$base/s.txt"; g "$base" add -A; g "$base" commit -q -m S; S=$(git -C "$base" rev-parse HEAD); g "$base" tag v1.0.0
