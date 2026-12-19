@@ -1,0 +1,6 @@
+command: node_modules/.bin/oxfmt --check .github/workflows/orca-port-proof.yml
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 7ms on 1 files using 28 threads.
+exit code: 0
