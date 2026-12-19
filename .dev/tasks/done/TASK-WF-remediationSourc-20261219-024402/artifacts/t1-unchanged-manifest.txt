@@ -1,0 +1,7 @@
+# T1 proof, unchanged manifest. Scratch: /tmp/io36/full (git data copy of the read-only source), branch io36-cand-v1.4.296 = 30279d36 merged with v1.4.296 (2 textual conflicts resolved to the fork side)
+# command: bash .aidev02/proof/manifest-check.sh --candidate /tmp/io36/full --upstream-tag v1.4.296
+::error::commit 1c6ac8c3c4d2c3dec2cb5966d225ca2a0e0471d3 is not a non-merge commit of the range (HEAD minus every stable upstream tag merged into it)
+::error::commit 4d5547e23f5eccdeb9e88e1b96c90728d07285e2 is not a non-merge commit of the range (HEAD minus every stable upstream tag merged into it)
+::error::commit 9507207032ccbb62c1a1c56ce57eb51ed1b6bae2 is not a non-merge commit of the range (HEAD minus every stable upstream tag merged into it)
+{"assigned_commits":41,"errors":["commit 1c6ac8c3c4d2c3dec2cb5966d225ca2a0e0471d3 is not a non-merge commit of the range (HEAD minus every stable upstream tag merged into it)","commit 4d5547e23f5eccdeb9e88e1b96c90728d07285e2 is not a non-merge commit of the range (HEAD minus every stable upstream tag merged into it)","commit 9507207032ccbb62c1a1c56ce57eb51ed1b6bae2 is not a non-merge commit of the range (HEAD minus every stable upstream tag merged into it)"],"excluded_commits":34,"head":"f424d400254008649d9a29ae1179997f5111a298","range_commits":72,"schema":"orca-sync.manifest-check.v1","status":"blocked","upstream_tag":"v1.4.296"}
+exit code: 1

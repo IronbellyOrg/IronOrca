@@ -1,0 +1,8 @@
+# T2 baseline proof, 2026-12-19T02:52:24Z. Scratch: /tmp/io36/full (git data copy of the read-only source), worktree /tmp/io36/wt2
+== baseline 30279d36 (fork head, upstream tag v1.4.295): checkout 30279d360062660a414f4d8e1382b90b0ed5933e with the changed .aidev02/ownership.json copied in
+command: bash /home/coder/workspaces/worktrees/IronOrca/issue-36/.aidev02/proof/manifest-check.sh --candidate /tmp/io36/wt2 --upstream-tag v1.4.295
+{"assigned_commits":38,"errors":[],"excluded_commits":34,"head":"30279d360062660a414f4d8e1382b90b0ed5933e","range_commits":72,"schema":"orca-sync.manifest-check.v1","status":"valid","upstream_tag":"v1.4.295"}
+exit code: 0
+
+
+## Construction commands (as run): the baseline is the scratch worktree of the same scratch repo checked out detached at 30279d360062660a414f4d8e1382b90b0ed5933e with the changed ownership.json copied in; the script is /tmp/io36/t2proof.sh (text in t2-weekly-merges.txt)

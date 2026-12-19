@@ -9,13 +9,14 @@
 # or beside it); every non-merge commit of the range appears exactly once in a behavior's commits, in
 # supporting.commits or in not_carried (a fork commit the port deliberately does not carry, with its reason;
 # git history keeps it, so it still has to be accounted for), where the range is the non-merge commits of
-# HEAD that are not reachable from the
-# highest stable upstream tag (vX.Y.Z) merged into HEAD, and a commit whose changes all lie under
+# HEAD that are not reachable from any
+# stable upstream tag (vX.Y.Z) merged into HEAD, and a commit whose changes all lie under
 # .aidev02/ or in .github/workflows/orca-port-proof.yml is a manifest-infrastructure commit that needs no
 # assignment; every assigned commit is a commit of the range; every commands entry names a script of
 # package.json; every break.patch exists under <manifest-dir>/mutations/.
-# With --upstream-tag the baseline is exactly that tag (it must be merged into HEAD), so a stable-looking tag that
-# only the candidate repository holds can never become the baseline; the proof workflow passes the tag it ports.
+# --upstream-tag names the upstream tag being ported (it must be merged into HEAD and is reported as upstream_tag).
+# Every stable tag merged into HEAD leaves the range, so the checkout must hold only upstream tags: a stable-looking
+# tag that only the candidate repository holds would shrink the range, so the caller must drop such tags first.
 # The checkout needs its full history and its upstream tags: a shallow checkout, or one without a stable
 # upstream tag merged into HEAD, is blocked.
 # Output: one ::error:: line per reason (sorted), then one line of JSON with sorted keys
@@ -106,7 +107,8 @@ else
   elif [ -z "$tag" ]; then
     block "no stable upstream tag (vX.Y.Z) is merged into HEAD: manifest-check.sh needs the full history and the upstream tags"
   else
-    mapfile -t range < <(git -C "$candidate" rev-list --no-merges "$tag..HEAD" | LC_ALL=C sort)
+    mapfile -t merged < <(git -C "$candidate" tag --merged HEAD | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$')
+    mapfile -t range < <(git -C "$candidate" rev-list --no-merges HEAD "${merged[@]/#/^refs/tags/}" | LC_ALL=C sort)
     range_n=${#range[@]}
     declare -A in_range=() is_infra=()
     for c in "${range[@]}"; do
@@ -128,7 +130,7 @@ else
     while IFS= read -r c; do
       [ -n "$c" ] || continue
       assigned[$c]=1
-      [ -n "${in_range[$c]:-}" ] || block "commit $c is not a non-merge commit of the range $tag..HEAD"
+      [ -n "${in_range[$c]:-}" ] || block "commit $c is not a non-merge commit of the range (HEAD minus every stable upstream tag merged into it)"
     done < <(jq -r '[(.behaviors | arrays | .[] | objects | .commits | arrays | .[] | strings), (.supporting | objects | .commits | arrays | .[] | strings), (.not_carried | arrays | .[] | objects | .commit | strings)] | .[]' "$manifest")
     assigned_n=${#assigned[@]}
     for c in "${range[@]}"; do

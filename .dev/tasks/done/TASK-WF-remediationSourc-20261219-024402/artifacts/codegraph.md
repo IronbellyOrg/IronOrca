@@ -1,0 +1,1 @@
+codegraph: index_state=absent access=none checked_at=2026-12-19T02:48:05Z token=graph:unlisted (the codegraph MCP server disconnected earlier in this session; no lookup tool is usable; the Grep/Read floor serves every step)
