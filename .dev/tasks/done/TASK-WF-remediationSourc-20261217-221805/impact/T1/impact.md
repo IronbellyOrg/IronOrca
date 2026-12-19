@@ -12,9 +12,9 @@ contract_path: /home/coder/workspaces/worktrees/IronOrca/issue-32/.dev/tasks/to-
 
 `delegatedPhoneServerOffers` has three method definitions and one property type, so the name is ambiguous; the queried definition is the stub at `src/main/runtime/rpc/server/runtime-rpc-websocket-dispatch.ts:317`. The graph returned no callers; the Grep floor found one production call, `this.delegatedPhoneServerOffers(device)` at `src/main/runtime/rpc/server/runtime-rpc-device-dispatch.ts:127` inside `pairedDeviceContext`, which is confirmed by Read.
 
-| symbol | definition | prod (shown/total) | test (shown/total) | transitive | truncated |
-|---|---|---|---|---|---|
-| delegatedPhoneServerOffers | src/main/runtime/rpc/server/runtime-rpc-websocket-dispatch.ts:317-321 | 1/1 (grep) | 0/0 | 0 | false |
+| symbol                     | definition                                                            | prod (shown/total) | test (shown/total) | transitive | truncated |
+| -------------------------- | --------------------------------------------------------------------- | ------------------ | ------------------ | ---------- | --------- |
+| delegatedPhoneServerOffers | src/main/runtime/rpc/server/runtime-rpc-websocket-dispatch.ts:317-321 | 1/1 (grep)         | 0/0                | 0          | false     |
 
 ## How to read this
 
@@ -22,14 +22,14 @@ Rows locate code and are not citations until marked `call-site-verified`. An emp
 
 ## Readiness
 
-| field | value |
-|---|---|
-| access | mcp |
-| index_state | fresh |
-| checked_at | 2026-12-17T22:25:16Z |
-| cli_version | 1.6.2 |
-| pin | 1.6.2 |
-| pin_match | true |
+| field         | value                                              |
+| ------------- | -------------------------------------------------- |
+| access        | mcp                                                |
+| index_state   | fresh                                              |
+| checked_at    | 2026-12-17T22:25:16Z                               |
+| cli_version   | 1.6.2                                              |
+| pin           | 1.6.2                                              |
+| pin_match     | true                                               |
 | worktree_root | /home/coder/workspaces/worktrees/IronOrca/issue-32 |
 
 ## Input
@@ -38,9 +38,9 @@ Symbols: delegatedPhoneServerOffers
 
 ## Definitions
 
-| name | file:start-end | kind | mapped_by |
-|---|---|---|---|
-| delegatedPhoneServerOffers | src/main/runtime/rpc/server/runtime-rpc-websocket-dispatch.ts:317-321 | method | name |
+| name                       | file:start-end                                                        | kind   | mapped_by |
+| -------------------------- | --------------------------------------------------------------------- | ------ | --------- |
+| delegatedPhoneServerOffers | src/main/runtime/rpc/server/runtime-rpc-websocket-dispatch.ts:317-321 | method | name      |
 
 ### Ambiguous
 
@@ -50,9 +50,9 @@ Symbols: delegatedPhoneServerOffers
 
 ## Production dependents
 
-| caller | file | def_line | call_site_line | resolution | hop | source |
-|---|---|---|---|---|---|---|
-| pairedDeviceContext | src/main/runtime/rpc/server/runtime-rpc-device-dispatch.ts | 74 | 127 | call-site-verified | 1 | grep |
+| caller              | file                                                       | def_line | call_site_line | resolution         | hop | source |
+| ------------------- | ---------------------------------------------------------- | -------- | -------------- | ------------------ | --- | ------ |
+| pairedDeviceContext | src/main/runtime/rpc/server/runtime-rpc-device-dispatch.ts | 74       | 127            | call-site-verified | 1   | grep   |
 
 ## Test dependents
 

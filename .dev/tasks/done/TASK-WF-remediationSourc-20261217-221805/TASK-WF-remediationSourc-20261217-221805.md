@@ -4,9 +4,9 @@ source: ./source.md
 strategy: systematic
 depth: standard
 slug: TASK-WF-remediationSourc-20261217-221805
-version: "1"
+version: '1'
 priority: Medium
-created_date: "2026-12-17"
+created_date: '2026-12-17'
 ---
 
 # Delete upstream's redundant delegatedPhoneServerOffers stub so merged Orca releases stay under the 300-line limit
@@ -32,6 +32,7 @@ In src/main/runtime/rpc/server/runtime-rpc-websocket-dispatch.ts delete lines 31
 Why this is safe, for a reviewer who sees only this task: the only call of the method is `this.delegatedPhoneServerOffers(device)` at line 127 of src/main/runtime/rpc/server/runtime-rpc-device-dispatch.ts, whose base class defines the same stub returning `undefined` at line 67; the class RuntimeRpcMobilePairing in src/main/runtime/rpc/server/runtime-rpc-mobile-pairing.ts overrides it at line 35 and is the most-derived class, so the same method runs before and after the deletion. The hook before the setClientId block (lines 284 to 292 of the file) must not move or change, because setClientId clears the socket's pre-auth timer and marks it authenticated.
 
 Acceptance criteria:
+
 - The diff of src/main/runtime/rpc/server/runtime-rpc-websocket-dispatch.ts shows only the removed blank line, comment and stub, the removed DeviceEntry import and the rewritten RpcContext import; the hook lines and the setClientId block are unchanged, and no other file is edited by this task.
 - `pnpm tc:node` passes (the override at runtime-rpc-mobile-pairing.ts line 35 is typed RpcContext while the base stub at runtime-rpc-device-dispatch.ts line 67 is typed RpcDispatchStreamingOptions; this run is the check that the deletion keeps the types sound); its output is saved to ./artifacts/t1-tc-node.log.
 - `pnpm exec oxlint src/main/runtime/rpc/server/runtime-rpc-websocket-dispatch.ts` prints no error and `pnpm exec oxfmt --check src/main/runtime/rpc/server/runtime-rpc-websocket-dispatch.ts` reports the file correctly formatted; both outputs are saved to ./artifacts/t1-lint-format.log.
@@ -52,6 +53,7 @@ Depends on: Task 1
 In .aidev02/ownership.json the `supporting.reason` string is one long list of clauses separated by semicolons, ending with the clause about the Agent sleep marker test (commit 06bb617b). Append one clause in the same style, saying that the fork deletes upstream's redundant `delegatedPhoneServerOffers` stub and its two imports from src/main/runtime/rpc/server/runtime-rpc-websocket-dispatch.ts so that the merged file stays at 295 of 300 counted lines for upstream v1.4.296 to v1.4.299 (IronOrca issue 32). The manifest has per-file entries only and no field for changed lines; the dispatch file is already listed under mobile-pairing in `files` and in `rows`, so no entry is added. Do not add a commit SHA in this task: a commit cannot contain its own SHA, so the pull-request step adds the code commit's full SHA to `supporting.commits` in a follow-up commit. Pull request 30 has merged (2026-12-17T21:55:34Z, merge commit b9f6677817307866247df26b6631ba14e01a8cc4) (M-01). Before the first manifest-check run and before editing ownership.json, run `git fetch origin aidev02` (the local origin/aidev02 is stale) and `git merge origin/aidev02` keeping every entry, because pull request 30 and this task both change the one-line supporting.reason. Prove it with `git merge-base --is-ancestor b9f6677817307866247df26b6631ba14e01a8cc4 HEAD` and `jq -e '.supporting.commits | index("bc94cf17b882b71556e2426ad63e398e769ec8f8")' .aidev02/ownership.json`; save both outputs to ./artifacts/t2-manifest-check.log.
 
 Acceptance criteria:
+
 - `jq empty .aidev02/ownership.json` succeeds, `supporting.reason` keeps every clause present after the merge of origin/aidev02 (pull request 30's included) word for word and gains exactly one new clause, and no other key of the file changes (in particular `supporting.commits`, `files` and `rows` are unchanged by this task). This is measured against the manifest after that merge, not the pre-merge HEAD (M-02): `diff <(git show HEAD:.aidev02/ownership.json | jq -S 'del(.supporting.reason)') <(jq -S 'del(.supporting.reason)' .aidev02/ownership.json)` prints nothing, and the output is saved to ./artifacts/t2-manifest-check.log.
 - `bash .aidev02/proof/manifest-check.sh --candidate . --upstream-tag v1.4.295` is run after the merge and before the edit, and again after the edit (M-01). Each run prints no `::error::` line, exits 0 (log the exit code) and its JSON line shows `"status":"valid"`. An error naming bc94cf17b88 means the merge did not happen: redo it. Any other error is not this task's to fix: stop and report it. Both outputs are saved to ./artifacts/t2-manifest-check.log. The manifest check reads the committed history, so the code commit made by the pull-request step is not yet assigned at this point; the end-state check in Constraints settles that after the follow-up commit.
 - `pnpm check:changed` is run once now that both tasks are done and passes, without `--no-verify`; its output is saved to ./artifacts/t2-check-changed.log.

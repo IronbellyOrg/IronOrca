@@ -22,27 +22,28 @@ index 5c4b9420dc5..ea678587a81 100644
 --- a/src/main/runtime/rpc/server/runtime-rpc-websocket-dispatch.ts
 +++ b/src/main/runtime/rpc/server/runtime-rpc-websocket-dispatch.ts
 @@ -6,8 +6,7 @@ import {
-   devicePrincipalOf
- } from './pairing/device-principal'
- import type { AuthenticatedMobileSocket } from '../mobile/mobile-socket-wiring'
+devicePrincipalOf
+} from './pairing/device-principal'
+import type { AuthenticatedMobileSocket } from '../mobile/mobile-socket-wiring'
 -import type { RpcContext, RpcRequest } from '../core'
 -import type { DeviceEntry } from './pairing/device-entry'
 +import type { RpcRequest } from '../core'
- import type { WebSocketTransport } from '../transports/websocket/ws-transport'
- import { RuntimeRpcMobilePairingDispatch } from './runtime-rpc-mobile-pairing-dispatch'
- import type { RpcBinarySender } from '../transports/rpc-binary-sender'
+import type { WebSocketTransport } from '../transports/websocket/ws-transport'
+import { RuntimeRpcMobilePairingDispatch } from './runtime-rpc-mobile-pairing-dispatch'
+import type { RpcBinarySender } from '../transports/rpc-binary-sender'
 @@ -312,11 +311,4 @@ export class RuntimeRpcWebSocketDispatch extends RuntimeRpcMobilePairingDispatch
-       this.pairedDeviceContext(device, authenticatedSocket, ws)
-     )
-   }
+this.pairedDeviceContext(device, authenticatedSocket, ws)
+)
+}
 -
--  // Pairing lives above this class in the server chain; RuntimeRpcMobilePairing provides it.
--  protected delegatedPhoneServerOffers(
--    _device: DeviceEntry
--  ): RpcContext['delegatedPhoneServerOffers'] {
--    return undefined
--  }
- }
+
+- // Pairing lives above this class in the server chain; RuntimeRpcMobilePairing provides it.
+- protected delegatedPhoneServerOffers(
+- _device: DeviceEntry
+- ): RpcContext['delegatedPhoneServerOffers'] {
+- return undefined
+- }
+  }
 
 Codegraph context:
 index_state: fresh
@@ -51,15 +52,16 @@ worktree_root: /home/coder/workspaces/worktrees/IronOrca/issue-32
 projectPath: /home/coder/workspaces/worktrees/IronOrca/issue-32
 call codegraph only when index_state: fresh, never to widen scope
 Dependents of the deleted method not in the touched set (Grep floor, confirmed by Read; the graph returned no callers): src/main/runtime/rpc/server/runtime-rpc-device-dispatch.ts:127 `delegatedPhoneServerOffers: this.delegatedPhoneServerOffers(device)` inside pairedDeviceContext (line 74); base method at runtime-rpc-device-dispatch.ts:67; override at runtime-rpc-mobile-pairing.ts:35.
-Delta diff from the previous reviewed tree (empty on the first review): 
-Earlier blocking findings of this start (empty on the first review): 
-Saved-probe re-check hit locations (may be empty): 
+Delta diff from the previous reviewed tree (empty on the first review):
+Earlier blocking findings of this start (empty on the first review):
+Saved-probe re-check hit locations (may be empty):
 
 Do not trust the implementer's report.
 
 First mark each earlier blocking finding resolved, open or regressed from the diff. Then, for each AC, mark it met or unmet. Require citations: every AC you mark, met or unmet, carries a `path:line` or `Ti.ACk@path:line` citation, and an unmet mark lists the finding ids behind it. Do not return a verdict; the orchestrator computes it.
 
 For every finding answer four questions, each yes or no:
+
 1. ac-outcome-missing: is output an AC requires absent, or does it contradict the AC text, or does an evidence claim you could not verify have no evidence row?
 2. false-claim: is a claim in delivered text or code false against live source, or does a recipe or instruction followed as written not do what the text says?
 3. harmful-effect: does code or a recipe this task added or changed write, append, chmod or delete tracked or production data, mutate state outside the task's declared outputs, or expose a secret?

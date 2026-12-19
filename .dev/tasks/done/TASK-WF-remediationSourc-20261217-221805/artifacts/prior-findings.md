@@ -5,15 +5,15 @@ contract_version: 1.9.0
 status: success
 mode: pre
 tier_reached: 2
-confidence_calibrated: 0.66   # Tier 1 card (reviewer cards: 0.83 and 0.81); the merged verdict itself carries no single calibrated score
-citations_total: 39           # 17 spec quotes, 16 file or plan lines, 6 verdict facts (artifacts/evidence-validation.md)
-citations_revalidated: 38     # one GitHub merge fact cannot be re-read from disk and is passed through
+confidence_calibrated: 0.66 # Tier 1 card (reviewer cards: 0.83 and 0.81); the merged verdict itself carries no single calibrated score
+citations_total: 39 # 17 spec quotes, 16 file or plan lines, 6 verdict facts (artifacts/evidence-validation.md)
+citations_revalidated: 38 # one GitHub merge fact cannot be re-read from disk and is passed through
 citations_dropped: 0
 citations_inferred: 0
 citation_budget_policy: full_reread
 coverage_degraded: parsed-sparse
 review_verdict: FAIL
-finding_counts: {blocking: 2, label_high: 0, medium: 1, note: 5}
+finding_counts: { blocking: 2, label_high: 0, medium: 1, note: 5 }
 ```
 
 ## Verdict
@@ -38,40 +38,40 @@ Parsed requirement rows: 0. Inferred rows: 17 (below). Matched by containment: 1
 
 ## Inferred requirements (Pass 2)
 
-| INF id | Verbatim quote | Citation (file:line) | Match result |
-|---|---|---|---|
-| INF-001 | The fix is a deletion of upstream-owned lines: the PR body and the result file must say so plainly, and must say that a future upstream edit of that stub gives a modify/delete conflict to resolve through the port issue pipeline. | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:7 | none (best ratio 0.375) |
-| INF-002 | Option A (a three-line hook, 300 of 300, zero spare, helper renamed to pairing so the call fits printWidth 100) is the documented fallback and is not built. | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:7 | none (best ratio 0.2941) |
-| INF-003 | delete lines 315 to 321 (the blank line, the comment "Pairing lives above this class in the server chain; RuntimeRpcMobilePairing provides it." and the delegatedPhoneServerOffers stub) | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:11 | containment Task 1 (1.0) |
-| INF-004 | delete the import of DeviceEntry at line 10; change line 9 from `import type { RpcContext, RpcRequest } from '../core'` to `import type { RpcRequest } from '../core'` | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:11 | containment Task 1 (1.0) |
-| INF-005 | add the fix commit's full SHA to supporting.commits and extend supporting.reason with one clause saying the commit deletes upstream's redundant delegatedPhoneServerOffers stub from runtime-rpc-websocket-dispatch.ts | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:12 | containment Task 2 (0.913) |
-| INF-006 | Not changed: runtime-rpc-mobile-pairing-dispatch.ts, runtime-rpc-device-dispatch.ts, runtime-rpc-mobile-pairing.ts, .oxlintrc.json, .github/workflows/orca-port-proof.yml and the .aidev02/proof scripts. | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:13 | containment Task 1 (0.7222) |
-| INF-007 | The change to runtime-rpc-websocket-dispatch.ts is only the deletion at lines 315 to 321 and the two import edits; the pairing hook at lines 284 to 287 and the setClientId block are untouched. | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:17 | containment Task 1 (0.8571) |
-| INF-008 | Typecheck passes: `pnpm tc:node` | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:18 | containment Task 1 (0.8) |
-| INF-009 | Lint passes with the repo config on the changed file: `pnpm exec oxlint src/main/runtime/rpc/server/runtime-rpc-websocket-dispatch.ts`, and `pnpm exec oxfmt --check` on the same file is clean. | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:19 | containment Task 1 (0.9524) |
-| INF-010 | The runtime RPC server tests pass on aidev02 with the change: `ORCA_BACKGROUND_LAUNCH=1 pnpm test src/main/runtime/rpc/server --maxWorkers=2` | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:20 | containment Task 1 (0.9412) |
-| INF-011 | Each merge lands at 295 of 300 counted lines | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:21 | containment Task 2 (0.7143) |
-| INF-012 | The ownership manifest check passes: `.aidev02/proof/manifest-check.sh` is run the way the proof workflow runs it | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:22 | containment Task 2 (0.7273) |
-| INF-013 | If open IronOrca pull request 30 merged first (it adds supporting commit bc94cf17 to .aidev02/ownership.json), merge origin/aidev02 into the branch and keep both entries. | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:23 | containment Task 2 (1.0) |
-| INF-014 | No new unit test is added | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:24 | containment Task 1 (0.75) |
-| INF-015 | `pnpm check:changed` is run once at the end and passes; hooks are never bypassed. | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:25 | containment Task 2 (0.7) |
-| INF-016 | Every command and its result (counts per tag, typecheck, lint, format, tests, manifest check) is written to the package's artifacts folder under .dev/tasks so the pull request body can quote it. | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:26 | none (best ratio 0.48) |
-| INF-017 | The change is limited to the files listed under Files, and `.dev/issues/` is never staged. | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:27 | containment Task 2 (0.7778) |
+| INF id  | Verbatim quote                                                                                                                                                                                                                       | Citation (file:line)                                                   | Match result                |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- | --------------------------- |
+| INF-001 | The fix is a deletion of upstream-owned lines: the PR body and the result file must say so plainly, and must say that a future upstream edit of that stub gives a modify/delete conflict to resolve through the port issue pipeline. | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:7  | none (best ratio 0.375)     |
+| INF-002 | Option A (a three-line hook, 300 of 300, zero spare, helper renamed to pairing so the call fits printWidth 100) is the documented fallback and is not built.                                                                         | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:7  | none (best ratio 0.2941)    |
+| INF-003 | delete lines 315 to 321 (the blank line, the comment "Pairing lives above this class in the server chain; RuntimeRpcMobilePairing provides it." and the delegatedPhoneServerOffers stub)                                             | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:11 | containment Task 1 (1.0)    |
+| INF-004 | delete the import of DeviceEntry at line 10; change line 9 from `import type { RpcContext, RpcRequest } from '../core'` to `import type { RpcRequest } from '../core'`                                                               | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:11 | containment Task 1 (1.0)    |
+| INF-005 | add the fix commit's full SHA to supporting.commits and extend supporting.reason with one clause saying the commit deletes upstream's redundant delegatedPhoneServerOffers stub from runtime-rpc-websocket-dispatch.ts               | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:12 | containment Task 2 (0.913)  |
+| INF-006 | Not changed: runtime-rpc-mobile-pairing-dispatch.ts, runtime-rpc-device-dispatch.ts, runtime-rpc-mobile-pairing.ts, .oxlintrc.json, .github/workflows/orca-port-proof.yml and the .aidev02/proof scripts.                            | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:13 | containment Task 1 (0.7222) |
+| INF-007 | The change to runtime-rpc-websocket-dispatch.ts is only the deletion at lines 315 to 321 and the two import edits; the pairing hook at lines 284 to 287 and the setClientId block are untouched.                                     | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:17 | containment Task 1 (0.8571) |
+| INF-008 | Typecheck passes: `pnpm tc:node`                                                                                                                                                                                                     | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:18 | containment Task 1 (0.8)    |
+| INF-009 | Lint passes with the repo config on the changed file: `pnpm exec oxlint src/main/runtime/rpc/server/runtime-rpc-websocket-dispatch.ts`, and `pnpm exec oxfmt --check` on the same file is clean.                                     | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:19 | containment Task 1 (0.9524) |
+| INF-010 | The runtime RPC server tests pass on aidev02 with the change: `ORCA_BACKGROUND_LAUNCH=1 pnpm test src/main/runtime/rpc/server --maxWorkers=2`                                                                                        | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:20 | containment Task 1 (0.9412) |
+| INF-011 | Each merge lands at 295 of 300 counted lines                                                                                                                                                                                         | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:21 | containment Task 2 (0.7143) |
+| INF-012 | The ownership manifest check passes: `.aidev02/proof/manifest-check.sh` is run the way the proof workflow runs it                                                                                                                    | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:22 | containment Task 2 (0.7273) |
+| INF-013 | If open IronOrca pull request 30 merged first (it adds supporting commit bc94cf17 to .aidev02/ownership.json), merge origin/aidev02 into the branch and keep both entries.                                                           | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:23 | containment Task 2 (1.0)    |
+| INF-014 | No new unit test is added                                                                                                                                                                                                            | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:24 | containment Task 1 (0.75)   |
+| INF-015 | `pnpm check:changed` is run once at the end and passes; hooks are never bypassed.                                                                                                                                                    | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:25 | containment Task 2 (0.7)    |
+| INF-016 | Every command and its result (counts per tag, typecheck, lint, format, tests, manifest check) is written to the package's artifacts folder under .dev/tasks so the pull request body can quote it.                                   | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:26 | none (best ratio 0.48)      |
+| INF-017 | The change is limited to the files listed under Files, and `.dev/issues/` is never staged.                                                                                                                                           | .dev/tasks/to-do/TASK-WF-remediationSourc-20261217-210752/source.md:27 | containment Task 2 (0.7778) |
 
 Postscript: no inferred row was dropped (all 17 quotes re-read and verified by the evidence validator).
 
 ## Findings (merged by the adversarial run; grading by consequence)
 
-| Id | Grade | What it changes | Source cards |
-|---|---|---|---|
+| Id   | Grade    | What it changes                                                                                                                                                                 | Source cards                 |
+| ---- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
 | M-01 | blocking | Task 2 acceptance bullet 2 (manifest-check criterion), the Task 2 body sentence on pull request 30, and a new end-state check for spec line 22 in the pull-request-step handoff | reviewer-1 F2, reviewer-2 F1 |
-| M-02 | blocking | Task 2 acceptance bullet 1 (baseline of "supporting.commits unchanged"), and the scope sentences in Constraints and Task 2 bullet 4 | reviewer-1 F4, reviewer-2 F5 |
-| M-03 | medium | none: the pull request body and result file must state the upstream-line deletion; nothing checks it | reviewer-2 F3 |
-| M-04 | note | none: the count-proof placement worry was refuted by verified-facts V1; residue is that `git merge-file` needs real files | reviewer-1 F1, reviewer-2 F4 |
-| M-05 | note | none: reviewer 2's "proves only JSON validity" is false (the script also runs the shape validator, `manifest-check.sh:75-76`) | reviewer-2 F2 |
-| M-06 | note | none: "most-derived class" wording (`runtime-rpc.ts:18`) | reviewer-1 F3 |
-| M-07 | note | none: the reflection run's own coverage matrix labels | reviewer-2 F6 |
-| M-08 | note | none: no check that both pairing test files ran | reviewer-2 F7 |
+| M-02 | blocking | Task 2 acceptance bullet 1 (baseline of "supporting.commits unchanged"), and the scope sentences in Constraints and Task 2 bullet 4                                             | reviewer-1 F4, reviewer-2 F5 |
+| M-03 | medium   | none: the pull request body and result file must state the upstream-line deletion; nothing checks it                                                                            | reviewer-2 F3                |
+| M-04 | note     | none: the count-proof placement worry was refuted by verified-facts V1; residue is that `git merge-file` needs real files                                                       | reviewer-1 F1, reviewer-2 F4 |
+| M-05 | note     | none: reviewer 2's "proves only JSON validity" is false (the script also runs the shape validator, `manifest-check.sh:75-76`)                                                   | reviewer-2 F2                |
+| M-06 | note     | none: "most-derived class" wording (`runtime-rpc.ts:18`)                                                                                                                        | reviewer-1 F3                |
+| M-07 | note     | none: the reflection run's own coverage matrix labels                                                                                                                           | reviewer-2 F6                |
+| M-08 | note     | none: no check that both pairing test files ran                                                                                                                                 | reviewer-2 F7                |
 
 Dropped sub-claims (no finding): reviewer 1 F1 and reviewer 2 F4's premise that a scratch config could make the count proof pass vacuously (tested in four placements, V1); reviewer 2 F2's "only JSON validity"; reviewer 1 F2's unevidenced claim that three other commits are unassigned.
 

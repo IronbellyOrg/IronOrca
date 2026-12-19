@@ -1,4 +1,5 @@
 # implement ledger — source: ./TASK-WF-remediationSourc-20261217-221805.md — created: 2026-12-17T22:25:16Z
+
 PLAN: sha256=93b95c5a21c7f9ff938cfac8b8cca0f5dcb26c9be2717836f8b3fb6cdb338ba7 source_sha256=e1216a4748b3b3590b3aa7ff1dfce9a3245f65d1144bc13c78cab032b5bde309
 T1: start sha=7071ca80328fbea483fc016b4e164b5d83418988
 T1: blocked verdict=missing ac=T1.AC9 evidence=T1.AC9@./artifacts/t1-tests.log:54 extras=lint:pass,typecheck:pass,test:pass files=src/main/runtime/rpc/server/runtime-rpc-websocket-dispatch.ts

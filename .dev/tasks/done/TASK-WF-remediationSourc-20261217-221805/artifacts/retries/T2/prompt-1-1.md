@@ -20,15 +20,16 @@ worktree_root: /home/coder/workspaces/worktrees/IronOrca/issue-32
 projectPath: /home/coder/workspaces/worktrees/IronOrca/issue-32
 call codegraph only when index_state: fresh, never to widen scope
 Q2b ran on the Grep floor: no code symbol was changed by this task (the file is JSON data), no dependents to list. Grep found no test file that names aidev02/ownership.json.
-Delta diff from the previous reviewed tree (empty on the first review): 
-Earlier blocking findings of this start (empty on the first review): 
-Saved-probe re-check hit locations (may be empty): 
+Delta diff from the previous reviewed tree (empty on the first review):
+Earlier blocking findings of this start (empty on the first review):
+Saved-probe re-check hit locations (may be empty):
 
 Do not trust the implementer's report.
 
 First mark each earlier blocking finding resolved, open or regressed from the diff. Then, for each AC, mark it met or unmet. Require citations: every AC you mark, met or unmet, carries a `path:line` or `Ti.ACk@path:line` citation, and an unmet mark lists the finding ids behind it. Do not return a verdict; the orchestrator computes it.
 
 For every finding answer four questions, each yes or no:
+
 1. ac-outcome-missing: is output an AC requires absent, or does it contradict the AC text, or does an evidence claim you could not verify have no evidence row?
 2. false-claim: is a claim in delivered text or code false against live source, or does a recipe or instruction followed as written not do what the text says?
 3. harmful-effect: does code or a recipe this task added or changed write, append, chmod or delete tracked or production data, mutate state outside the task's declared outputs, or expose a secret?
