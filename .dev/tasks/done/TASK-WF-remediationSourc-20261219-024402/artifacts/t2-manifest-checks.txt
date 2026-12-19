@@ -1,0 +1,11 @@
+# T2 manifest checks, 2026-12-19T02:53:51Z
+command: jq -e . .aidev02/ownership.json > /dev/null
+exit code: 0
+command: node_modules/.bin/oxfmt --check .aidev02/ownership.json
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 9ms on 1 files using 28 threads.
+exit code: 0
+command: grep -c -E '1c6ac8c3|4d5547e2|95072070|4eaacae0|953f15ea|v1\.4\.245' .aidev02/ownership.json
+0

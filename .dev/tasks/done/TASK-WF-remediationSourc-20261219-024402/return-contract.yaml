@@ -1,0 +1,21 @@
+contract_version: '1.1'
+status: success
+slug: TASK-WF-remediationSourc-20261219-024402
+plan_path: ./TASK-WF-remediationSourc-20261219-024402.md
+source_path: ./source.md
+source_origin: .dev/troubleshoot/build-ownership-manifest-check-counts-side-20261219005923/remediation-source.md
+strategy: systematic
+depth: standard
+handoff_action: none
+handoff_output_path: null
+reflect_status: success
+reflect_report_path: /home/coder/workspaces/worktrees/IronOrca/issue-36/.dev/reflect/re-review-1/REPORT.md
+unresolved:
+  - 're-review scope was changed lines plus the prior blocker F1: verdict PASS, F1 resolved'
+  - 'Medium pass skipped: medium-ids found 2 Medium findings of the first review (F2 run the :215 baseline lookup in Task 3; F3 name the Coder follow-up for the workflow copy) but no readable findings-v1 MAJOR row; report .dev/reflect/pre-remediationsourc-20261219012822/REPORT.md; recorded as follow-up candidates, not repaired'
+  - 'follow-up candidates of the re-review (.dev/reflect/re-review-1/REPORT.md): M1 redirect stderr as well as stdout for t4-old-checker.log (2>&1); M2 name distinct files for S, T and F1 outside .aidev02/; N1 the test runs the checker with bash'
+supersedes: TASK-WF-remediationSourc-20261219-012605
+remediation_route: surgical
+finding_counts: { 'blocking': 1, 'label_high': 0, 'medium': 2, 'note': 9 }
+fix_cycles: 1
+reviewed_plan_sha256: 71ad3de872294bfb81d09393328d5340571be2dab82bb2fd776547c5aff65ada
