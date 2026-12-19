@@ -18,4 +18,4 @@ supersedes: TASK-WF-remediationSourc-20261219-012605
 remediation_route: surgical
 finding_counts: { 'blocking': 1, 'label_high': 0, 'medium': 2, 'note': 9 }
 fix_cycles: 1
-reviewed_plan_sha256: 0593797f238f65901aeccf2cbe1f647f9a3a9c7c2ccac95bbb88b4dbbb89fb8f
+reviewed_plan_sha256: 71ad3de872294bfb81d09393328d5340571be2dab82bb2fd776547c5aff65ada
