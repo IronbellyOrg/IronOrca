@@ -135,10 +135,10 @@ jobs:
           PRISTINE_TAG: ${{ needs.resolve.outputs.pristine_tag }}
         run: |
           set -euo pipefail
-          # The manifest check reads the highest stable upstream tag merged into the candidate, so the candidate
-          # checkout needs full history and the upstream tags, whatever tags this repository holds.
+          # The manifest check subtracts every stable upstream tag merged into the candidate, so the candidate
+          # checkout needs full history and only the upstream tags: --prune drops the tags of this repository.
           echo pristine >> .git/info/exclude
-          git fetch --no-tags "$GITHUB_WORKSPACE/pristine" '+refs/tags/*:refs/tags/*'
+          git fetch --no-tags --prune "$GITHUB_WORKSPACE/pristine" '+refs/tags/*:refs/tags/*'
           git rev-parse --verify "refs/tags/$PRISTINE_TAG^{commit}"
       - name: Install dependencies
         id: install
