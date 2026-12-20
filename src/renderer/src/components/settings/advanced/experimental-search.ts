@@ -164,13 +164,35 @@ export const getExperimentalSearchEntry = createLocalizedCatalog(
       },
       appRail: getAppRailSearchEntry(),
       activityCenter: getActivityCenterSearchEntry(),
-      ephemeralVms: getEphemeralVmsSearchEntry()
+      ephemeralVms: getEphemeralVmsSearchEntry(),
+      bunAotRuntime: {
+        title: translate('settings.experimental.bunAotRuntime.title', 'Bun AOT runtime'),
+        description: translate(
+          'settings.experimental.bunAotRuntime.description',
+          'Downloads a native ahead-of-time compiled runtime on demand for background helpers (daemon, scanner, backend) to cut memory and startup time.'
+        ),
+        keywords: [
+          ...translateSearchKeyword(
+            'auto.components.settings.experimental.search.0d24759f14',
+            'experimental'
+          ),
+          ...translateSearchKeyword('settings.experimental.bunAotRuntime.kw.bun', 'bun'),
+          ...translateSearchKeyword('settings.experimental.bunAotRuntime.kw.aot', 'aot'),
+          ...translateSearchKeyword('settings.experimental.bunAotRuntime.kw.runtime', 'runtime'),
+          ...translateSearchKeyword('settings.experimental.bunAotRuntime.kw.memory', 'memory'),
+          ...translateSearchKeyword(
+            'settings.experimental.bunAotRuntime.kw.performance',
+            'performance'
+          ),
+          ...translateSearchKeyword('settings.experimental.bunAotRuntime.kw.startup', 'startup')
+        ]
+      }
     }) satisfies Record<string, SettingsSearchEntry>
 )
 
 /** Experiments new users no longer see. Their rows and search entries stay only for people who
  *  already turned them on, so nobody loses a feature they use. */
-export type OptInOnlyExperimentKey = 'agentDashboard'
+export type OptInOnlyExperimentKey = 'agentDashboard' | 'bunAotRuntime'
 
 export type OptInOnlyExperimentVisibility = Record<OptInOnlyExperimentKey, boolean>
 
@@ -179,7 +201,9 @@ export function getOptInOnlyExperimentVisibility(
     | Partial<
         Pick<
           GlobalSettings,
-          'experimentalAgentDashboardPopout' | 'experimentalAgentDashboardEverEnabled'
+          | 'experimentalAgentDashboardPopout'
+          | 'experimentalAgentDashboardEverEnabled'
+          | 'experimentalBunAotRuntime'
         >
       >
     | null
@@ -188,12 +212,13 @@ export function getOptInOnlyExperimentVisibility(
   return {
     agentDashboard:
       settings?.experimentalAgentDashboardPopout === true ||
-      settings?.experimentalAgentDashboardEverEnabled === true
+      settings?.experimentalAgentDashboardEverEnabled === true,
+    bunAotRuntime: settings?.experimentalBunAotRuntime === true
   }
 }
 
 function isOptInOnlyExperimentKey(key: string): key is OptInOnlyExperimentKey {
-  return key === 'agentDashboard'
+  return key === 'agentDashboard' || key === 'bunAotRuntime'
 }
 
 const getAvailableExperimentalSearchEntries = createLocalizedCatalog(

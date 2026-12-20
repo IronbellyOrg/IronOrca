@@ -21,14 +21,12 @@ type FloatingTerminalPanelGeometryInput = Pick<
   | 'maximized'
   | 'stagedBoundsRef'
   | 'lastPersistedBoundsRef'
-  | 'setMarkdownCwd'
 > &
   Pick<
     FloatingTerminalPanelStoreState,
     'floatingTerminalCwd' | 'setFloatingWorkspacePath' | 'runtimeEnvironmentKey'
   > & {
     needsTerminalCwd: boolean
-    needsMarkdownCwd: boolean
   }
 
 export function useFloatingTerminalPanelGeometry({
@@ -39,11 +37,14 @@ export function useFloatingTerminalPanelGeometry({
   stagedBoundsRef,
   lastPersistedBoundsRef,
   setFloatingWorkspacePath,
-  setMarkdownCwd,
   floatingTerminalCwd,
+<<<<<<< HEAD
   runtimeEnvironmentKey,
   needsTerminalCwd,
   needsMarkdownCwd
+=======
+  needsTerminalCwd
+>>>>>>> 9e391d93703592dabfb638e4a057bd48c2c52d3e
 }: FloatingTerminalPanelGeometryInput) {
   const persistUserBounds = useCallback(
     (nextBounds: FloatingTerminalPanelCommittedBounds): void => {
@@ -111,6 +112,7 @@ export function useFloatingTerminalPanelGeometry({
   }, [reconcileBounds])
 
   // Latch resolved and in-flight directory lookups so rapid open/close cycles never overlap, repeat, or publish stale results.
+<<<<<<< HEAD
   // aidev02: the web client resolves both directories on the paired runtime, unknown until the
   // environment is, so the runtime environment is part of the latch identity (desktop: constant).
   const cwdRequestKey = `${runtimeEnvironmentKey}\0${floatingTerminalCwd}`
@@ -120,6 +122,11 @@ export function useFloatingTerminalPanelGeometry({
   const latestRuntimeKeyRef = useRef<string>(runtimeEnvironmentKey)
   const markdownCwdLoadedKeyRef = useRef<string | undefined>(undefined)
   const markdownCwdInFlightKeyRef = useRef<string | undefined>(undefined)
+=======
+  const latestCwdSettingRef = useRef<string>(floatingTerminalCwd)
+  const loadedCwdSettingRef = useRef<string | undefined>(undefined)
+  const inFlightCwdSettingRef = useRef<string | undefined>(undefined)
+>>>>>>> 9e391d93703592dabfb638e4a057bd48c2c52d3e
   const mountedRef = useRef(true)
 
   useEffect(() => {
@@ -168,6 +175,7 @@ export function useFloatingTerminalPanelGeometry({
       })
   }, [cwdRequestKey, floatingTerminalCwd, needsTerminalCwd, setFloatingWorkspacePath])
 
+<<<<<<< HEAD
   useEffect(() => {
     latestRuntimeKeyRef.current = runtimeEnvironmentKey
     if (
@@ -198,5 +206,7 @@ export function useFloatingTerminalPanelGeometry({
       })
   }, [needsMarkdownCwd, runtimeEnvironmentKey, setMarkdownCwd])
 
+=======
+>>>>>>> 9e391d93703592dabfb638e4a057bd48c2c52d3e
   return { previewUserBounds, commitUserBounds }
 }

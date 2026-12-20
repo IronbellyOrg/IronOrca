@@ -7,6 +7,7 @@ import type { RuntimeRepositoryForkBackfill } from '../repositories/runtime-repo
 import type { RuntimeRepositoryRegistrationController } from '../repositories/runtime-repository-registration-controller'
 import type { RuntimeRepositorySettingsController } from '../repositories/runtime-repository-settings-controller'
 import type { RuntimeRepositorySparsePresets } from '../repositories/runtime-repository-sparse-presets'
+<<<<<<< HEAD
 import { getRuntimeHostCreateProjectParent } from '../repositories/default-create-project-parent'
 
 function createLazyController<T>(load: () => Promise<T>): () => Promise<T> {
@@ -24,12 +25,16 @@ function createLazyController<T>(load: () => Promise<T>): () => Promise<T> {
     return promise
   }
 }
+=======
+import { getDefaultCreateProjectParent } from '../repositories/default-create-project-parent'
+import { memoizeSuccessfulLoad } from '../../../shared/concurrency/memoize-successful-load'
+>>>>>>> 9e391d93703592dabfb638e4a057bd48c2c52d3e
 
 export class LazyRuntimeNestedRepoImport {
   private readonly load: () => Promise<RuntimeNestedRepoImport>
 
   constructor(deps: ConstructorParameters<typeof RuntimeNestedRepoImport>[0]) {
-    this.load = createLazyController(async () => {
+    this.load = memoizeSuccessfulLoad(async () => {
       const { RuntimeNestedRepoImport: Ctor } =
         await import('../repositories/runtime-nested-repo-import')
       return new Ctor(deps)
@@ -45,7 +50,7 @@ export class LazyRuntimeRepositoryCloneController {
   private readonly load: () => Promise<RuntimeRepositoryCloneController>
 
   constructor(deps: ConstructorParameters<typeof RuntimeRepositoryCloneController>[0]) {
-    this.load = createLazyController(async () => {
+    this.load = memoizeSuccessfulLoad(async () => {
       const { RuntimeRepositoryCloneController: Ctor } =
         await import('../repositories/runtime-repository-clone-controller')
       return new Ctor(deps)
@@ -72,7 +77,7 @@ export class LazyRuntimeRepositorySparsePresets {
   private readonly load: () => Promise<RuntimeRepositorySparsePresets>
 
   constructor(deps: ConstructorParameters<typeof RuntimeRepositorySparsePresets>[0]) {
-    this.load = createLazyController(async () => {
+    this.load = memoizeSuccessfulLoad(async () => {
       const { RuntimeRepositorySparsePresets: Ctor } =
         await import('../repositories/runtime-repository-sparse-presets')
       return new Ctor(deps)
@@ -93,7 +98,7 @@ export class LazyRuntimeRepositoryRefQueries {
   private readonly load: () => Promise<RuntimeRepositoryRefQueries>
 
   constructor(deps: ConstructorParameters<typeof RuntimeRepositoryRefQueries>[0]) {
-    this.load = createLazyController(async () => {
+    this.load = memoizeSuccessfulLoad(async () => {
       const { RuntimeRepositoryRefQueries: Ctor } =
         await import('../repositories/runtime-repository-ref-queries')
       return new Ctor(deps)
@@ -108,7 +113,7 @@ export class LazyRuntimeRepositoryRefQueries {
 }
 
 export class LazyRuntimeServerEnvironmentCommands {
-  private readonly load = createLazyController(async () => {
+  private readonly load = memoizeSuccessfulLoad(async () => {
     const { RuntimeServerEnvironmentCommands: Ctor } =
       await import('../files/server-browse/runtime-server-environment-commands')
     return new Ctor()
@@ -125,7 +130,7 @@ export class LazyRuntimeAiVaultCommands {
   private readonly load: () => Promise<RuntimeAiVaultCommands>
 
   constructor(prepare: ConstructorParameters<typeof RuntimeAiVaultCommands>[0]) {
-    this.load = createLazyController(async () => {
+    this.load = memoizeSuccessfulLoad(async () => {
       const { RuntimeAiVaultCommands: Ctor } =
         await import('../integrations/ai-vault/runtime-ai-vault-commands')
       return new Ctor(prepare)
@@ -149,7 +154,7 @@ export class LazyRuntimeRepositoryRegistrationController {
   constructor(
     private readonly deps: ConstructorParameters<typeof RuntimeRepositoryRegistrationController>[0]
   ) {
-    this.load = createLazyController(async () => {
+    this.load = memoizeSuccessfulLoad(async () => {
       const { RuntimeRepositoryRegistrationController: Ctor } =
         await import('../repositories/runtime-repository-registration-controller')
       return new Ctor(deps)
@@ -177,7 +182,7 @@ export class LazyRuntimeRepositorySettingsController {
   constructor(
     private readonly deps: ConstructorParameters<typeof RuntimeRepositorySettingsController>[0]
   ) {
-    this.load = createLazyController(async () => {
+    this.load = memoizeSuccessfulLoad(async () => {
       const { RuntimeRepositorySettingsController: Ctor } =
         await import('../repositories/runtime-repository-settings-controller')
       return new Ctor(deps)
@@ -221,7 +226,7 @@ export class LazyRuntimeRepositoryForkBackfill {
     private readonly getStore: ConstructorParameters<typeof RuntimeRepositoryForkBackfill>[0],
     notifyChanged: ConstructorParameters<typeof RuntimeRepositoryForkBackfill>[1]
   ) {
-    this.load = createLazyController(async () => {
+    this.load = memoizeSuccessfulLoad(async () => {
       const { RuntimeRepositoryForkBackfill: Ctor } =
         await import('../repositories/runtime-repository-fork-backfill')
       return new Ctor(getStore, notifyChanged)

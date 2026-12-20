@@ -1,5 +1,5 @@
-import { useCallback } from 'react'
 import { toast } from 'sonner'
+<<<<<<< HEAD
 import { resolveGroupTabFromVisibleId } from '@/components/tab-group/workspace-model/tab-group-visible-id'
 import { getConnectionId } from '@/lib/workspace/ownership/connection-context'
 import { createUntitledMarkdownFileWithTemplateSelection } from '@/lib/editor/file-operations/create-untitled-markdown'
@@ -9,16 +9,19 @@ import { extractIpcErrorMessage } from '@/runtime/errors/ipc-error'
 import { focusTerminalTabSurface } from '@/components/terminal-pane/input/focus/focus-terminal-tab-surface'
 import { createNonSecureContextUuid as createBrowserUuid } from '../../../../../shared/identifiers/non-secure-context-uuid'
 import { getWebFloatingRuntimeOwner } from '@/lib/workspace/ownership/terminal-worktree-route'
+=======
+>>>>>>> 9e391d93703592dabfb638e4a057bd48c2c52d3e
 import { translate } from '@/i18n/i18n'
+import { extractIpcErrorMessage } from '@/runtime/errors/ipc-error'
 import { useAppStore } from '@/store/index'
+import { openNewTerminalTabInWorkspace } from '@/store/terminals/tabs/creation/terminal-active-workspace-creation'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
-import type { FloatingWorkspaceChromeModel } from './use-floating-workspace-chrome-model'
-import type { FloatingTerminalPanelLocalState } from '../state/use-floating-terminal-panel-local-state'
-import type { FloatingTerminalPanelStoreState } from '../state/use-floating-terminal-panel-store-state'
-import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
+import { openDocumentInFloatingWorkspace } from './open-document-in-floating-workspace'
 
-const LOCAL_TARGET: RuntimeClientTarget = { kind: 'local' }
+const focusedFloatingGroupId = (): string | undefined =>
+  useAppStore.getState().activeGroupIdByWorktree[FLOATING_TERMINAL_WORKTREE_ID]
 
+<<<<<<< HEAD
 type FloatingTerminalCreateActionsInput = Pick<
   FloatingTerminalPanelStoreState,
   | 'activateTab'
@@ -141,15 +144,40 @@ export function useFloatingTerminalCreateActions({
   }, [activeGroup, markdownCwd, openFile])
 
   const openFloatingMarkdownTab = useCallback(() => {
+=======
+/** Floating creation goes through the shared workspace commands in the focused floating group; an empty
+ *  panel has none, so the floating ID stands in for it. */
+export const floatingTerminalCreateActions = {
+  createFloatingTerminalTab: (): void => {
+    void openNewTerminalTabInWorkspace(
+      useAppStore.getState,
+      FLOATING_TERMINAL_WORKTREE_ID,
+      focusedFloatingGroupId()
+    )
+  },
+  createFloatingBrowserTab: (): void => {
+    void useAppStore
+      .getState()
+      .openNewBrowserTabInActiveWorkspace(focusedFloatingGroupId() ?? FLOATING_TERMINAL_WORKTREE_ID)
+      .catch((error) => {
+        toast.error(error instanceof Error ? error.message : String(error))
+      })
+  },
+  createFloatingMarkdownTab: (): void => {
+    void useAppStore
+      .getState()
+      .openNewMarkdownInActiveWorkspace(focusedFloatingGroupId() ?? FLOATING_TERMINAL_WORKTREE_ID)
+  },
+  openFloatingMarkdownTab: (groupId?: string): void => {
+>>>>>>> 9e391d93703592dabfb638e4a057bd48c2c52d3e
     void (async () => {
       try {
         const document = await window.api.app.pickFloatingMarkdownDocument()
-        if (!document) {
-          return
+        if (document) {
+          openDocumentInFloatingWorkspace(useAppStore.getState().openFile, document, {
+            targetGroupId: groupId ?? focusedFloatingGroupId()
+          })
         }
-        openDocumentInFloatingWorkspace(openFile, document, {
-          targetGroupId: activeGroup?.id
-        })
       } catch (error) {
         toast.error(
           extractIpcErrorMessage(
@@ -162,15 +190,7 @@ export function useFloatingTerminalCreateActions({
         )
       }
     })()
-  }, [activeGroup, openFile])
-
-  return {
-    activateFloatingItem,
-    createFloatingTerminalTab,
-    createFloatingBrowserTab,
-    createFloatingMarkdownTab,
-    openFloatingMarkdownTab
   }
 }
 
-export type FloatingTerminalCreateActions = ReturnType<typeof useFloatingTerminalCreateActions>
+export type FloatingTerminalCreateActions = typeof floatingTerminalCreateActions
