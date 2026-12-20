@@ -27,7 +27,9 @@ const mocks = vi.hoisted(() => {
     fetchOrcaProfileAuthStatus: vi.fn()
   }
   const useAppStore = Object.assign((selector: (s: typeof state) => unknown) => selector(state), {
-    getState: () => state
+    getState: () => state,
+    // Why: v1.4.312's useAppStoreKey subscribes to the store; this state never changes.
+    subscribe: () => () => {}
   })
   const paired: { latestPairedDevicesProps: PairedDevicesProps | null } = {
     latestPairedDevicesProps: null
@@ -44,7 +46,10 @@ const mocks = vi.hoisted(() => {
 
 vi.mock('@/store', () => ({ useAppStore: mocks.useAppStore }))
 vi.mock('../../../store', () => ({ useAppStore: mocks.useAppStore }))
-vi.mock('@/i18n/i18n', () => ({ translate: (_key: string, fallback: string) => fallback }))
+vi.mock('@/i18n/i18n', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  translate: (_key: string, fallback: string) => fallback
+}))
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }))
 vi.mock('../../mobile/pairing/mobile-pairing-device-polling', () => ({
   useMobilePairingDevicePolling: vi.fn()

@@ -42,6 +42,12 @@ async function createVia(
       run: (worktree: string | undefined, handle: string | undefined) => Promise<unknown>
     ) => run(canonicalSelector, undefined)
   )
+  // v1.4.312 runs terminal.create as a layout write (layout-write-method.ts:41-42); the runtime answers
+  // with the handler's result plus its frame position (structured-session-tab-close.ts:68-71).
+  const answerLayoutWrite = async <T extends object>(request: () => Promise<T>) => ({
+    ...(await request()),
+    frameSeq: 1
+  })
   const method = eraseRpcMethods(TERMINAL_METHODS).find(
     (candidate) => candidate.name === 'terminal.create'
   )
@@ -50,9 +56,9 @@ async function createVia(
   }
   await method.handler(
     method.params.parse({ worktree: canonicalSelector, ...params }),
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: of runtime this path uses only createTerminal, dedupeTerminalCreate and tabListHolderOf; other context fields are optional or come from ...context.
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: of runtime this path uses only createTerminal, dedupeTerminalCreate, tabListHolderOf and answerLayoutWrite; other context fields are optional or come from ...context.
     {
-      runtime: { createTerminal, dedupeTerminalCreate, tabListHolderOf },
+      runtime: { createTerminal, dedupeTerminalCreate, tabListHolderOf, answerLayoutWrite },
       ...context
     } as unknown as RpcContext,
     vi.fn()
