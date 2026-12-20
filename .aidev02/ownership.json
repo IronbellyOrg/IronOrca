@@ -37,7 +37,8 @@
         "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-coordinator.aidev02.test.ts",
         "src/main/persistence/loading-store/profile-loading/normalize-loaded-profile-state.ts",
         "src/shared/settings/global-settings-fork-fields.ts",
-        "src/shared/settings/default-global-settings-fork.ts"
+        "src/shared/settings/default-global-settings-fork.ts",
+        "src/renderer/src/web/testing/web-preload-api-test-harness.ts"
       ],
       "id": "agent-sleep",
       "known_conflicts": [
@@ -201,7 +202,7 @@
         "src/renderer/src/lib/editor/file-operations/editor-file-operation-owner-web-floating.test.ts",
         "src/renderer/src/lib/editor/file-operations/editor-file-operation-owner.ts",
         "src/renderer/src/components/floating-terminal/workspace/floating-workspace-tab-creation-web-markdown.test.ts",
-        "src/renderer/src/components/floating-terminal/workspace/floating-workspace-tab-creation.ts",
+        "src/renderer/src/store/slices/editor/opening/untitled-file-creation.ts",
         "src/renderer/src/lib/workspace/ownership/terminal-worktree-route-web-floating.test.ts",
         "src/renderer/src/lib/workspace/ownership/terminal-worktree-route.ts",
         "src/renderer/src/runtime/files/reads/runtime-file-read-client.ts",
@@ -253,10 +254,17 @@
         "src/renderer/src/i18n/locales/pt.json",
         "src/renderer/src/i18n/locales/ru.json",
         "src/renderer/src/i18n/locales/tr.json",
-        "src/renderer/src/i18n/locales/zh-Hant.json"
+        "src/renderer/src/i18n/locales/zh-Hant.json",
+        "src/renderer/src/web/testing/web-preload-api-test-harness.ts"
       ],
       "id": "defaults-and-floating-workspace",
-      "known_conflicts": [],
+      "known_conflicts": [
+        {
+          "path": "src/renderer/src/store/slices/editor/opening/untitled-file-creation.ts",
+          "policy": "Keep the aidev02 block in createUntitledFloatingFile: on the web client floating files are created on the paired runtime (getWebFloatingRuntimeOwner target, runtimeEnvironmentId on the opened file, suppressActiveRuntimeFallback only without an owner) and an empty notes directory shows the notes-directory-unavailable toast",
+          "ref": "IronOrca#47"
+        }
+      ],
       "live": [
         "A new profile opens with the redacted defaults (workspaces folder, native chat defaults)",
         "A floating terminal opens in the requested directory",
@@ -267,7 +275,12 @@
         "e2e": [
           "tests/layout-owner-e2e/paired-desktop-server-layout-writes.spec.ts::paired desktop writes to a switch-on server’s workspace land in its main > close, rename, split and create change the server’s layout, drawn from its frames",
           "tests/layout-owner-e2e/paired-desktop-server-editor-handover.spec.ts::paired desktop hands its editor tabs to a switch-on server > a tab opened while mirror-drawn survives the server’s frames and is the server’s",
-          "tests/layout-owner-e2e/editor-model-host-isolation.spec.ts::keeps same-path host models and undo history separate"
+          "tests/layout-owner-e2e/editor-model-host-isolation.spec.ts::keeps same-path host models and undo history separate",
+          "tests/layout-owner-e2e/workspace-layout-oracle.spec.ts::layout oracle: create-tab",
+          "tests/layout-owner-e2e/workspace-layout-oracle.spec.ts::layout oracle: split-right-down",
+          "tests/layout-owner-e2e/workspace-layout-oracle.spec.ts::layout oracle: close-tab",
+          "tests/layout-owner-e2e/workspace-layout-oracle.spec.ts::layout oracle: cli-create-rename-close",
+          "tests/layout-owner-e2e/workspace-layout-oracle.spec.ts::layout oracle: client-create-split-close"
         ],
         "recipe": [
           "src/main/runtime/rpc/methods/terminal/terminal-create-floating-cwd.test.ts::terminal.create floating cwd also accepts the bare floating sentinel",
@@ -332,7 +345,7 @@
           "src/renderer/src/lib/editor/file-operations/editor-file-operation-owner-web-floating.test.ts::web floating workspace file owner (#325) keeps the paired owner on the opened note, so reads and saves go to the runtime",
           "src/renderer/src/lib/editor/file-operations/editor-file-operation-owner-web-floating.test.ts::web floating workspace file owner (#325) routes floating workspace files to the paired runtime on web",
           "src/renderer/src/lib/editor/file-operations/editor-file-operation-owner-web-floating.test.ts::web floating workspace file owner (#325) stays local on Electron",
-          "src/renderer/src/components/floating-terminal/workspace/floating-workspace-tab-creation-web-markdown.test.ts::floating New Markdown on web (#325) asks again when the notes directory was not resolved earlier",
+          "src/renderer/src/components/floating-terminal/workspace/floating-workspace-tab-creation-web-markdown.test.ts::floating New Markdown on web (#325) creates the note on the paired runtime and opens it as that runtime's file",
           "src/renderer/src/components/floating-terminal/workspace/floating-workspace-tab-creation-web-markdown.test.ts::floating New Markdown on web (#325) stays local and suppresses the runtime fallback on Electron",
           "src/renderer/src/lib/workspace/ownership/terminal-worktree-route-web-floating.test.ts::resolveTerminalPaneSpawnRoute (pty connect time) is identical to the shared route for folder workspaces and unknown worktrees",
           "src/renderer/src/lib/workspace/ownership/terminal-worktree-route-web-floating.test.ts::resolveTerminalPaneSpawnRoute (pty connect time) keeps the floating terminal local with a resolver that finds no environment",
@@ -430,9 +443,9 @@
           "src/renderer/src/components/sidebar/project-admission/create/CreateProjectLocationField.aidev02.test.tsx::aidev02 CreateProjectLocationField manual entry suggests /home/coder/workspaces as the example location for a typed host path",
           "src/renderer/src/components/terminal-pane/snapshots/terminal-shutdown-layout-capture.aidev02.test.ts::aidev02 park-time capture at the shipped 25,000-row scrollback serializes a bounded number of passes and keeps a tail near the byte cap",
           "src/renderer/src/components/floating-terminal/geometry/use-floating-terminal-panel-geometry.markdown-cwd.aidev02.test.tsx::aidev02 floating markdown directory resolution resolves the markdown directory again once the runtime environment is known",
-          "src/renderer/src/components/floating-terminal/geometry/use-floating-terminal-panel-geometry.markdown-cwd.aidev02.test.tsx::aidev02 floating markdown directory resolution does not resolve again for a re-render with the same runtime environment",
-          "src/renderer/src/components/floating-terminal/geometry/use-floating-terminal-panel-geometry.markdown-cwd.aidev02.test.tsx::aidev02 floating markdown directory resolution does not resolve while no markdown directory is needed",
-          "src/renderer/src/components/floating-terminal/geometry/use-floating-terminal-panel-geometry.markdown-cwd.aidev02.test.tsx::aidev02 floating markdown directory resolution drops a directory that resolves after the runtime environment changed",
+          "src/renderer/src/components/floating-terminal/geometry/use-floating-terminal-panel-geometry.markdown-cwd.aidev02.test.tsx::aidev02 floating markdown directory resolution asks for the directory on every create instead of reusing an earlier answer",
+          "src/renderer/src/components/floating-terminal/geometry/use-floating-terminal-panel-geometry.markdown-cwd.aidev02.test.tsx::aidev02 floating markdown directory resolution says the notes directory is not available yet instead of doing nothing",
+          "src/renderer/src/components/floating-terminal/geometry/use-floating-terminal-panel-geometry.markdown-cwd.aidev02.test.tsx::aidev02 floating markdown directory resolution turns a failed directory lookup into an error toast, not an unhandled rejection",
           "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults ships the fork editor, terminal, diff and tab defaults",
           "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults turns right-click paste on whatever the platform is",
           "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults ships session search on with a 15 day history window",
@@ -536,9 +549,9 @@
           "src/renderer/src/components/sidebar/project-admission/create/CreateProjectLocationField.aidev02.test.tsx::aidev02 CreateProjectLocationField manual entry suggests /home/coder/workspaces as the example location for a typed host path",
           "src/renderer/src/components/terminal-pane/snapshots/terminal-shutdown-layout-capture.aidev02.test.ts::aidev02 park-time capture at the shipped 25,000-row scrollback serializes a bounded number of passes and keeps a tail near the byte cap",
           "src/renderer/src/components/floating-terminal/geometry/use-floating-terminal-panel-geometry.markdown-cwd.aidev02.test.tsx::aidev02 floating markdown directory resolution resolves the markdown directory again once the runtime environment is known",
-          "src/renderer/src/components/floating-terminal/geometry/use-floating-terminal-panel-geometry.markdown-cwd.aidev02.test.tsx::aidev02 floating markdown directory resolution does not resolve again for a re-render with the same runtime environment",
-          "src/renderer/src/components/floating-terminal/geometry/use-floating-terminal-panel-geometry.markdown-cwd.aidev02.test.tsx::aidev02 floating markdown directory resolution does not resolve while no markdown directory is needed",
-          "src/renderer/src/components/floating-terminal/geometry/use-floating-terminal-panel-geometry.markdown-cwd.aidev02.test.tsx::aidev02 floating markdown directory resolution drops a directory that resolves after the runtime environment changed",
+          "src/renderer/src/components/floating-terminal/geometry/use-floating-terminal-panel-geometry.markdown-cwd.aidev02.test.tsx::aidev02 floating markdown directory resolution asks for the directory on every create instead of reusing an earlier answer",
+          "src/renderer/src/components/floating-terminal/geometry/use-floating-terminal-panel-geometry.markdown-cwd.aidev02.test.tsx::aidev02 floating markdown directory resolution says the notes directory is not available yet instead of doing nothing",
+          "src/renderer/src/components/floating-terminal/geometry/use-floating-terminal-panel-geometry.markdown-cwd.aidev02.test.tsx::aidev02 floating markdown directory resolution turns a failed directory lookup into an error toast, not an unhandled rejection",
           "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults ships the fork editor, terminal, diff and tab defaults",
           "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults turns right-click paste on whatever the platform is",
           "src/shared/orca-profiles/constants.aidev02-defaults.test.ts::aidev02 shipped defaults ships session search on with a 15 day history window",
@@ -848,7 +861,13 @@
         "src/main/runtime/rpc/server/runtime-rpc-mobile-pairing-dispatch.ts"
       ],
       "id": "mobile-pairing",
-      "known_conflicts": [],
+      "known_conflicts": [
+        {
+          "path": "src/renderer/src/web/preload-api/host-capabilities/web-mobile-api.ts",
+          "policy": "Keep the fork mobile.pairing.* owner-route client exactly as at the fork tip (fixed error messages, listPairingEndpoints, pending codes listed, rejects on runtime loss); do not take upstream's pairing.pairedDesktop.* client",
+          "ref": "IronOrca#47"
+        }
+      ],
       "live": [
         "Pair a phone with the owner offer, reconnect it, see it listed for the owner, revoke it; a delegated phone cannot manage pairings"
       ],
@@ -1013,6 +1032,11 @@
     {
       "behavior": "agent-sleep",
       "gap": "The coordinator and planner unit tests of upstream (agent-hibernation-coordinator.test.ts deleted, agent-hibernation-planner.test.ts moved to lib/agent-session/hibernation/) are not in the surviving fork tests; the fork planner-coordinator test covers the protected coordinator while a worker is open or unknown, and the settings tests cover default on, conversion, opt-out and the custom timeout.",
+      "signed_off_by": null
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "gap": "End-to-end (IronOrca issue 47): upstream v1.4.310 deleted the three layout-owner specs listed in tests.e2e (b7c176b0faf, Main-owned layout and multiple windows (#63447)) and named no replacement. The fork keeps its own copies, repaired only by dropping the removed ORCA_LAYOUT_OWNER switch import and skip (main-owned layout is always on at v1.4.312); they exist only in the candidate, so the proof can run them on the candidate only. Upstream's workspace-layout-oracle.spec.ts is listed for close, rename, split and create landing in main's layout (create-tab, split-right-down, close-tab, cli-create-rename-close, client-create-split-close); it drives the local window, the CLI and paired RPC clients, not a paired Electron desktop drawing a server workspace from its frames, and it sees no fork default (no terminal right-click, no editor draft). No v1.4.312 spec covers a paired desktop writing into a current server's frame-drawn workspace, editor handover or same-path host model isolation; only the fork copies do.",
       "signed_off_by": null
     }
   ],
@@ -2294,6 +2318,11 @@
       "old_path": "src/shared/wsl-move/wsl-move-storage-dispositions.ts",
       "reason": "The fork added one row to this table, for web-floating-workspace.ts, and the file went over the 300-line limit with it. The row is dropped on purpose: web-floating-workspace.ts now reads and writes its marker through web-storage.ts, which the table already lists, so this file is upstream's again (hosted run 48914856610, oxlint max-lines).",
       "replacement": "src/renderer/src/web/preload-api/web-storage.ts"
+    },
+    {
+      "old_path": "src/renderer/src/components/floating-terminal/workspace/floating-workspace-tab-creation.ts",
+      "reason": "Listed for defaults-and-floating-workspace. Upstream deleted it in 4dedffebbba (Create floating tabs through the shared store helpers (#60030)), first tagged in v1.4.299 and ported with v1.4.312: floating terminal and browser creation moved to floatingTerminalCreateActions and floating New Markdown to createUntitledFloatingFile. The fork's web routing of the floating note (paired-runtime target, runtimeEnvironmentId on the opened file, suppressActiveRuntimeFallback only without an owner, the notes-directory-unavailable toast) moved into createUntitledFloatingFile; asking again for an unresolved notes directory is done upstream there, on every create. IronOrca issue 47.",
+      "replacement": "src/renderer/src/store/slices/editor/opening/untitled-file-creation.ts"
     }
   ],
   "rows": [
@@ -2539,7 +2568,7 @@
     },
     {
       "behavior": "defaults-and-floating-workspace",
-      "path": "src/renderer/src/components/floating-terminal/workspace/floating-workspace-tab-creation.ts"
+      "path": "src/renderer/src/store/slices/editor/opening/untitled-file-creation.ts"
     },
     {
       "behavior": "defaults-and-floating-workspace",
@@ -2952,6 +2981,14 @@
     {
       "behavior": "mobile-pairing",
       "path": "src/main/runtime/rpc/server/runtime-rpc-mobile-pairing-dispatch.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/web/testing/web-preload-api-test-harness.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/renderer/src/web/testing/web-preload-api-test-harness.ts"
     }
   ],
   "schema": "aidev02.ownership.v1",
@@ -2980,8 +3017,16 @@
       "ee15f804e103fcdbf10504c31ac26248399aaa40",
       "2fecdc43d0caf19db9993a78aa6d8cbb4a366c02",
       "bd14e943b5bd498fbb10515b06b5f2e029123545",
-      "7dfb9133af675376738341fd948e28a7be950190"
+      "7dfb9133af675376738341fd948e28a7be950190",
+      "d498a71b3ed550f593997114650b77bd4f19bca5",
+      "bbb5ada4d01cf1a8a509dd32aea5223dcbaa8379",
+      "685025cf8d66c1c1775b32f1f7064f1612d622b7",
+      "74da928e08f531892edb42a48c4dbb45164fd6a6",
+      "2b7b447866285509f7eff3e82495399fc74f3030",
+      "7208178b21408a1db0b523b884a62e661f9a6f1d",
+      "411e8e344c832fda1fd4818d7ea432402bc96225",
+      "d4397e74025928762ee6d108405215ec7cdeaa28"
     ],
-    "reason": "Typecheck repairs for the casts of the added tests and for the floating note root fallback: they change test files and one fallback that other behaviors own, and no behavior of its own; fork infrastructure (commits 8f73393f, 32b43e22, d803a768 and d9ffa683): IronOrca issue 2 fork-boundary guard and secret scan, and IronOrca issue 21 fork guard upstream update mode, no application code; the one-line import repair of the fork guard test config/scripts/ironorca-upstream-proof.test.mjs after upstream moved its module (commit 508462f3, approved by the coordinator orca-updates, 10 Dec 9:45 PM Central); hosted-run fix-ups of the fork tests found by the proof run (commit 1087002b: a mock type in the revoke-label test); the one-line seed of the empty disabled-agent list in upstream tab-bar-create-menu-lazy.test.tsx (commit a093504a): our default disables aug, and a changed disabled list makes the store drop the agent detection that the test seeds in the same write, so the menu opened without agent rows (decision of the coordinator, 11 Dec 2026, option 2), and the removal of the throwaway diagnostic test that found it (commit 844fc05c); the lint ratchet baselines of the fork files found by the hosted proof run (focus-read rows 6 and 15, one whole-workspace-walk row, nine path-literal lines for the nested-worker-depth paths named in the proof workflow, signed off by the coordinator orca-updates, 11 Dec 2026) (commit 652f63fc); the split of eight upstream files that the fork had pushed over the 300-line limit, with the two catalog keys that nothing references any more (commit 0a53df54), and the SAFETY comments on three fork test assertions (commit 1e84b054); the Agent sleep marker test that now runs the loader chain instead of one function (commit 06bb617b); the formatter fix of the fork register .github/ironorca/register.yml, two reason lines re-quoted the way the pinned oxfmt 0.79.0 wants, no behavior (commit bc94cf17, IronOrca pull request 25, 12 Dec 2026); the root-folder anchor .dev/README.md, one documentation file so that later fork pull requests can carry their work records under .dev/ (commit 5b527cee, IronOrca issue 32); the fork deletes upstream's redundant delegatedPhoneServerOffers stub and its two imports from src/main/runtime/rpc/server/runtime-rpc-websocket-dispatch.ts so that the merged file stays at 295 of 300 counted lines for upstream v1.4.296 to v1.4.299 (IronOrca issue 32); the formatter pass over the issue 32 work records under .dev/tasks/, whitespace only, no behavior (commit 2fecdc43, IronOrca issue 32); the plan package, ledger and evidence logs of the issue 36 ownership check fix under .dev/tasks/, records only, no behavior (commit bd14e943, IronOrca issue 36); the re-recorded plan digest in the return contract of that package, one line, no behavior (commit 7dfb9133, IronOrca issue 36)"
+    "reason": "Typecheck repairs for the casts of the added tests and for the floating note root fallback: they change test files and one fallback that other behaviors own, and no behavior of its own; fork infrastructure (commits 8f73393f, 32b43e22, d803a768 and d9ffa683): IronOrca issue 2 fork-boundary guard and secret scan, and IronOrca issue 21 fork guard upstream update mode, no application code; the one-line import repair of the fork guard test config/scripts/ironorca-upstream-proof.test.mjs after upstream moved its module (commit 508462f3, approved by the coordinator orca-updates, 10 Dec 9:45 PM Central); hosted-run fix-ups of the fork tests found by the proof run (commit 1087002b: a mock type in the revoke-label test); the one-line seed of the empty disabled-agent list in upstream tab-bar-create-menu-lazy.test.tsx (commit a093504a): our default disables aug, and a changed disabled list makes the store drop the agent detection that the test seeds in the same write, so the menu opened without agent rows (decision of the coordinator, 11 Dec 2026, option 2), and the removal of the throwaway diagnostic test that found it (commit 844fc05c); the lint ratchet baselines of the fork files found by the hosted proof run (focus-read rows 6 and 15, one whole-workspace-walk row, nine path-literal lines for the nested-worker-depth paths named in the proof workflow, signed off by the coordinator orca-updates, 11 Dec 2026) (commit 652f63fc); the split of eight upstream files that the fork had pushed over the 300-line limit, with the two catalog keys that nothing references any more (commit 0a53df54), and the SAFETY comments on three fork test assertions (commit 1e84b054); the Agent sleep marker test that now runs the loader chain instead of one function (commit 06bb617b); the formatter fix of the fork register .github/ironorca/register.yml, two reason lines re-quoted the way the pinned oxfmt 0.79.0 wants, no behavior (commit bc94cf17, IronOrca pull request 25, 12 Dec 2026); the root-folder anchor .dev/README.md, one documentation file so that later fork pull requests can carry their work records under .dev/ (commit 5b527cee, IronOrca issue 32); the fork deletes upstream's redundant delegatedPhoneServerOffers stub and its two imports from src/main/runtime/rpc/server/runtime-rpc-websocket-dispatch.ts so that the merged file stays at 295 of 300 counted lines for upstream v1.4.296 to v1.4.299 (IronOrca issue 32); the formatter pass over the issue 32 work records under .dev/tasks/, whitespace only, no behavior (commit 2fecdc43, IronOrca issue 32); the plan package, ledger and evidence logs of the issue 36 ownership check fix under .dev/tasks/, records only, no behavior (commit bd14e943, IronOrca issue 36); the re-recorded plan digest in the return contract of that package, one line, no behavior (commit 7dfb9133, IronOrca issue 36); the resolution of the conflicted merge of upstream v1.4.312 (IronOrca issue 47): the union of independent lines (commit d498a71b), the fork's floating-workspace web routing moved into upstream's shared creation path createUntitledFloatingFile with the matching locale, test and harness changes (commit bbb5ada4), the fork mobile pairing client kept as at the fork tip (commit 685025cf), and the three fork layout-owner specs kept with the removed ORCA_LAYOUT_OWNER switch import and skip dropped (commit 2b7b4478); the behaviors these touch keep their own commits; the coordinator-approved follow-up repairs of that merge: the fork's floating-note survival tests opened through v1.4.312's layout.apply (commit 74da928e), terminal.create's wslUserAct moved into the fork's floating-directory wrapper so terminal-lifecycle-methods.ts stays within 300 lines (commit 7208178b), and two fork survival tests given the runtime and store APIs v1.4.312 calls (commit 411e8e34); the Coder-delivered proof workflow copy (commit d4397e74)"
   }
 }
