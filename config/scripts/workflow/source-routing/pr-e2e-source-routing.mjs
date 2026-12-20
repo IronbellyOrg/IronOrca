@@ -118,6 +118,20 @@ export const PR_E2E_SOURCE_ROUTES = [
       /^(?:src\/shared\/(?:remote-runtime\/(?:(?:pairing|protocol|requests|rpc|session-graph|host-status)\/|control\/remote-runtime-shared-control-(?:reconnect|frame-dispatch)\.ts$|remote-runtime-(?:client-|pty-id|sealed-frame|passthrough-socket|socket-|connect-bound))|workspace-layout\/(?:published-layout\/(?:layout-intents-capability|server-layout-ids|workspace-layout-stream-frames|workspace-layout-published|workspace-layout-from-published)\.ts$|terminal-surface-id\.ts$)|rpc-contract\/(?:workspace-layout|session-tabs)\/)|src\/main\/(?:runtime\/(?:client\/(?:runtime-client-(?:state|disconnect)\.ts$|runtime-subscription-registry\.ts$|events\/|navigation\/client-session-tab-)|workspace-layout\/)|ipc\/runtime-environments\/(?:runtime-environments\.ts$|(?:catalog|connections|pairing|requests|status|subscriptions|workspace-layout)\/))|src\/renderer\/src\/runtime\/(?:web-session-tabs-sync\/|workspace-layout\/server\/|rpc\/)|tests\/layout-owner-e2e\/(?:paired-new-desktop-on-released-server\.spec\.ts$|helpers\/(?:packaged-old-orca(?:-serve)?|paired-electron-client|paired-client-runtime-environment|paired-host-terminal|paired-desktop-server-layout)\.ts$))/.test(
         file
       )
+  },
+  {
+    id: 'aidev02.paired-desktop-and-editor-model-host',
+    specs: [
+      'tests/layout-owner-e2e/editor-model-host-isolation.spec.ts',
+      'tests/layout-owner-e2e/paired-desktop-server-editor-handover.spec.ts',
+      'tests/layout-owner-e2e/paired-desktop-server-layout-writes.spec.ts'
+    ],
+    // Fork specs that upstream deleted in v1.4.310 (b7c176b0faf); a change to their shared helpers runs them.
+    matches: (file) =>
+      isProductSource(file) &&
+      /^tests\/layout-owner-e2e\/helpers\/(?:paired-desktop-server-(?:layout|terminal-tab)|paired-electron-client|headless-paired-runtime-host)\.ts$/.test(
+        file
+      )
   }
 ]
 

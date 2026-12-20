@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest'
 import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
 import { getDefaultOnboardingState } from '../../../../shared/onboarding/onboarding-defaults'
+import { DEFAULT_AI_VAULT_SEARCH_SETTINGS } from '../../../../shared/ai-vault/search/ai-vault-search-settings'
 import { getFeatureTipsAppOpenDecision } from './feature-tip-startup-gate'
 
 function decide(overrides: { onboardingSettled: boolean; contextualTourActive: boolean }) {
@@ -14,7 +15,8 @@ function decide(overrides: { onboardingSettled: boolean; contextualTourActive: b
     onboarding: { ...getDefaultOnboardingState(), closedAt: 1, outcome: 'completed' },
     persistedUIReady: true,
     promptedThisSession: false,
-    settings: getDefaultSettings('/home'),
+    // Why: aidev02 turns session search on for new profiles, which completes the session-search tip; this test needs it pending.
+    settings: { ...getDefaultSettings('/home'), aiVaultSearch: DEFAULT_AI_VAULT_SEARCH_SETTINGS },
     suppressedByOnboardingThisSession: false,
     webClient: false,
     ...overrides
