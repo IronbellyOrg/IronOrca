@@ -53,6 +53,20 @@ describe('pr-e2e-source-routing', () => {
     expect(needsLayoutCacheOracleForPrE2e(changed)).toBe(true)
   })
 
+  it('runs the three kept fork layout specs when their shared helpers change, and not for unrelated helpers', () => {
+    const forkSpecs = [
+      'tests/layout-owner-e2e/editor-model-host-isolation.spec.ts',
+      'tests/layout-owner-e2e/paired-desktop-server-editor-handover.spec.ts',
+      'tests/layout-owner-e2e/paired-desktop-server-layout-writes.spec.ts'
+    ]
+    const helper = 'tests/layout-owner-e2e/helpers/paired-desktop-server-layout.ts'
+    const unrelated = 'tests/layout-owner-e2e/helpers/orca-app.ts'
+    expect(existsSync(resolve(REPO_ROOT, helper))).toBe(true)
+    expect(existsSync(resolve(REPO_ROOT, unrelated))).toBe(true)
+    expect(selectPrE2eSpecs([helper])).toEqual(expect.arrayContaining(forkSpecs))
+    expect(selectPrE2eSpecs([unrelated])).toEqual([])
+  })
+
   it('excludes unit-only test fixtures and tests from every E2E route', () => {
     const unitOnly = [
       'src/renderer/src/runtime/workspace-layout/frames/switchon-one-commit.test-fixture.ts',
