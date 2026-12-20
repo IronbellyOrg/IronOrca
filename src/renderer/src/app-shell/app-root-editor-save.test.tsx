@@ -88,6 +88,26 @@ vi.mock('../components/bots/use-bot-slack-icons', async (importOriginal) => ({
   useBotSlackIcons: () => undefined
 }))
 
+// v1.4.312 opens every editor tab through main's `layout.apply` (handler:
+// src/main/runtime/rpc/methods/workspace-layout/workspace-layout.ts:238). For a new editor tab main
+// answers `{ ok: true, result: { tabId } }` (workspace-layout-content-commands.ts:95-96) plus the
+// frame position (layout-write-method.ts:41-45). Any other runtime call is refused.
+async function layoutApplyCall(request: {
+  method: string
+  params?: { command?: { type?: string; tabId?: string } }
+}): Promise<unknown> {
+  const command = request.params?.command
+  if (request.method !== 'layout.apply' || command?.type !== 'openEditorTab' || !command.tabId) {
+    throw new Error(`unexpected runtime call: ${request.method}`)
+  }
+  return {
+    id: 'layout-apply',
+    ok: true,
+    result: { ok: true, result: { tabId: command.tabId }, frameSeq: 1 },
+    _meta: { runtimeId: 'local' }
+  }
+}
+
 function seedNoProjectOpen(): string {
   useAppStore.setState(useAppStore.getInitialState(), true)
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: seeds only the store slices the editor save path reads.
@@ -104,7 +124,7 @@ function seedNoProjectOpen(): string {
     sshConnectionStates: new Map(),
     sshStateByEnvironment: new Map()
   } as unknown as Partial<AppState>)
-  return useAppStore.getState().openFile(
+  const id = useAppStore.getState().openFile(
     {
       filePath: `${NOTES}/untitled.md`,
       relativePath: 'untitled.md',
@@ -116,6 +136,11 @@ function seedNoProjectOpen(): string {
     },
     { preview: false, suppressActiveRuntimeFallback: false }
   )
+  // Why: openFile returns a promise only while a local file's identity is verified (#56816).
+  if (typeof id !== 'string') {
+    throw new Error('the floating note did not open synchronously')
+  }
+  return id
 }
 
 describe('editor save with no project open (#325)', () => {
@@ -123,7 +148,11 @@ describe('editor save with no project open (#325)', () => {
     calls.writes.length = 0
     setWebFloatingRuntimeOwnerResolver(() => 'web-env')
     // The host API the root and the store read while mounting; nothing in it takes part in the save.
-    vi.stubGlobal('api', { fs: { onFsChanged: () => () => {} }, gh: {} })
+    vi.stubGlobal('api', {
+      fs: { onFsChanged: () => () => {} },
+      gh: {},
+      runtime: { call: layoutApplyCall }
+    })
   })
 
   afterEach(() => {
