@@ -7,6 +7,7 @@ import {
   captureEditorFileOperationProvenance
 } from '@/lib/editor/file-operations/editor-file-operation-provenance'
 import { getEditorFileOperationContext } from '@/lib/editor/file-operations/editor-file-operation-owner'
+import { getWebFloatingRuntimeOwner } from '@/lib/workspace/ownership/terminal-worktree-route'
 import {
   createUntitledMarkdownFile,
   type UntitledMarkdownFileInfo
@@ -83,7 +84,8 @@ export async function createUntitledFileInActiveWorkspace(
   }
 }
 
-/** Floating files live in this app's own scratch directory, never on the focused runtime. */
+/** Floating files live in this app's own scratch directory, never on the focused runtime.
+ *  aidev02: the web client has no local disk, so there they live on the paired runtime. */
 async function createUntitledFloatingFile(
   get: EditorGet,
   groupId: string | undefined,
@@ -93,22 +95,32 @@ async function createUntitledFloatingFile(
   try {
     const directory = await window.api.app.getFloatingMarkdownDirectory()
     if (!directory) {
+      toast.error(
+        translate(
+          'auto.components.floating.terminal.FloatingTerminalPanel.notes-directory-unavailable',
+          'The floating notes directory is not available yet. Try again in a moment.'
+        )
+      )
       return false
     }
+    const runtimeEnvironmentId = getWebFloatingRuntimeOwner()
     const fileInfo = await create({
       worktreePath: directory,
       worktreeId: FLOATING_TERMINAL_WORKTREE_ID,
       connectionId: undefined,
-      target: { kind: 'local' }
+      target: runtimeEnvironmentId
+        ? { kind: 'environment', environmentId: runtimeEnvironmentId }
+        : { kind: 'local' }
     })
     if (!fileInfo) {
       return false
     }
-    get().openFile(fileInfo, {
+    get().openFile(runtimeEnvironmentId ? { ...fileInfo, runtimeEnvironmentId } : fileInfo, {
       preview: false,
       targetGroupId: groupId,
       focusEditor: true,
-      suppressActiveRuntimeFallback: true
+      // Why: a null owner hint would contradict the paired owner and fail the file open.
+      suppressActiveRuntimeFallback: !runtimeEnvironmentId
     })
     return true
   } catch (err) {

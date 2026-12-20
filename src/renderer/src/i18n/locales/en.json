@@ -3932,20 +3932,6 @@
           }
         }
       },
-      "floating": {
-        "workspace": {
-<<<<<<< HEAD
-          "tab": {
-            "creation": {
-              "f3785eddc2": "New Browser Tab"
-            }
-=======
-          "availability": {
-            "desktopOnly": "Only in the desktop app."
->>>>>>> 9e391d93703592dabfb638e4a057bd48c2c52d3e
-          }
-        }
-      },
       "launch": {
         "agent": {
           "in": {
@@ -19030,13 +19016,8 @@
             "bbc177f98f": "Enable",
             "adc281394d": "Dismiss",
             "8cf80db43b": "Set up the Orca CLI and agent skill so agents can coordinate through Orca.",
-<<<<<<< HEAD
             "2a3c5ddf5e": "Enable orchestration",
-            "8b14ba6c17": "New Browser Tab",
             "notes-directory-unavailable": "The floating notes directory is not available yet. Try again in a moment."
-=======
-            "2a3c5ddf5e": "Enable orchestration"
->>>>>>> 9e391d93703592dabfb638e4a057bd48c2c52d3e
           },
           "FloatingTerminalToggleButton": {
             "3b04b065b5": "Show floating workspace",
@@ -26803,11 +26784,6 @@
     "paneResize": {
       "resizeSplit": "Resize split",
       "resizeSidebar": "Resize sidebar"
-    },
-    "mobile": {
-      "web": {
-        "pairFromTerminal": "To pair a phone with this server, open a terminal and run `orca pair --mobile`."
-      }
     }
   },
   "dashboardPopout": {

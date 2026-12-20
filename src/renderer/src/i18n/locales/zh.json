@@ -3560,13 +3560,6 @@
         "openedDegraded": "正在环境检查未通过的虚拟机上创建工作区",
         "unreachable": "环境检查未能完成：{{error}}"
       },
-      "floating": {
-        "workspace": {
-          "availability": {
-            "desktopOnly": "仅限桌面应用。"
-          }
-        }
-      },
       "agentSkillCliPrerequisite": {
         "registrationToastDescription": "请批准系统提示，以便技能配置使用 Orca CLI 命令。",
         "registrationToastTitle": "Orca 需要将其 CLI 注册到 PATH。"
@@ -25653,11 +25646,6 @@
         "envSource": "环境变量"
       },
       "hostUnreachable": "无法连接到 {{host}}。"
-    },
-    "mobile": {
-      "web": {
-        "pairFromTerminal": "要将手机与此服务器配对，请打开终端并运行 `orca pair --mobile`。"
-      }
     }
   },
   "dashboardPopout": {

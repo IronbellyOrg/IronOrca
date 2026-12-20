@@ -43,14 +43,9 @@ export function FloatingWorkspacePane({
   updateSettings
 }: FloatingWorkspacePaneProps): React.JSX.Element | null {
   const t = useTranslate()
-<<<<<<< HEAD
-  const searchQuery = useAppStore((state) => state.settingsSearchQuery)
+  const searchQuery = useAppStoreKey('settingsSearchQuery')
   const isWebClient = isWebClientLocation()
   const includeBrowser = !isWebClient
-=======
-  const searchQuery = useAppStoreKey('settingsSearchQuery')
-  const includeBrowser = !isWebClientLocation()
->>>>>>> 9e391d93703592dabfb638e4a057bd48c2c52d3e
   // Pass the component's translator so a language change re-renders the reason.
   const unavailableReason = floatingWorkspaceUnavailableReason(t)
   const [resolvedFloatingWorkspacePath, setResolvedFloatingWorkspacePath] = useState('')

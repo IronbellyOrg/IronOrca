@@ -3917,20 +3917,6 @@
           }
         }
       },
-      "floating": {
-        "workspace": {
-<<<<<<< HEAD
-          "tab": {
-            "creation": {
-              "f3785eddc2": "新瀏覽器分頁"
-            }
-=======
-          "availability": {
-            "desktopOnly": "僅可在桌面應用程式中使用。"
->>>>>>> 9e391d93703592dabfb638e4a057bd48c2c52d3e
-          }
-        }
-      },
       "launch": {
         "agent": {
           "in": {
@@ -26707,11 +26693,6 @@
         "envSource": "環境變數"
       },
       "hostUnreachable": "無法連線到 {{host}}。"
-    },
-    "mobile": {
-      "web": {
-        "pairFromTerminal": "若要將手機與此伺服器配對，請開啟終端機並執行 `orca pair --mobile`。"
-      }
     }
   },
   "dashboardPopout": {

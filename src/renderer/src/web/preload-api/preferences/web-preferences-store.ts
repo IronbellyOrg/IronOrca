@@ -33,12 +33,11 @@ export function getStoredSettings(): GlobalSettings {
   const rawStoredSettings = window.localStorage.getItem(SETTINGS_STORAGE_KEY)
   const hasStoredSettings = prefNorm.isStoredSettingsObject(rawStoredSettings)
   const stored = readJson<Partial<GlobalSettings>>(SETTINGS_STORAGE_KEY, {})
-<<<<<<< HEAD
   const floatingWorkspaceUpgrade = takeFloatingWorkspaceUpgrade(stored)
-  const migratedStored = { ...migrateStoredWebSettings(stored), ...floatingWorkspaceUpgrade }
-=======
-  const migratedStored = prefNorm.migrateStoredWebSettings(stored)
->>>>>>> 9e391d93703592dabfb638e4a057bd48c2c52d3e
+  const migratedStored = {
+    ...prefNorm.migrateStoredWebSettings(stored),
+    ...floatingWorkspaceUpgrade
+  }
   seedBrowserCohortDefaults(migratedStored, rawStoredSettings)
   delete migratedStored.nativeChatAutoContinueAfterUsageLimit
   if (
@@ -71,9 +70,11 @@ export function getStoredSettings(): GlobalSettings {
       stored.uiLanguagePortugueseMigrationApplied !== true)
   ) {
     try {
-<<<<<<< HEAD
       try {
-        writeJson(SETTINGS_STORAGE_KEY, retainOriginalWebChatSetting(migratedStored, stored))
+        writeJson(
+          SETTINGS_STORAGE_KEY,
+          prefNorm.retainOriginalWebChatSetting(migratedStored, stored)
+        )
       } catch (error) {
         // Why: the upgraded blob did not persist (e.g. storage quota) but its marker is already
         // set; undo it so the next load runs the upgrade again instead of skipping it for good.
@@ -82,9 +83,6 @@ export function getStoredSettings(): GlobalSettings {
         }
         throw error
       }
-=======
-      writeJson(SETTINGS_STORAGE_KEY, prefNorm.retainOriginalWebChatSetting(migratedStored, stored))
->>>>>>> 9e391d93703592dabfb638e4a057bd48c2c52d3e
       if (osc52ClipboardDefaultOnOverridesPersistedOff(stored)) {
         // readLocalWebUIState calls getStoredSettings; raw merge avoids recursive migration writes.
         writeJson(UI_STORAGE_KEY, {
@@ -310,33 +308,3 @@ export async function syncRuntimeBackedSettings(
   }
   return getStoredSettings()
 }
-<<<<<<< HEAD
-=======
-
-export async function updateRuntimePRBotAuthorOverride(args: {
-  author: string
-  isBot: boolean
-}): Promise<GlobalSettings> {
-  if (requireActiveEnvironmentOrNull()) {
-    // Why: don't report a successful mark the authoritative runtime failed to persist and will later overwrite.
-    const result = await callRuntimeResult<{ settings: Partial<GlobalSettings> }>(
-      'settings.updatePRBotAuthorOverride',
-      args,
-      15_000
-    )
-    return settleRuntimeSettings({
-      prBotAuthorOverrides: normalizePRBotAuthorOverrides(result.settings.prBotAuthorOverrides)
-    })
-  }
-  const local = getStoredSettings()
-  const next = prefNorm.mergeSettings(local, {
-    prBotAuthorOverrides: applyPRBotAuthorOverride(
-      local.prBotAuthorOverrides,
-      args.author,
-      args.isBot
-    )
-  })
-  writeStoredSettings(next)
-  return next
-}
->>>>>>> 9e391d93703592dabfb638e4a057bd48c2c52d3e

@@ -1,52 +1,61 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
 import { setWebFloatingRuntimeOwnerResolver } from '../../../lib/workspace/ownership/terminal-worktree-route'
+import type { UntitledMarkdownFileInfo } from '../../../lib/editor/file-operations/create-untitled-markdown'
+import {
+  createUntitledFileInActiveWorkspace,
+  type UntitledFileCreationContext
+} from '../../../store/slices/editor/opening/untitled-file-creation'
+import type { EditorGet } from '../../../store/slices/editor/types/editor-set-get'
+
+vi.mock('sonner', () => ({ toast: { error: vi.fn() } }))
 
 const NOTES = '/srv/user-data/floating-workspace'
-const created = vi.hoisted(() => {
-  const calls: unknown[][] = []
-  return { calls }
-})
 
-vi.mock('../../../lib/editor/file-operations/create-untitled-markdown', () => ({
-  createUntitledMarkdownFileWithTemplateSelection: vi.fn(async (...args: unknown[]) => {
-    created.calls.push(args)
-    return {
-      filePath: `${String(args[0])}/untitled.md`,
+function setup() {
+  const openFile = vi.fn()
+  const create = vi.fn(
+    async (context: UntitledFileCreationContext): Promise<UntitledMarkdownFileInfo> => ({
+      filePath: `${context.worktreePath}/untitled.md`,
       relativePath: 'untitled.md',
-      worktreeId: args[1],
+      worktreeId: context.worktreeId,
       language: 'markdown',
       isUntitled: true,
       mode: 'edit'
-    }
-  })
-}))
-
-import { createFloatingWorkspaceMarkdownTab } from './floating-workspace-tab-creation'
-
-function store() {
-  return { activeGroupIdByWorktree: {}, openFile: vi.fn() }
+    })
+  )
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the floating path reads only these members of the editor state.
+  const get = (() => ({
+    groupsByWorktree: {},
+    activeWorktreeId: null,
+    openFile
+  })) as unknown as EditorGet
+  const createNote = (): Promise<boolean> =>
+    createUntitledFileInActiveWorkspace(get, FLOATING_TERMINAL_WORKTREE_ID, create, 'create failed')
+  return { openFile, create, createNote }
 }
 
 afterEach(() => {
-  created.calls.length = 0
   setWebFloatingRuntimeOwnerResolver(null)
   vi.unstubAllGlobals()
 })
 
 describe('floating New Markdown on web (#325)', () => {
-  it('asks again when the notes directory was not resolved earlier', async () => {
-    const getFloatingMarkdownDirectory = vi.fn(async () => NOTES)
-    vi.stubGlobal('window', { api: { app: { getFloatingMarkdownDirectory } } })
+  it("creates the note on the paired runtime and opens it as that runtime's file", async () => {
+    vi.stubGlobal('window', {
+      api: { app: { getFloatingMarkdownDirectory: vi.fn(async () => NOTES) } }
+    })
     setWebFloatingRuntimeOwnerResolver(() => 'web-env')
-    const s = store()
+    const s = setup()
 
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the tab creator uses only openFile and the members store() provides.
-    await createFloatingWorkspaceMarkdownTab(s as never, '')
+    await s.createNote()
 
-    expect(getFloatingMarkdownDirectory).toHaveBeenCalledTimes(1)
-    expect(created.calls[0]?.[0]).toBe(NOTES)
-    expect(created.calls[0]?.[3]).toEqual({ kind: 'environment', environmentId: 'web-env' })
+    expect(s.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        worktreePath: NOTES,
+        target: { kind: 'environment', environmentId: 'web-env' }
+      })
+    )
     expect(s.openFile).toHaveBeenCalledWith(
       expect.objectContaining({
         worktreeId: FLOATING_TERMINAL_WORKTREE_ID,
@@ -57,12 +66,14 @@ describe('floating New Markdown on web (#325)', () => {
   })
 
   it('stays local and suppresses the runtime fallback on Electron', async () => {
-    vi.stubGlobal('window', { api: { app: { getFloatingMarkdownDirectory: vi.fn() } } })
-    const s = store()
+    vi.stubGlobal('window', {
+      api: { app: { getFloatingMarkdownDirectory: vi.fn(async () => '/home/me/notes') } }
+    })
+    const s = setup()
 
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the tab creator uses only openFile and the members store() provides.
-    await createFloatingWorkspaceMarkdownTab(s as never, '/home/me/notes')
+    await s.createNote()
 
+    expect(s.create).toHaveBeenCalledWith(expect.objectContaining({ target: { kind: 'local' } }))
     const [file, options] = s.openFile.mock.calls[0]!
     expect(file).not.toHaveProperty('runtimeEnvironmentId')
     expect(options).toMatchObject({ suppressActiveRuntimeFallback: true })

@@ -2870,20 +2870,6 @@
           }
         }
       },
-      "floating": {
-        "workspace": {
-<<<<<<< HEAD
-          "tab": {
-            "creation": {
-              "f3785eddc2": "新規ブラウザタブ"
-            }
-=======
-          "availability": {
-            "desktopOnly": "デスクトップアプリでのみ利用できます。"
->>>>>>> 9e391d93703592dabfb638e4a057bd48c2c52d3e
-          }
-        }
-      },
       "launch": {
         "agent": {
           "in": {
@@ -25660,11 +25646,6 @@
         "envSource": "環境変数"
       },
       "hostUnreachable": "{{host}} に接続できませんでした。"
-    },
-    "mobile": {
-      "web": {
-        "pairFromTerminal": "スマートフォンをこのサーバーとペアリングするには、ターミナルを開いて `orca pair --mobile` を実行してください。"
-      }
     }
   },
   "dashboardPopout": {

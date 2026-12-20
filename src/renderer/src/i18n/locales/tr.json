@@ -3917,20 +3917,6 @@
           }
         }
       },
-      "floating": {
-        "workspace": {
-<<<<<<< HEAD
-          "tab": {
-            "creation": {
-              "f3785eddc2": "Yeni Tarayıcı Sekmesi"
-            }
-=======
-          "availability": {
-            "desktopOnly": "Yalnızca masaüstü uygulamasında kullanılabilir."
->>>>>>> 9e391d93703592dabfb638e4a057bd48c2c52d3e
-          }
-        }
-      },
       "launch": {
         "agent": {
           "in": {
@@ -26707,11 +26693,6 @@
         "envSource": "Ortam değişkenleri"
       },
       "hostUnreachable": "{{host}} sunucusuna ulaşılamadı."
-    },
-    "mobile": {
-      "web": {
-        "pairFromTerminal": "Bu sunucuyla bir telefon eşleştirmek için bir terminal açın ve `orca pair --mobile` komutunu çalıştırın."
-      }
     }
   },
   "dashboardPopout": {

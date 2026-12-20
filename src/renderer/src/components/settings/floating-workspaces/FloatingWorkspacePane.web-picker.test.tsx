@@ -13,7 +13,7 @@ vi.mock('../../../store', () => ({
   useAppStore: Object.assign(
     (selector: (state: Record<string, unknown>) => unknown) =>
       selector({ settingsSearchQuery: '' }),
-    { getState: () => ({ recordFeatureInteraction: vi.fn() }) }
+    { getState: () => ({ recordFeatureInteraction: vi.fn(), settingsSearchQuery: '' }) }
   )
 }))
 

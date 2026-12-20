@@ -4115,20 +4115,6 @@
           }
         }
       },
-      "floating": {
-        "workspace": {
-<<<<<<< HEAD
-          "tab": {
-            "creation": {
-              "f3785eddc2": "Новая вкладка браузера"
-            }
-=======
-          "availability": {
-            "desktopOnly": "Только в настольном приложении."
->>>>>>> 9e391d93703592dabfb638e4a057bd48c2c52d3e
-          }
-        }
-      },
       "launch": {
         "agent": {
           "in": {
@@ -27687,11 +27673,6 @@
         "envSource": "Переменные среды"
       },
       "hostUnreachable": "Не удалось подключиться к {{host}}."
-    },
-    "mobile": {
-      "web": {
-        "pairFromTerminal": "Чтобы связать телефон с этим сервером, откройте терминал и выполните `orca pair --mobile`."
-      }
     }
   },
   "dashboardPopout": {

@@ -3917,20 +3917,6 @@
           }
         }
       },
-      "floating": {
-        "workspace": {
-<<<<<<< HEAD
-          "tab": {
-            "creation": {
-              "f3785eddc2": "Neuer Browser-Tab"
-            }
-=======
-          "availability": {
-            "desktopOnly": "Nur in der Desktop-App."
->>>>>>> 9e391d93703592dabfb638e4a057bd48c2c52d3e
-          }
-        }
-      },
       "launch": {
         "agent": {
           "in": {
@@ -26704,11 +26690,6 @@
         "envSource": "Umgebungsvariablen"
       },
       "hostUnreachable": "{{host}} ist nicht erreichbar."
-    },
-    "mobile": {
-      "web": {
-        "pairFromTerminal": "Um ein Smartphone mit diesem Server zu koppeln, öffne ein Terminal und führe `orca pair --mobile` aus."
-      }
     }
   },
   "dashboardPopout": {

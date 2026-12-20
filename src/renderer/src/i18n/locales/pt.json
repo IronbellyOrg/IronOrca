@@ -5208,20 +5208,6 @@
           }
         }
       },
-      "floating": {
-        "workspace": {
-<<<<<<< HEAD
-          "tab": {
-            "creation": {
-              "f3785eddc2": "Nova Aba do Navegador"
-            }
-=======
-          "availability": {
-            "desktopOnly": "Somente no app para desktop."
->>>>>>> 9e391d93703592dabfb638e4a057bd48c2c52d3e
-          }
-        }
-      },
       "launch": {
         "agent": {
           "in": {
@@ -28065,11 +28051,6 @@
         "envSource": "Variáveis de ambiente"
       },
       "hostUnreachable": "Não foi possível conectar a {{host}}."
-    },
-    "mobile": {
-      "web": {
-        "pairFromTerminal": "Para parear um telefone com este servidor, abra um terminal e execute `orca pair --mobile`."
-      }
     }
   },
   "csv": {
