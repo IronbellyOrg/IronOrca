@@ -1,6 +1,18 @@
 {
-  "observations": [],
-  "revision": 1,
+  "observations": [
+    {
+      "control_sha": "6ae0f5e773d6639300633d7edd9efacb9433aae0",
+      "deploy_pin": "1.4.295",
+      "deploy_pin_main_sha": "6ae0f5e773d6639300633d7edd9efacb9433aae0",
+      "gate": "pending",
+      "lag_seconds": 1077144,
+      "outcome": "forced",
+      "release_snapshot_sha256": "c7a52b8650a6151a60338e8380503713af759b4b7eedf7b27a886d5feab7c56e",
+      "scheduled_at": "2026-12-20T10:38:43Z",
+      "scheduled_run_id": 50614426110
+    }
+  ],
+  "revision": 2,
   "schema": "orca-sync.ledger.v1",
   "schema_version": 1,
   "targets": [
