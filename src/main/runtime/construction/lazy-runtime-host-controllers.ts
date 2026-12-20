@@ -7,28 +7,8 @@ import type { RuntimeRepositoryForkBackfill } from '../repositories/runtime-repo
 import type { RuntimeRepositoryRegistrationController } from '../repositories/runtime-repository-registration-controller'
 import type { RuntimeRepositorySettingsController } from '../repositories/runtime-repository-settings-controller'
 import type { RuntimeRepositorySparsePresets } from '../repositories/runtime-repository-sparse-presets'
-<<<<<<< HEAD
 import { getRuntimeHostCreateProjectParent } from '../repositories/default-create-project-parent'
-
-function createLazyController<T>(load: () => Promise<T>): () => Promise<T> {
-  let promise: Promise<T> | null = null
-  return () => {
-    if (!promise) {
-      const pending = load()
-      promise = pending.catch((error: unknown) => {
-        if (promise === pending) {
-          promise = null
-        }
-        throw error
-      })
-    }
-    return promise
-  }
-}
-=======
-import { getDefaultCreateProjectParent } from '../repositories/default-create-project-parent'
 import { memoizeSuccessfulLoad } from '../../../shared/concurrency/memoize-successful-load'
->>>>>>> 9e391d93703592dabfb638e4a057bd48c2c52d3e
 
 export class LazyRuntimeNestedRepoImport {
   private readonly load: () => Promise<RuntimeNestedRepoImport>

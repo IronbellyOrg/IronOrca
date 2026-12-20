@@ -1,11 +1,8 @@
 import type { GlobalSettings } from './global-settings-types'
 import { DEFAULT_EXPERIMENTAL_SETTINGS } from './default-experimental-settings'
-<<<<<<< HEAD
 import { getForkDefaultSettings } from './default-global-settings-fork'
-=======
 import { DEFAULT_LINK_OPENING_SETTINGS } from './default-link-opening-settings'
 import { getDefaultNativeChatSettings } from './default-native-chat-settings'
->>>>>>> 9e391d93703592dabfb638e4a057bd48c2c52d3e
 import type { NotificationSettings } from '../notifications/notification-settings-types'
 import type { VoiceSettings } from '../speech/speech-types'
 import { DEFAULT_TERMINAL_FONT_WEIGHT_BOLD } from '../terminal/appearance/terminal-fonts'

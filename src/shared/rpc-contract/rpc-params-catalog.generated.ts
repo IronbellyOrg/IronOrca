@@ -519,11 +519,8 @@ import {
   FileSearch,
   FileTreePath,
   FileUnwatch,
-<<<<<<< HEAD
   FloatingMarkdownDirectory,
-=======
   HostPathsExist,
->>>>>>> 9e391d93703592dabfb638e4a057bd48c2c52d3e
   ResolveTerminalPath,
   ServerDirectoryBrowse
 } from './filesystem/files-params'

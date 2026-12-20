@@ -923,11 +923,8 @@
     "diagnostics.memory",
     "environment.doctor",
     "files.browseServerDir",
-<<<<<<< HEAD
     "files.floatingMarkdownDirectory",
-=======
     "files.hostPathsExist",
->>>>>>> 9e391d93703592dabfb638e4a057bd48c2c52d3e
     "folderWorkspace.create",
     "folderWorkspace.delete",
     "folderWorkspace.getPathStatus",
