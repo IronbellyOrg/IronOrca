@@ -36,7 +36,6 @@ import {
   openTab,
   waitForWorktree
 } from './helpers/paired-desktop-server-terminal-tab'
-import { LAYOUT_OWNER_SWITCH_ON } from './helpers/layout-owner-build'
 
 function desktopTab(page: Page, webTabId: string) {
   return page.locator(`[data-testid="sortable-tab"][data-tab-id="${webTabId}"]`)
@@ -87,8 +86,6 @@ async function serverLivePtyIds(host: HeadlessPairedRuntimeHost, worktreeId: str
 }
 
 test.describe('paired desktop writes to a switch-on server’s workspace land in its main', () => {
-  test.skip(!LAYOUT_OWNER_SWITCH_ON, 'Needs the layout-owner path (ORCA_LAYOUT_OWNER=main)')
-
   test('close, rename, split and create change the server’s layout, drawn from its frames', async ({
     testRepoPath
   }, testInfo) => {

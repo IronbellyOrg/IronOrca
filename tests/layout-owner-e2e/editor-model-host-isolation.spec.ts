@@ -19,21 +19,29 @@ async function openWorkspaceFile(
     runtimeEnvironmentId: string | null
   }
 ): Promise<string> {
-  return page.evaluate(({ filePath, worktreeId, executionHostId, runtimeEnvironmentId }) => {
-    const store = window.__store
-    if (!store) {
-      throw new Error('Editor store unavailable')
-    }
-    store.getState().setActiveWorktree(worktreeId, executionHostId)
-    return store.getState().openFile({
-      filePath,
-      relativePath: filePath.split(/[\\/]/).pop() ?? filePath,
-      worktreeId,
-      runtimeEnvironmentId,
-      language: 'plaintext',
-      mode: 'edit'
-    })
-  }, file)
+  const fileId = await page.evaluate(
+    ({ filePath, worktreeId, executionHostId, runtimeEnvironmentId }) => {
+      const store = window.__store
+      if (!store) {
+        throw new Error('Editor store unavailable')
+      }
+      store.getState().setActiveWorktree(worktreeId, executionHostId)
+      return store.getState().openFile({
+        filePath,
+        relativePath: filePath.split(/[\\/]/).pop() ?? filePath,
+        worktreeId,
+        runtimeEnvironmentId,
+        language: 'plaintext',
+        mode: 'edit'
+      })
+    },
+    file
+  )
+  // Why: openFile resolves to undefined when a local file's identity check fails (#56816).
+  if (!fileId) {
+    throw new Error(`the file did not open: ${file.filePath}`)
+  }
+  return fileId
 }
 
 // The same checkout path is open on the paired client's own host and on the runtime host it is paired with.

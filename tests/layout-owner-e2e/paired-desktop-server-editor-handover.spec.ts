@@ -26,7 +26,6 @@ import {
   readServerLayout
 } from './helpers/paired-desktop-server-layout'
 import { waitForWorktree } from './helpers/paired-desktop-server-terminal-tab'
-import { LAYOUT_OWNER_SWITCH_ON } from './helpers/layout-owner-build'
 
 const FILE_NAME = 'handover-note.md'
 const DRAFT = 'unsaved desktop draft'
@@ -74,6 +73,10 @@ async function openWhileMirrorDrawn(
         language: 'markdown',
         mode: 'edit'
       })
+      // Why: openFile returns a promise only while a local file's identity is verified (#56816).
+      if (typeof fileId !== 'string') {
+        throw new Error('the file did not open synchronously')
+      }
       const tab = (store.getState().unifiedTabsByWorktree[worktreeId] ?? []).find(
         (candidate) => candidate.entityId === fileId
       )
@@ -100,8 +103,6 @@ async function openWhileMirrorDrawn(
 }
 
 test.describe('paired desktop hands its editor tabs to a switch-on server', () => {
-  test.skip(!LAYOUT_OWNER_SWITCH_ON, 'Needs the layout-owner path (ORCA_LAYOUT_OWNER=main)')
-
   test('a tab opened while mirror-drawn survives the server’s frames and is the server’s', async ({
     testRepoPath
   }, testInfo) => {
