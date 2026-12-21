@@ -21,14 +21,12 @@ type FloatingTerminalPanelGeometryInput = Pick<
   | 'maximized'
   | 'stagedBoundsRef'
   | 'lastPersistedBoundsRef'
-  | 'setMarkdownCwd'
 > &
   Pick<
     FloatingTerminalPanelStoreState,
     'floatingTerminalCwd' | 'setFloatingWorkspacePath' | 'runtimeEnvironmentKey'
   > & {
     needsTerminalCwd: boolean
-    needsMarkdownCwd: boolean
   }
 
 export function useFloatingTerminalPanelGeometry({
@@ -39,11 +37,9 @@ export function useFloatingTerminalPanelGeometry({
   stagedBoundsRef,
   lastPersistedBoundsRef,
   setFloatingWorkspacePath,
-  setMarkdownCwd,
   floatingTerminalCwd,
   runtimeEnvironmentKey,
-  needsTerminalCwd,
-  needsMarkdownCwd
+  needsTerminalCwd
 }: FloatingTerminalPanelGeometryInput) {
   const persistUserBounds = useCallback(
     (nextBounds: FloatingTerminalPanelCommittedBounds): void => {
@@ -111,15 +107,12 @@ export function useFloatingTerminalPanelGeometry({
   }, [reconcileBounds])
 
   // Latch resolved and in-flight directory lookups so rapid open/close cycles never overlap, repeat, or publish stale results.
-  // aidev02: the web client resolves both directories on the paired runtime, unknown until the
+  // aidev02: the web client resolves the terminal cwd on the paired runtime, unknown until the
   // environment is, so the runtime environment is part of the latch identity (desktop: constant).
   const cwdRequestKey = `${runtimeEnvironmentKey}\0${floatingTerminalCwd}`
   const latestCwdRequestRef = useRef<string>(cwdRequestKey)
   const loadedCwdRequestRef = useRef<string | undefined>(undefined)
   const inFlightCwdRequestRef = useRef<string | undefined>(undefined)
-  const latestRuntimeKeyRef = useRef<string>(runtimeEnvironmentKey)
-  const markdownCwdLoadedKeyRef = useRef<string | undefined>(undefined)
-  const markdownCwdInFlightKeyRef = useRef<string | undefined>(undefined)
   const mountedRef = useRef(true)
 
   useEffect(() => {
@@ -167,36 +160,6 @@ export function useFloatingTerminalPanelGeometry({
         }
       })
   }, [cwdRequestKey, floatingTerminalCwd, needsTerminalCwd, setFloatingWorkspacePath])
-
-  useEffect(() => {
-    latestRuntimeKeyRef.current = runtimeEnvironmentKey
-    if (
-      !needsMarkdownCwd ||
-      markdownCwdLoadedKeyRef.current === runtimeEnvironmentKey ||
-      markdownCwdInFlightKeyRef.current === runtimeEnvironmentKey
-    ) {
-      return
-    }
-    const requestKey = runtimeEnvironmentKey
-    markdownCwdInFlightKeyRef.current = requestKey
-    void window.api.app
-      .getFloatingMarkdownDirectory()
-      .then((nextMarkdownCwd) => {
-        if (markdownCwdInFlightKeyRef.current === requestKey) {
-          markdownCwdInFlightKeyRef.current = undefined
-        }
-        if (mountedRef.current && latestRuntimeKeyRef.current === requestKey) {
-          markdownCwdLoadedKeyRef.current = requestKey
-          setMarkdownCwd(nextMarkdownCwd)
-        }
-      })
-      .catch(() => {
-        // Keep the previous directory: a failed resolve must not become an unhandled rejection.
-        if (markdownCwdInFlightKeyRef.current === requestKey) {
-          markdownCwdInFlightKeyRef.current = undefined
-        }
-      })
-  }, [needsMarkdownCwd, runtimeEnvironmentKey, setMarkdownCwd])
 
   return { previewUserBounds, commitUserBounds }
 }

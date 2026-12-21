@@ -103,6 +103,45 @@ function pushTitleBatches(worktreeId: string, terminalId: string, count: number,
   }
 }
 
+function TabBarHarness({
+  worktreeId,
+  groupId,
+  terminalId,
+  fallbackTabs
+}: {
+  worktreeId: string
+  groupId: string
+  terminalId: string
+  fallbackTabs: TerminalTab[]
+}) {
+  const tabs = useAppStore((s) => s.tabsByWorktree[worktreeId] ?? fallbackTabs)
+  return (
+    <DndContext>
+      <TooltipProvider>
+        <TabBar
+          tabs={tabs}
+          activeTabId={terminalId}
+          activeTabType="terminal"
+          worktreeId={worktreeId}
+          groupId={groupId}
+          expandedPaneByTabId={{}}
+          showAgentLaunchItems
+          onActivate={noop}
+          onClose={noop}
+          onCloseOthers={noop}
+          onCloseToRight={noop}
+          onCloseToLeft={noop}
+          onNewTerminalTab={noop}
+          onNewBrowserTab={noop}
+          onSetCustomTitle={noop}
+          onSetTabColor={noop}
+          onTogglePaneExpand={noop}
+        />
+      </TooltipProvider>
+    </DndContext>
+  )
+}
+
 describe('TabBar lazy create-menu and hidden tab-bar isolation', () => {
   let previousApi: typeof window.api | undefined
 
@@ -141,36 +180,14 @@ describe('TabBar lazy create-menu and hidden tab-bar isolation', () => {
     const rowsSpy = vi.spyOn(agentLaunchPickerRows, 'buildNewTabAgentMenuRows')
     const hashSpy = vi.spyOn(stringFingerprint, 'fingerprintString')
 
-    function Harness() {
-      const tabs = useAppStore((s) => s.tabsByWorktree[worktree.id] ?? fallbackTabs)
-      return (
-        <DndContext>
-          <TooltipProvider>
-            <TabBar
-              tabs={tabs}
-              activeTabId={terminalId}
-              activeTabType="terminal"
-              worktreeId={worktree.id}
-              groupId={groupId}
-              expandedPaneByTabId={{}}
-              showAgentLaunchItems
-              onActivate={noop}
-              onClose={noop}
-              onCloseOthers={noop}
-              onCloseToRight={noop}
-              onCloseToLeft={noop}
-              onNewTerminalTab={noop}
-              onNewBrowserTab={noop}
-              onSetCustomTitle={noop}
-              onSetTabColor={noop}
-              onTogglePaneExpand={noop}
-            />
-          </TooltipProvider>
-        </DndContext>
-      )
-    }
-
-    render(<Harness />)
+    render(
+      <TabBarHarness
+        worktreeId={worktree.id}
+        groupId={groupId}
+        terminalId={terminalId}
+        fallbackTabs={fallbackTabs}
+      />
+    )
 
     pushTitleBatches(worktree.id, terminalId, 20, 'Stream')
     expect(screen.getByText('Stream 20')).toBeTruthy()
@@ -211,6 +228,26 @@ describe('TabBar lazy create-menu and hidden tab-bar isolation', () => {
     expect(factsSpy).toHaveBeenCalledTimes(0)
     expect(rowsSpy).toHaveBeenCalledTimes(0)
     expect(hashSpy).toHaveBeenCalledTimes(0)
+  })
+
+  it('returns focus to + when Escape closes the + menu', async () => {
+    const { worktree, groupId, terminalId, terminalTab } = seedWorkspace()
+    render(
+      <TabBarHarness
+        worktreeId={worktree.id}
+        groupId={groupId}
+        terminalId={terminalId}
+        fallbackTabs={[terminalTab]}
+      />
+    )
+    const trigger = screen.getByRole('button', { name: 'New tab' })
+    fireEvent.pointerDown(trigger, { button: 0, ctrlKey: false })
+    fireEvent.click(trigger)
+    const menu = await screen.findByRole('menu', {}, { timeout: 10_000 })
+
+    fireEvent.keyDown(menu, { key: 'Escape' })
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull(), { timeout: 5_000 })
+    await waitFor(() => expect(document.activeElement).toBe(trigger))
   })
 
   it('unmounts a hidden TabGroupSplitLayout tab strip during title batches and mounts live rows when shown', () => {
@@ -335,7 +372,8 @@ describe('TabBar lazy create-menu and hidden tab-bar isolation', () => {
       activeTabEntityId: terminalId,
       activeTabContentType: 'terminal',
       activeTabIsStructured: false,
-      showsSplitLanding: false
+      showsSplitLanding: false,
+      groupIsEmpty: false
     })
     groupsFindSpy.mockClear()
     tabsFindSpy.mockClear()
@@ -394,7 +432,8 @@ describe('TabBar lazy create-menu and hidden tab-bar isolation', () => {
       activeTabEntityId: 'session-1',
       activeTabContentType: 'agent-session',
       activeTabIsStructured: true,
-      showsSplitLanding: false
+      showsSplitLanding: false,
+      groupIsEmpty: false
     })
 
     // Structural changes in the watched workspace still recompute immediately.
@@ -413,7 +452,8 @@ describe('TabBar lazy create-menu and hidden tab-bar isolation', () => {
       activeTabEntityId: null,
       activeTabContentType: null,
       activeTabIsStructured: false,
-      showsSplitLanding: true
+      showsSplitLanding: true,
+      groupIsEmpty: true
     })
   })
 })

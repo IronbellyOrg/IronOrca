@@ -52,6 +52,9 @@ export function HeroPaired({
                     ? t('auto.components.mobile.MobileHero.pending', 'Pending — not connected')
                     : t('auto.components.mobile.MobileHero.94829abdb1', 'Paired')}{' '}
                   {new Date(device.pairedAt).toLocaleDateString(intlLocale)}
+                  {device.keyFingerprint ? (
+                    <span className="ml-2 font-mono text-[11px]">{device.keyFingerprint}</span>
+                  ) : null}
                 </div>
               </div>
               <button

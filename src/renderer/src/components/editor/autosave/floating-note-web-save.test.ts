@@ -38,6 +38,26 @@ vi.mock('@/runtime/files/mutations/runtime-file-mutation-rpc', async (importOrig
   })
 }))
 
+// v1.4.312 opens every editor tab through main's `layout.apply` (handler:
+// src/main/runtime/rpc/methods/workspace-layout/workspace-layout.ts:238). For a new editor tab main
+// answers `{ ok: true, result: { tabId } }` (workspace-layout-content-commands.ts:95-96) plus the
+// frame position (layout-write-method.ts:41-45). Any other runtime call is refused.
+async function layoutApplyCall(request: {
+  method: string
+  params?: { command?: { type?: string; tabId?: string } }
+}): Promise<unknown> {
+  const command = request.params?.command
+  if (request.method !== 'layout.apply' || command?.type !== 'openEditorTab' || !command.tabId) {
+    throw new Error(`unexpected runtime call: ${request.method}`)
+  }
+  return {
+    id: 'layout-apply',
+    ok: true,
+    result: { ok: true, result: { tabId: command.tabId }, frameSeq: 1 },
+    _meta: { runtimeId: 'local' }
+  }
+}
+
 function openWebFloatingNote(): string {
   useAppStore.setState(useAppStore.getInitialState(), true)
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: seeds only the store slices the editor save path reads.
@@ -53,7 +73,7 @@ function openWebFloatingNote(): string {
     sshStateByEnvironment: new Map()
   } as unknown as Partial<AppState>)
   // The same shape the floating New Markdown Note action opens on web.
-  return useAppStore.getState().openFile(
+  const id = useAppStore.getState().openFile(
     {
       filePath: `${NOTES}/untitled.md`,
       relativePath: 'untitled.md',
@@ -65,6 +85,11 @@ function openWebFloatingNote(): string {
     },
     { preview: false, suppressActiveRuntimeFallback: false }
   )
+  // Why: openFile returns a promise only while a local file's identity is verified (#56816).
+  if (typeof id !== 'string') {
+    throw new Error('the floating note did not open synchronously')
+  }
+  return id
 }
 
 describe('saving a floating workspace note on web (#325)', () => {
@@ -73,12 +98,14 @@ describe('saving a floating workspace note on web (#325)', () => {
   beforeEach(() => {
     calls.mutations.length = 0
     setWebFloatingRuntimeOwnerResolver(() => 'web-env')
+    vi.stubGlobal('api', { runtime: { call: layoutApplyCall } })
   })
 
   afterEach(() => {
     detach?.()
     detach = null
     setWebFloatingRuntimeOwnerResolver(null)
+    vi.unstubAllGlobals()
   })
 
   it('writes the note on the paired runtime (was: "Failed to save file")', async () => {

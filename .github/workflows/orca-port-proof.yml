@@ -737,37 +737,64 @@ jobs:
           set -u
           ev=$RUNNER_TEMP/proof/evidence
           mkdir -p "$ev"
-          # The specs our behaviors changed what they see, listed in the manifest (tests.e2e). They are upstream's layout-owner specs: they run the way
-          # upstream's e2e.yml runs layout-owner specs (its own Playwright config, ORCA_LAYOUT_OWNER=main and ORCA_SERVER_LAYOUT_OWNER=main).
+          # The specs our behaviors changed what they see, listed in the manifest (tests.e2e). They are layout-owner specs (upstream's, or the fork's copy of
+          # one upstream deleted): they run the way upstream's e2e.yml runs layout-owner specs (its own Playwright config, ORCA_LAYOUT_OWNER=main and ORCA_SERVER_LAYOUT_OWNER=main).
           mapfile -t specs < <(jq -r '[.behaviors[].tests.e2e[]? | sub("::.*$"; "")] | unique[]' .aidev02/ownership.json)
           [[ ${#specs[@]} -gt 0 ]] || { echo "::error::the manifest lists no end-to-end spec (tests.e2e), so there is nothing to compare"; exit 1; }
           native_js=config/scripts/native-build/node-addons/ensure-native-runtime.mjs
-          # e2e <tree> <label>: upstream's e2e build with the layout owner on, then the manifest's specs. Any missing tool, build failure or build without the marker ends it, with the log tail.
+          # proof-guard: e2e-marker begin
+          # marker_needed <pristine root>: prints 1 while the pristine tree still defines the ORCA_LAYOUT_OWNER build switch (a build without its marker
+          # out/main/ORCA_LAYOUT_OWNER_MAIN would then turn every switch-on spec into a silent switch-off run), 0 once it does not (upstream removed the
+          # switch in v1.4.310, and no build writes the marker since). A missing switch file fails: it is never read as a removed switch.
+          marker_needed() {
+            [[ -f $1/config/dark-build-switches.cjs ]] || return 1
+            if grep -qF "'ORCA_LAYOUT_OWNER'" "$1/config/dark-build-switches.cjs"; then echo 1; else echo 0; fi
+          }
+          # proof-guard: e2e-marker end
+          need_marker=$(marker_needed "$GITHUB_WORKSPACE/pristine") || { echo "::error::config/dark-build-switches.cjs is missing in the pristine tree, so the proof cannot tell whether a build must write the layout-owner marker"; exit 1; }
+          # proof-guard: e2e-split begin
+          # split_specs <pristine root> <spec>...: sets both (the listed specs pristine has, compared with pristine) and cand_only (the listed specs pristine
+          # does not have, such as the fork's copies of the layout-owner specs upstream deleted in v1.4.310: they run on the candidate only and must pass there).
+          split_specs() {
+            local root=$1 s
+            shift
+            both=() cand_only=()
+            for s in "$@"; do
+              if [[ -f $root/$s ]]; then both+=("$s"); else cand_only+=("$s"); fi
+            done
+          }
+          # proof-guard: e2e-split end
+          split_specs "$GITHUB_WORKSPACE/pristine" "${specs[@]}"
+          # e2e <tree> <label> <spec>...: upstream's e2e build with the layout owner on, then the given specs. Any missing tool or spec, build failure or
+          # (while need_marker is 1) build without the marker ends it, with the log tail.
           e2e() {
             local tree=$1 label=$2
+            shift 2
             local out=$ev/e2e/$label
             mkdir -p "$out/shard-1"
             ( cd "$tree" || exit 1
               local f
-              for f in "$native_js" tests/layout-owner-playwright.config.ts .github/scripts/e2e-with-window-manager.sh "${specs[@]}"; do
+              for f in "$native_js" tests/layout-owner-playwright.config.ts .github/scripts/e2e-with-window-manager.sh "$@"; do
                 [[ -f $f ]] || { echo "::error::$f is missing in the $label tree, so the end-to-end specs cannot run"; exit 1; }
               done
               export PATH="$PWD/node_modules/.bin:$PATH" CI=true VITE_EXPOSE_STORE=true ORCA_CI_MAIN_SOURCEMAPS=0 ORCA_LAYOUT_OWNER=main
               node "$native_js" --runtime=node > "$out/native.log" 2>&1 || { echo "native runtime failed on $label"; tail -n 40 "$out/native.log" | sed 's/^/    | /'; exit 1; }
               { rm -rf out && pnpm run build:electron-vite:parallel --mode e2e && pnpm run build:cli && pnpm run build:web-from-renderer \
                 && pnpm run ensure:electron-runtime; } > "$out/build.log" 2>&1 || { echo "e2e build failed on $label"; tail -n 40 "$out/build.log" | sed 's/^/    | /'; exit 1; }
-              # A build without the flag would turn every switch-on spec into a silent switch-off run.
-              [[ -f out/main/ORCA_LAYOUT_OWNER_MAIN ]] || { echo "::error::the $label build has no layout-owner marker (out/main/ORCA_LAYOUT_OWNER_MAIN)"; exit 1; }
+              # A build without the flag would turn every switch-on spec into a silent switch-off run (only while pristine defines the switch: marker_needed).
+              [[ $need_marker == 0 || -f out/main/ORCA_LAYOUT_OWNER_MAIN ]] || { echo "::error::the $label build has no layout-owner marker (out/main/ORCA_LAYOUT_OWNER_MAIN)"; exit 1; }
               # A spec that fails is data; the report below is checked for being there.
               PLAYWRIGHT_JSON_OUTPUT_FILE="$out/shard-1/results.json" xvfb-run --auto-servernum bash .github/scripts/e2e-with-window-manager.sh \
                 env SKIP_BUILD=1 ORCA_E2E_FORWARD_APP_LOGS=1 ORCA_E2E_WEB_CLIENT=1 ORCA_LAYOUT_OWNER=main ORCA_SERVER_LAYOUT_OWNER=main \
                 ORCA_E2E_LAYOUT_OWNER_LOG="$out/layout-owner-processes.jsonl" \
-                npx playwright test --config tests/layout-owner-playwright.config.ts --project=electron-headless --workers=1 --reporter=list,json "${specs[@]}" > "$out/run.log" 2>&1 || true )
+                npx playwright test --config tests/layout-owner-playwright.config.ts --project=electron-headless --workers=1 --reporter=list,json "$@" > "$out/run.log" 2>&1 || true )
           }
           e2e_failed=0
-          e2e "$GITHUB_WORKSPACE" candidate || e2e_failed=1
-          e2e "$GITHUB_WORKSPACE/pristine" pristine || e2e_failed=1
-          for label in candidate pristine; do
+          e2e "$GITHUB_WORKSPACE" candidate "${specs[@]}" || e2e_failed=1
+          # Playwright with no file filter would run every spec, so pristine is neither built nor run when it has none of the listed specs.
+          if [[ ${#both[@]} -gt 0 ]]; then e2e "$GITHUB_WORKSPACE/pristine" pristine "${both[@]}" || e2e_failed=1; fi
+          labels=(candidate); [[ ${#both[@]} -eq 0 ]] || labels+=(pristine)
+          for label in "${labels[@]}"; do
             [[ -s $ev/e2e/$label/shard-1/results.json ]] || { echo "::error::the $label tree has no end-to-end report"; tail -n 40 "$ev/e2e/$label/run.log" 2> /dev/null | sed 's/^/    | /'; e2e_failed=1; }
           done
           # A spec that passes on pristine and does not pass on the candidate (failed, skipped or absent) fails the proof; compared is how many pristine passes there were to compare.
@@ -792,7 +819,31 @@ jobs:
           }
           # proof-guard: e2e-compare end
           bad='' compared='' unaccounted=''
-          read -r bad compared unaccounted < <(e2e_compare "$ev/e2e/candidate" "$ev/e2e/pristine" "${specs[@]}") || true
+          read -r bad compared unaccounted < <(e2e_compare "$ev/e2e/candidate" "$ev/e2e/pristine" "${both[@]}") || true
+          # proof-guard: e2e-candidate-only begin
+          # e2e_candidate_only <candidate dir> <spec file>...: for the listed specs pristine does not have, prints "<their tests that do not pass on the
+          # candidate, plus those specs with no test in the candidate's report> <their tests that pass on the candidate>". Nothing on pristine can be
+          # compared, so every test must pass (failed, skipped and flaky do not), and a spec the report omits is not a pass by absence.
+          # shortcut: matched to the report by file name, as in e2e_compare; upgrade if two listed specs share a name.
+          e2e_candidate_only() {
+            python3 - "$@" <<'PY'
+          import os, runpy, sys
+          load = runpy.run_path('.aidev02/proof/e2e-results.py')['load']
+          names = {os.path.basename(s) for s in sys.argv[2:]}
+          mine = {k: v for k, v in load([sys.argv[1]]).items() if os.path.basename(k[0]) in names}
+          bad = sorted(k for k, v in mine.items() if v != 'passed')
+          seen = {os.path.basename(k[0]) for k in mine}
+          absent = [s for s in sys.argv[2:] if os.path.basename(s) not in seen]
+          print(len(bad) + len(absent), len(mine) - len(bad))
+          for k in bad[:50]:
+              print(f'test of a spec pristine does not have, not passing on the candidate: {k[0]} :: {k[1]} [{k[2]}]', file=sys.stderr)
+          for s in absent:
+              print(f'spec pristine does not have, with no test in the candidate report: {s}', file=sys.stderr)
+          PY
+          }
+          # proof-guard: e2e-candidate-only end
+          cand_only_bad='' cand_only_passed=''
+          read -r cand_only_bad cand_only_passed < <(e2e_candidate_only "$ev/e2e/candidate" "${cand_only[@]}") || true
           # proof-guard: need-count begin
           # A count that is empty or not a whole number means the comparison did not run: that fails the step (an empty value must never read as 0).
           need_count() { [[ ${2-} =~ ^[0-9]+$ ]] || { echo "::error::$1 is not a whole number ('${2-}'), so the comparison did not run"; exit 1; }; }
@@ -801,17 +852,26 @@ jobs:
             echo "# proof-e2e"
             echo
             echo "Specs: ${specs[*]}"
+            echo "Specs compared with pristine: ${both[*]:-none}"
+            echo "Specs pristine does not have, run on the candidate only: ${cand_only[*]:-none}"
+            echo "Layout-owner marker required (pristine defines the ORCA_LAYOUT_OWNER switch): $need_marker"
             echo "Tests that passed on pristine, which the candidate is compared with: ${compared:-?}"
             echo "Tests that pass on pristine and not on the candidate: ${bad:-?}"
             echo "Listed specs with no passing test on pristine: ${unaccounted:-?}"
+            echo "Tests of specs pristine does not have that pass on the candidate: ${cand_only_passed:-?}"
+            echo "Tests of specs pristine does not have that do not pass, plus such specs with no test in the report: ${cand_only_bad:-?}"
             echo "A tool, build or report missing on either tree: $e2e_failed"
           } > "$RUNNER_TEMP/proof/e2e-summary.md"
           cat "$RUNNER_TEMP/proof/e2e-summary.md" >> "$GITHUB_STEP_SUMMARY"
           need_count bad "$bad"
           need_count compared "$compared"
           need_count unaccounted "$unaccounted"
-          # Nothing passed on pristine means there was nothing to compare, and a listed spec that has no passing test on pristine is claimed coverage nothing proves: neither is a pass.
-          [[ $e2e_failed -eq 0 && $bad -eq 0 && $compared -gt 0 && $unaccounted -eq 0 ]]
+          need_count cand_only_bad "$cand_only_bad"
+          need_count cand_only_passed "$cand_only_passed"
+          # Nothing that passed (on pristine for a compared spec, on the candidate for a spec pristine does not have) means there was nothing to prove,
+          # and a listed spec with no passing test on pristine, or a spec pristine does not have with a test that does not pass or no test in the report,
+          # is claimed coverage nothing proves: none of them is a pass.
+          [[ $e2e_failed -eq 0 && $bad -eq 0 && $unaccounted -eq 0 && $cand_only_bad -eq 0 && ( $compared -gt 0 || $cand_only_passed -gt 0 ) ]]
       - name: Upload the end-to-end summary
         if: always()
         uses: actions/upload-artifact@v7

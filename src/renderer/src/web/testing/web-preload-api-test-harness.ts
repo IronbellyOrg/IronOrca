@@ -36,6 +36,7 @@ export function installBrowserGlobals(userAgent = 'Linux'): {
   storage: MemoryStorage
 } {
   const storage = new MemoryStorage()
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test stub of only the browser globals the web preload API reads
   const windowStub = {
     localStorage: storage,
     location: {

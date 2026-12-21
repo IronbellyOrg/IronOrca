@@ -8,6 +8,11 @@ const hoisted = vi.hoisted(() => {
 vi.mock('@/store', () => ({
   useAppStore: (selector: (state: Record<string, unknown>) => unknown) => selector(hoisted.state)
 }))
+vi.mock('@/store/use-app-store-keys', () => ({
+  useAppStoreKey: (key: string, select?: (value: unknown) => unknown) =>
+    select ? select(hoisted.state[key]) : hoisted.state[key]
+}))
+vi.mock('@/store/actions', () => ({ appStoreActions: { setFloatingWorkspacePath: vi.fn() } }))
 vi.mock('@/store/slices/runtime-status/views/use-runtime-status-view', () => ({
   useAppStoreWithHostStatuses: (
     selector: (state: Record<string, unknown>, statuses: Record<string, unknown>) => unknown
