@@ -1,10 +1,10 @@
 schema: ironorca-register/1
 basis:
-  upstream_tag: v1.4.295
-  commit: 4eaacae04356849f4e104fa013bbd31551631ed6
-  file_count: 109
-  workflow_count: 57
-  read_on: 2026-12-11
+  upstream_tag: v1.4.312
+  commit: 9e391d93703592dabfb638e4a057bd48c2c52d3e
+  file_count: 112
+  workflow_count: 59
+  read_on: 2026-12-21
 branches:
   recorded: 2026-12-08
   main: upstream mirror and default branch; takes no fork commits and holds no fork file
@@ -44,10 +44,22 @@ rows:
     decision: KEEP
     qualifier: none
     reason: Upstream security policy; stays as upstream has it.
+  - path: .github/actions/build-bun-aot-runtime-asset/action.yml
+    decision: KEEP
+    qualifier: none
+    reason: Optional Bun AOT runtime asset builder; called only by release and dev-channel build jobs and by backfill-bun-aot-runtime.yml, whose build jobs skip in IronOrca (see their rows); its steps are continue-on-error and it reads no secret.
   - path: .github/actions/build-mobile-web-bundle/action.yml
     decision: KEEP
     qualifier: none
     reason: 'No edit needed on our runners: the Blacksmith step skips by runner name and the runner.environment tests switch cache mode by themselves.'
+  - path: .github/actions/check-mobile-web-session/action.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: Opens the built mobile web page in WebKit; called by pr.yml (job mobile_web_app) and release-javascript.yml. It installs WebKit with prepare-ubuntu-apt.sh and playwright, which need a GitHub-hosted Ubuntu runner; no secret.
+  - path: .github/actions/check-windows-titlebar/action.yml
+    decision: KEEP
+    qualifier: none
+    reason: Renders the Windows title bar in headless Chromium; called by pr.yml (job preflight) and release-javascript.yml. It runs on the calling job's runner; no secret and no runner label.
   - path: .github/actions/cloud-sql-rollout-lease/README.md
     decision: KEEP
     qualifier: none
@@ -199,19 +211,11 @@ rows:
   - path: .github/scripts/install-ubuntu-apt-packages.sh
     decision: KEEP
     qualifier: hosted-only
-    reason: apt install helper for GitHub-hosted Ubuntu runners; called by e2e.yml and layout-owner-switch-on.yml and it calls recover-ubuntu-dpkg.sh and use-ubuntu-apt-mirror.sh.
-  - path: .github/scripts/pr-test-loc-summary.mjs
-    decision: KEEP
-    qualifier: none
-    reason: Used by pr-test-loc.yml only.
-  - path: .github/scripts/pr-test-loc-table.mjs
-    decision: KEEP
-    qualifier: none
-    reason: Used by pr-test-loc.yml only.
+    reason: apt install helper for GitHub-hosted Ubuntu runners; called by e2e.yml and it calls recover-ubuntu-dpkg.sh and use-ubuntu-apt-mirror.sh.
   - path: .github/scripts/prepare-ubuntu-apt.sh
     decision: KEEP
     qualifier: none
-    reason: Rewrites /etc/apt on the host it runs on; only e2e.yml reaches it and e2e.yml stays hosted.
+    reason: Rewrites /etc/apt on the host it runs on; reached by e2e.yml, pr.yml, release-javascript.yml and the check-mobile-web-session action, and all of them stay hosted.
   - path: .github/scripts/recover-ubuntu-dpkg.sh
     decision: KEEP
     qualifier: hosted-only
@@ -232,6 +236,14 @@ rows:
     decision: KEEP
     qualifier: hosted-only
     reason: 'Manual publisher with contents: write that overwrites release files in the repository it runs in (--clobber); never moved by this build; whether IronOrca should run it at all is an open owner question. On aidev02 a gate job (the ref must be main) comes before the publish jobs.'
+  - path: .github/workflows/azure-signing-smoke.yml
+    decision: KEEP
+    qualifier: INERT
+    reason: '5 guard lines at :42, :459, :607, :1002, :1174; every job skips in IronOrca. Trigger: workflow_dispatch only (Azure Artifact Signing).'
+  - path: .github/workflows/backfill-bun-aot-runtime.yml
+    decision: KEEP
+    qualifier: INERT
+    reason: '1 guard line at :25; its only job skips in IronOrca. Trigger: workflow_dispatch; unguarded it would write release assets with contents: write.'
   - path: .github/workflows/bot-app-catalog-smoke.yml
     decision: KEEP
     qualifier: INERT
@@ -253,10 +265,6 @@ rows:
     decision: KEEP
     qualifier: hosted-only; Blacksmith leg observed failing
     reason: Seeds shared caches every 6 hours; job `warm` has a Blacksmith leg (:75) observed failing.
-  - path: .github/workflows/ci-closed-pr-caches.yml
-    decision: KEEP
-    qualifier: hosted-only
-    reason: "Trigger is pull_request_target, which the fork guard rules treat as untrusted, and it runs trusted code for fork pull requests; stays hosted. No inherited edit: upstream's blob is taken as it is; the two cache-cleanup lines the fork added are not carried (owner decision of 10 Dec 2026) and come back later in their own pull request."
   - path: .github/workflows/ci-runner-demand.yml
     decision: ADAPT
     qualifier: conditional on the pool exception
@@ -286,6 +294,14 @@ rows:
     decision: KEEP
     qualifier: hosted-only
     reason: Runs on pull_request and as a release gate; stays hosted.
+  - path: .github/workflows/dev-channel-linux-build.yml
+    decision: KEEP
+    qualifier: INERT
+    reason: 1 guard line at :71; every job skips in IronOrca. Reusable and manual.
+  - path: .github/workflows/dev-channel-linux-publish.yml
+    decision: KEEP
+    qualifier: INERT
+    reason: 1 guard line at :29; every job skips in IronOrca. Reusable.
   - path: .github/workflows/dev-channel-win-build.yml
     decision: KEEP
     qualifier: INERT
@@ -301,7 +317,7 @@ rows:
   - path: .github/workflows/e2e.yml
     decision: KEEP
     qualifier: hosted-only
-    reason: Reusable, manual and scheduled; called by pr.yml and layout-owner-e2e.yml; Blacksmith expressions with a hosted fallback; stays hosted.
+    reason: Reusable, manual and scheduled; called by pr.yml; Blacksmith expressions with a hosted fallback; stays hosted.
   - path: .github/workflows/homebrew-bump.yml
     decision: DROP
     qualifier: none
@@ -320,14 +336,6 @@ rows:
     decision: KEEP
     qualifier: hosted-only
     reason: 'Triggers: pull_request on native journal-file-lock paths, workflow_dispatch. Matrix of GitHub-hosted ubuntu-24.04, macos-15 and windows-2025; no secret.'
-  - path: .github/workflows/layout-owner-e2e.yml
-    decision: KEEP
-    qualifier: hosted-only
-    reason: Manual; only calls e2e.yml, a shared line that stays hosted.
-  - path: .github/workflows/layout-owner-switch-on.yml
-    decision: KEEP
-    qualifier: hosted-only
-    reason: 'Triggers: pull_request and push on the branch layout-owner-v2 only, workflow_dispatch; so it does not start for a pull request into aidev02. GitHub-hosted ubuntu-24.04 jobs.'
   - path: .github/workflows/main-blocking-work.yml
     decision: KEEP
     qualifier: hosted-only
@@ -336,6 +344,10 @@ rows:
     decision: KEEP
     qualifier: hosted-only
     reason: 'Triggers: push to main, workflow_dispatch. GitHub-hosted ubuntu-latest; no secret.'
+  - path: .github/workflows/mobile-android-dependency-submission.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: 'Triggers: push to main on mobile dependency paths, weekly schedule (cron 0 6 * * 1), workflow_dispatch; no repository guard. GitHub-hosted ubuntu-24.04 with contents: write; it submits the Android Gradle dependency graph to the repository it runs in. It does not start for a pull request into aidev02; kept as upstream has it, and whether main should run it here is an open owner question.'
   - path: .github/workflows/mobile-android-release.yml
     decision: DROP
     qualifier: none
@@ -383,10 +395,6 @@ rows:
     decision: KEEP
     qualifier: hosted-only
     reason: 'Trigger: pull_request. GitHub-hosted ubuntu-slim; reads the pull request body; no secret.'
-  - path: .github/workflows/pr-test-loc.yml
-    decision: KEEP
-    qualifier: hosted-only
-    reason: Runs on pull_request; stays hosted.
   - path: .github/workflows/pr.yml
     decision: KEEP
     qualifier: hosted-only
@@ -423,6 +431,10 @@ rows:
     decision: KEEP
     qualifier: INERT
     reason: 1 guard line at :18; every job skips in IronOrca.
+  - path: .github/workflows/release-windows-azure-twin.yml
+    decision: KEEP
+    qualifier: INERT
+    reason: '2 guard lines at :71 and :1708; every other job needs the guarded preflight (:71) to succeed, so nothing runs in IronOrca. Trigger: workflow_dispatch on main only (Azure signing and R2 publish).'
   - path: .github/workflows/rust-native.yml
     decision: KEEP
     qualifier: hosted-only
