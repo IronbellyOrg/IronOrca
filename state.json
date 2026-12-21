@@ -21,9 +21,20 @@
       "release_snapshot_sha256": "c7a52b8650a6151a60338e8380503713af759b4b7eedf7b27a886d5feab7c56e",
       "scheduled_at": "2026-12-21T02:00:50Z",
       "scheduled_run_id": 50711260633
+    },
+    {
+      "control_sha": "2f94b731bc56a3e3d1ad11b96ee6e80fb1e71681",
+      "deploy_pin": "1.4.295",
+      "deploy_pin_main_sha": "2f94b731bc56a3e3d1ad11b96ee6e80fb1e71681",
+      "gate": "pending",
+      "lag_seconds": 1132658,
+      "outcome": "wait",
+      "release_snapshot_sha256": "c7a52b8650a6151a60338e8380503713af759b4b7eedf7b27a886d5feab7c56e",
+      "scheduled_at": "2026-12-21T02:03:57Z",
+      "scheduled_run_id": 50711622313
     }
   ],
-  "revision": 3,
+  "revision": 4,
   "schema": "orca-sync.ledger.v1",
   "schema_version": 1,
   "targets": [
