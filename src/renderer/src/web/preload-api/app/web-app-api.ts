@@ -1,6 +1,9 @@
 import type { PreloadApi } from '../../../../../preload/api-types'
 import { sanitizeWebRuntimeWorkspaceSession } from '../workspaces/web-workspace-session'
-import { sessionStorageKeyForHost } from '../workspaces/web-workspace-session-api'
+import {
+  persistLocalFloatingLayout,
+  sessionStorageKeyForHost
+} from '../workspaces/web-workspace-session-api'
 import {
   resolveWebFloatingMarkdownDirectory,
   resolveWebFloatingTerminalCwd
@@ -43,6 +46,7 @@ export function createWebAppApi(): Partial<PreloadApi> {
         // Why: beforeunload cannot await the paired runtime, so the web adapter
         // guarantees immediate browser-local durability for the final snapshot.
         for (const { state, hostId } of sessions) {
+          persistLocalFloatingLayout(hostId, state)
           writeJson(sessionStorageKeyForHost(hostId), sanitizeWebRuntimeWorkspaceSession(state))
         }
         writeJson(UI_STORAGE_KEY, mergeWebUIState(readLocalWebUIState(), ui))

@@ -10,6 +10,10 @@ import type {
   WorkspaceSessionState
 } from '../../../../../shared/workspace-session/workspace-session-state-types'
 import {
+  persistWebFloatingLayout,
+  sanitizeWebSessionWithFloatingLayout
+} from './web-floating-layout-store'
+import {
   sanitizeWebRuntimeWorkspaceSession,
   webFloatingWorkspaceSlice
 } from './web-workspace-session'
@@ -22,6 +26,16 @@ export function sessionStorageKeyForHost(hostId?: string | null): string {
   return resolved === LOCAL_EXECUTION_HOST_ID
     ? SESSION_STORAGE_KEY
     : `${SESSION_STORAGE_KEY}.${resolved}`
+}
+
+/** The floating tabs live in their own key (web-floating-layout-store), written on every local save. */
+export function persistLocalFloatingLayout(
+  hostId: string | null | undefined,
+  state: WorkspaceSessionState
+): void {
+  if (sessionStorageKeyForHost(hostId) === SESSION_STORAGE_KEY) {
+    persistWebFloatingLayout(state)
+  }
 }
 
 /** Boot from written host partitions, not the repo catalog: folder-only targets have no repo row. */
@@ -48,7 +62,7 @@ export function getStoredWorkspaceSession(hostId?: string | null): WorkspaceSess
       readJson(sessionStorageKeyForHost(resolvedHostId), getDefaultWorkspaceSession())
     )
   }
-  const localSession = sanitizeWebRuntimeWorkspaceSession(
+  const localSession = sanitizeWebSessionWithFloatingLayout(
     readJson(SESSION_STORAGE_KEY, getDefaultWorkspaceSession())
   )
   if (!requireActiveEnvironmentOrNull()) {
@@ -74,16 +88,13 @@ export function createWebWorkspaceSessionApi(): Partial<PreloadApi> {
       get: (hostId) => Promise.resolve(getStoredWorkspaceSession(hostId)),
       listHostIds: () => Promise.resolve(listStoredWorkspaceSessionHostIds()),
       set: async (session, hostId) => {
+        persistLocalFloatingLayout(hostId, session)
         writeJson(sessionStorageKeyForHost(hostId), sanitizeWebRuntimeWorkspaceSession(session))
       },
       patch: async (patch: WorkspaceSessionPatch, hostId) => {
-        writeJson(
-          sessionStorageKeyForHost(hostId),
-          sanitizeWebRuntimeWorkspaceSession({
-            ...getStoredWorkspaceSession(hostId),
-            ...patch
-          })
-        )
+        const merged = { ...getStoredWorkspaceSession(hostId), ...patch }
+        writeJson(sessionStorageKeyForHost(hostId), sanitizeWebRuntimeWorkspaceSession(merged))
+        persistLocalFloatingLayout(hostId, merged)
       },
       // Explicit undefined prevents the web fallback proxy from standing in for desktop-only keyed patch IPC.
       patchEntries: undefined,
