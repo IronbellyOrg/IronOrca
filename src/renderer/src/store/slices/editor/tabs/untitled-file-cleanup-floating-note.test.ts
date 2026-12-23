@@ -25,6 +25,7 @@ vi.mock('@/lib/editor/file-operations/editor-file-operation-owner', () => ({
   })
 }))
 
+import { replaceRuntimeEnvironmentRevisions } from '@/runtime/rpc/environment-revisions/runtime-environment-revision'
 import { deleteUntouchedUntitledFile } from './untitled-file-cleanup'
 
 const NOTES = '/home/coder/.config/orca/floating-workspace'
@@ -45,6 +46,8 @@ function closeUntitled(filePath: string, relativePath: string): void {
 
 beforeEach(() => {
   vi.clearAllMocks()
+  // The cleanup runs only while the machine that owns the note is still the one paired.
+  replaceRuntimeEnvironmentRevisions([{ id: 'web-env', createdAt: 1, pairingRevision: 1 }])
   mocks.statRuntimePath.mockResolvedValue({ size: 0 })
   mocks.deleteRuntimePath.mockResolvedValue(undefined)
   mocks.deleteRuntimeRelativePath.mockResolvedValue(true)

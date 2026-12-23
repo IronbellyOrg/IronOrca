@@ -22,6 +22,7 @@ describe('aidev02 CreateProjectLocationField manual entry', () => {
       <TooltipProvider>
         <CreateProjectLocationField
           createParent=""
+          attempted={false}
           isCreating={false}
           manualParentEntry
           runtimeEnvironmentId="env-1"
