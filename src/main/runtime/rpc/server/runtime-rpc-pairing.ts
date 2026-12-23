@@ -47,10 +47,7 @@ import {
 import { createRecipeVmRelayLookups } from '../../mobile-desktop-relay/asleep-recipe-worktree-rows'
 
 export class RuntimeRpcPairing extends RuntimeRpcNetworkExposure {
-  protected override handleBrowserMobilePairingRequest(
-    method: string,
-    params: unknown
-  ): Promise<unknown> {
+  protected override handleBrowserMobilePairingRequest(method: string, params: unknown) {
     return this.browserMobilePairingRequestFor(this, method, params)
   }
 
