@@ -96,8 +96,14 @@ export function createWebWorkspaceSessionApi(): Partial<PreloadApi> {
         writeJson(sessionStorageKeyForHost(hostId), sanitizeWebRuntimeWorkspaceSession(merged))
         persistLocalFloatingLayout(hostId, merged)
       },
-      // Explicit undefined prevents the web fallback proxy from standing in for desktop-only keyed patch IPC.
+      // Explicit undefined prevents the web fallback proxy from standing in for desktop-only session IPCs.
       patchEntries: undefined,
+      confirmRehydration: undefined,
+      releaseRehydrationBarrier: undefined,
+      setPureClientFrozen: undefined,
+      onPureClientFrozenChanged: undefined,
+      listPureClientFrozen: undefined,
+      savePureClientDesktopOverlay: undefined,
       // Why a no-op: web closes reach the host through its session-tab and terminal close RPCs.
       closeTerminalSurface: async () => {},
       // localStorage writes synchronously, so there is no deferred web flush.
