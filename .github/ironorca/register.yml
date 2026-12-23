@@ -1,10 +1,10 @@
 schema: ironorca-register/1
 basis:
-  upstream_tag: v1.4.312
-  commit: 9e391d93703592dabfb638e4a057bd48c2c52d3e
-  file_count: 112
-  workflow_count: 59
-  read_on: 2026-12-21
+  upstream_tag: v1.4.317
+  commit: 5a2408883302b8630fb6552c7cfda6ee25221fda
+  file_count: 118
+  workflow_count: 61
+  read_on: 2026-12-23
 branches:
   recorded: 2026-12-08
   main: upstream mirror and default branch; takes no fork commits and holds no fork file
@@ -96,6 +96,10 @@ rows:
     decision: KEEP
     qualifier: none
     reason: No callers in this tree; kept, because deleting would conflict whenever upstream edits it.
+  - path: .github/actions/desktop-rust-cache/action.yml
+    decision: KEEP
+    qualifier: none
+    reason: 'Restores or builds the desktop Rust helpers and publishes its cache only from main; called by pr.yml, the ci-cache-warmup workflows, hourly-mac-build.yml, win-orcad-serve-switch-e2e.yml and prepare-dev-windows-rust. It runs on the calling job''s runner and reads no secret.'
   - path: .github/actions/download-pinned-orca-release/action.yml
     decision: KEEP
     qualifier: none
@@ -108,6 +112,10 @@ rows:
     decision: KEEP
     qualifier: none
     reason: 'No edit needed on our runners: the Blacksmith step skips by runner name and the runner.environment tests switch cache mode by themselves.'
+  - path: .github/actions/install-node-dependencies/complete-checkout.sh
+    decision: KEEP
+    qualifier: none
+    reason: 'Completes a sparse checkout with one shallow git fetch from origin; called by pr.yml, e2e.yml, unit-tests.yml, mobile.yml, orca-server-artifact.yml and other check workflows. No runner label and no secret.'
   - path: .github/actions/install-signpath-module/action.yml
     decision: KEEP
     qualifier: hosted-only
@@ -116,6 +124,10 @@ rows:
     decision: KEEP
     qualifier: none
     reason: Only dependency-security.yml calls it.
+  - path: .github/actions/prepare-dev-windows-rust/action.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: 'Windows-only; called only by dev-channel-win-build.yml. Windows hosts stay hosted.'
   - path: .github/actions/prepare-headless-compiler/action.yml
     decision: KEEP
     qualifier: none
@@ -136,6 +148,10 @@ rows:
     decision: KEEP
     qualifier: none
     reason: Linux preparer; two of the five need Docker; no eligible job calls them.
+  - path: .github/actions/prepare-unit-transforms/action.yml
+    decision: KEEP
+    qualifier: none
+    reason: 'Restores the shared Vitest transform cache; called by unit-tests.yml, ci-cache-warmup-unit-transforms.yml and ci-cache-warmup-platform-jobs.yml. It publishes only from main, runs on the calling job''s runner and reads no secret.'
   - path: .github/actions/prepare-wayland-clipboard/action.yml
     decision: KEEP
     qualifier: none
@@ -144,10 +160,6 @@ rows:
     decision: KEEP
     qualifier: none
     reason: Linux preparer; two of the five need Docker; no eligible job calls them.
-  - path: .github/actions/prepare-windows-agent-hook/action.yml
-    decision: KEEP
-    qualifier: hosted-only
-    reason: Windows-only; Windows hosts stay hosted.
   - path: .github/actions/prepare-windows-cli-launcher/action.yml
     decision: KEEP
     qualifier: hosted-only
@@ -188,10 +200,10 @@ rows:
     decision: KEEP
     qualifier: none
     reason: Pull request template; the workflow that checked its Performance section on the old table (pr-description.yml) is not on aidev02.
-  - path: .github/scripts/check-pr-performance-section.mjs
+  - path: .github/scripts/check-pr-sections.mjs
     decision: KEEP
     qualifier: none
-    reason: Node script that reads the pull request body; called only by pr-description.yml.
+    reason: 'Node script that reads the pull request body; called only by pr-description.yml. It replaces check-pr-performance-section.mjs, which upstream deleted.'
   - path: .github/scripts/check-pull-request-job-timeouts.mjs
     decision: KEEP
     qualifier: none
@@ -208,6 +220,10 @@ rows:
     decision: KEEP
     qualifier: none
     reason: Used by e2e.yml only.
+  - path: .github/scripts/install-desktop-dependencies.sh
+    decision: KEEP
+    qualifier: none
+    reason: 'pnpm install without install hooks, then the Bun rebuild and postinstall; called only by release-cut.yml and the Mac and Linux desktop build workflows. No secret.'
   - path: .github/scripts/install-ubuntu-apt-packages.sh
     decision: KEEP
     qualifier: hosted-only
@@ -261,6 +277,10 @@ rows:
     decision: KEEP
     qualifier: hosted-only
     reason: 'Caller only: calls ci-cache-warmup-platform-jobs.yml on pushes to main and on pull_request.'
+  - path: .github/workflows/ci-cache-warmup-unit-transforms.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: 'Warms the Vitest transform cache on ubuntu-24.04-arm; runs on pushes to main and on pull requests that change this file. contents: read, no secret.'
   - path: .github/workflows/ci-cache-warmup.yml
     decision: KEEP
     qualifier: hosted-only; Blacksmith leg observed failing
@@ -270,6 +290,10 @@ rows:
     qualifier: conditional on the pool exception
     reason: 'One job, GITHUB_TOKEN only, schedule and manual; its runs-on line would be the first edit point under a later pool exception; also the fleet measuring instrument; its daily runs fire from main (observed). Not moved: this build makes no runner change.'
     state: proposed
+  - path: .github/workflows/ci-typecheck-cache.yml
+    decision: KEEP
+    qualifier: hosted-only
+    reason: 'Warms the Bun typecheck cache on ubuntu-24.04-arm, hourly and on pushes to main; its only job runs only on refs/heads/main. contents: read, no secret.'
   - path: .github/workflows/ci-xterm-cache.yml
     decision: KEEP
     qualifier: hosted-only; Blacksmith leg observed failing
