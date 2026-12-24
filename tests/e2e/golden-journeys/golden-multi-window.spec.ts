@@ -29,7 +29,8 @@ import {
   closeMainAndLastPopoutThenVerifyRestore,
   closeWindowByKey,
   createTerminalTabAndEcho,
-  waitForTabWindowPage
+  waitForTabWindowPage,
+  turnOffEditorAutoSave
 } from './multi-window/multi-window-golden-steps'
 import {
   assertInFlightSequenceIntact,
@@ -72,7 +73,7 @@ test('@golden multi-window journey: pop out project and workspace, type, create 
     currentApp = firstLaunch.app
     const mainPage = firstLaunch.page
     await waitForSessionReady(mainPage)
-    await dismissSetupScriptPrompts(mainPage)
+    await Promise.all([turnOffEditorAutoSave(mainPage), dismissSetupScriptPrompts(mainPage)])
 
     const repoA = await attachGitRepo(mainPage, repoAPath, 2)
     const repoB = await attachGitRepo(mainPage, repoBPath, 2)

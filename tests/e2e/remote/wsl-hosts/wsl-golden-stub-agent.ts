@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
 import type { Page } from '@stablyai/playwright-test'
 import { buildWslExecArgs } from '../../../../src/shared/shell/wsl/wsl-login-shell-command'
 
@@ -75,6 +75,25 @@ function runInWslAsRoot(distro: string, script: string): string {
     ['-u', 'root', ...buildWslExecArgs(distro, ['sh', '-c', script])],
     { encoding: 'utf8', stdio: 'pipe', windowsHide: true }
   )
+}
+
+/**
+ * aidev02: Windows stops an idle distro within seconds, and Orca then reads it as stopped for the first launch.
+ * Starts the default distro and holds it open; returns the release.
+ */
+export function holdDefaultWslDistroOpen(): () => void {
+  try {
+    execFileSync('wsl.exe', ['--exec', 'true'], { stdio: 'ignore', windowsHide: true })
+  } catch {
+    // No usable distro: the tests skip themselves.
+    return () => {}
+  }
+  const holder = spawn('wsl.exe', ['--exec', 'sleep', '3600'], {
+    stdio: 'ignore',
+    windowsHide: true
+  })
+  holder.on('error', () => {})
+  return () => void holder.kill()
 }
 
 export async function getFirstWslDistro(page: Page): Promise<string | null> {

@@ -9,6 +9,7 @@ import {
 } from './golden-stub-agent'
 import {
   getFirstWslDistro,
+  holdDefaultWslDistroOpen,
   removeWslGoldenStubAgent,
   stageWslGoldenStubAgent,
   useWslRuntimeForActiveProject
@@ -55,26 +56,35 @@ test.describe('Windows runtimes', () => {
     })
   }
 
-  test('tab-bar + menu launches an agent inside WSL @tab-bar-agent-launch-golden', async ({
-    orcaPage
-  }) => {
-    await openWorkspaceTerminal(orcaPage)
+  test.describe('WSL', () => {
+    // Before Orca starts, so its first look at the distro finds it running.
+    let releaseDistro = (): void => {}
+    test.beforeAll(() => {
+      releaseDistro = holdDefaultWslDistroOpen()
+    })
+    test.afterAll(() => releaseDistro())
 
-    const distro = await getFirstWslDistro(orcaPage)
-    test.skip(!distro, 'No WSL distro is available on this Windows host')
-    const stage = stageWslGoldenStubAgent(distro!)
-    test.skip(!stage, 'WSL distro would not accept the staged stub agent')
+    test('tab-bar + menu launches an agent inside WSL @tab-bar-agent-launch-golden', async ({
+      orcaPage
+    }) => {
+      await openWorkspaceTerminal(orcaPage)
 
-    try {
-      // WSL must retarget both agent detection and the PTY.
-      await useWslRuntimeForActiveProject(orcaPage, distro!)
-      await configureGoldenStubAgent(orcaPage, { agent: 'codex' })
-      await launchGoldenStubAgentFromNewTab(orcaPage)
+      const distro = await getFirstWslDistro(orcaPage)
+      test.skip(!distro, 'No WSL distro is available on this Windows host')
+      const stage = stageWslGoldenStubAgent(distro!)
+      test.skip(!stage, 'WSL distro would not accept the staged stub agent')
 
-      // The distro-only marker proves the agent ran in WSL.
-      expect(await getTerminalContent(orcaPage)).toContain(GOLDEN_STUB_READY_MARKER)
-    } finally {
-      removeWslGoldenStubAgent(distro!, stage!)
-    }
+      try {
+        // WSL must retarget both agent detection and the PTY.
+        await useWslRuntimeForActiveProject(orcaPage, distro!)
+        await configureGoldenStubAgent(orcaPage, { agent: 'codex' })
+        await launchGoldenStubAgentFromNewTab(orcaPage)
+
+        // The distro-only marker proves the agent ran in WSL.
+        expect(await getTerminalContent(orcaPage)).toContain(GOLDEN_STUB_READY_MARKER)
+      } finally {
+        removeWslGoldenStubAgent(distro!, stage!)
+      }
+    })
   })
 })

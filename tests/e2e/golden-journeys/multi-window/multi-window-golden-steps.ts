@@ -229,6 +229,11 @@ export async function assertTabLiveAndEcho(args: {
   await assertTerminalMarkersExactlyOnce(args.page, args.expectedMarkers, args.label)
 }
 
+/** aidev02: the fork autosaves in every window from the start, so a draft that must stay unsaved needs this. */
+export async function turnOffEditorAutoSave(page: Page): Promise<void> {
+  await page.evaluate(() => window.__store!.getState().updateSettings({ editorAutoSave: false }))
+}
+
 /** Close main then close the last pop-out natively, relaunch, and assert the pop-out restores. */
 export async function closeMainAndLastPopoutThenVerifyRestore(args: {
   app: ElectronApplication
