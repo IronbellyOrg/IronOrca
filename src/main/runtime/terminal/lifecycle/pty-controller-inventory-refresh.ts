@@ -63,7 +63,9 @@ export abstract class OrcaRuntimeWithRefreshPtyWorktreeRecordsWithControllerInve
       return null
     }
     if (listing.stale) {
-      if (targetWorktreeId !== null && !retryStale) {
+      // Several terminals ending one after another can each outdate a listing; only a deadline ends that.
+      const mayRetry = !retryStale || (deadline !== undefined && Date.now() < deadline)
+      if (targetWorktreeId !== null && mayRetry) {
         return this.refreshPtyWorktreeRecordsWithControllerInventory(
           resolvedWorktrees,
           targetWorktreeId,
