@@ -91,7 +91,9 @@ export abstract class OrcaRuntimeWithEmitDaemonPtyTransientFact extends OrcaRunt
     // Before the probe the mark starts: its status tells a user's quit from a signal (#9827).
     const commandStartedAt = this.commandStartedAtByPtyId.get(ptyId)
     this.commandStartedAtByPtyId.delete(ptyId)
-    if (isUserQuitExitStatus(exitCode)) {
+    // Why: an agent stopped for a sleep can also end with 0; its saved conversation must stay.
+    const stops = this.intentionalPtyStops.claimExit(ptyId, this.ptysById.get(ptyId)?.incarnationId)
+    if (isUserQuitExitStatus(exitCode) && stops.length === 0) {
       for (const paneKey of this.collectAgentStatusPaneKeysForPty(ptyId)) {
         this.retireAgentHookCompatibilityAuthorityFn?.(paneKey, {
           userEnded: commandStartedAt ?? 0
