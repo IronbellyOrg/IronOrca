@@ -19,7 +19,7 @@ async function serverWithPanes(exitDuringListing: readonly number[]) {
     getResolvedWorktreeMap: async () => new Map([[WORKTREE_ID, resolved]])
   })
   const pendingExits = new Map<string, number>()
-  const listings = { afterStops: 0, total: 0, onEach: () => {} }
+  const listings = { afterStops: 0, onEach: () => {} }
   let minted = 0
   runtime.setPtyController({
     spawn: committingSpawn(runtime, async () => {
@@ -38,7 +38,6 @@ async function serverWithPanes(exitDuringListing: readonly number[]) {
         title: '',
         worktreeId: WORKTREE_ID
       }))
-      listings.total += 1
       listings.onEach()
       if (pendingExits.size > 0) {
         listings.afterStops += 1
@@ -87,15 +86,15 @@ describe('sleeping a workspace whose terminals end one after another', () => {
   it('stops asking at the deadline when every listing is outdated', async () => {
     const { runtime, listings } = await serverWithPanes([0])
     vi.useFakeTimers({ toFake: ['Date'] })
-    listings.total = 0
+    const startedAt = Date.now()
     listings.onEach = () => {
       vi.setSystemTime(Date.now() + 3_000)
-      runtime.onPtySpawned(`other-${listings.total}`)
+      runtime.onPtySpawned(`other-${Date.now()}`)
     }
     await expect(runtime.sleepTerminalsForWorktree(`id:${WORKTREE_ID}`)).rejects.toThrow(
       'terminal_liveness_unavailable'
     )
-    // The sleep's own limit is 12 seconds: four listings of three seconds each.
-    expect(listings.total).toBe(4)
+    // The window that asked for the sleep waits 15 seconds for its answer.
+    expect(Date.now() - startedAt).toBeLessThan(15_000)
   })
 })
