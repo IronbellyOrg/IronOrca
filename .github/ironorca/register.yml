@@ -99,7 +99,7 @@ rows:
   - path: .github/actions/desktop-rust-cache/action.yml
     decision: KEEP
     qualifier: none
-    reason: 'Restores or builds the desktop Rust helpers and publishes its cache only from main; called by pr.yml, the ci-cache-warmup workflows, hourly-mac-build.yml, win-orcad-serve-switch-e2e.yml and prepare-dev-windows-rust. It runs on the calling job''s runner and reads no secret.'
+    reason: "Restores or builds the desktop Rust helpers and publishes its cache only from main; called by pr.yml, the ci-cache-warmup workflows, hourly-mac-build.yml, win-orcad-serve-switch-e2e.yml and prepare-dev-windows-rust. It runs on the calling job's runner and reads no secret."
   - path: .github/actions/download-pinned-orca-release/action.yml
     decision: KEEP
     qualifier: none
@@ -151,7 +151,7 @@ rows:
   - path: .github/actions/prepare-unit-transforms/action.yml
     decision: KEEP
     qualifier: none
-    reason: 'Restores the shared Vitest transform cache; called by unit-tests.yml, ci-cache-warmup-unit-transforms.yml and ci-cache-warmup-platform-jobs.yml. It publishes only from main, runs on the calling job''s runner and reads no secret.'
+    reason: "Restores the shared Vitest transform cache; called by unit-tests.yml, ci-cache-warmup-unit-transforms.yml and ci-cache-warmup-platform-jobs.yml. It publishes only from main, runs on the calling job's runner and reads no secret."
   - path: .github/actions/prepare-wayland-clipboard/action.yml
     decision: KEEP
     qualifier: none
