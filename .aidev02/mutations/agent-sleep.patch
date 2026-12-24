@@ -24,3 +24,15 @@ diff --git a/src/main/runtime/terminal/lifecycle/pty-controller-inventory-refres
          return this.refreshPtyWorktreeRecordsWithControllerInventory(
            resolvedWorktrees,
            targetWorktreeId,
+diff --git a/src/main/runtime/terminal/output/terminal-transient-facts.ts b/src/main/runtime/terminal/output/terminal-transient-facts.ts
+--- a/src/main/runtime/terminal/output/terminal-transient-facts.ts
++++ b/src/main/runtime/terminal/output/terminal-transient-facts.ts
+@@ -93,7 +93,7 @@ export abstract class OrcaRuntimeWithEmitDaemonPtyTransientFact extends OrcaRunt
+     this.commandStartedAtByPtyId.delete(ptyId)
+     // Why: an agent stopped for a sleep can also end with 0; its saved conversation must stay.
+     const stops = this.intentionalPtyStops.claimExit(ptyId, this.ptysById.get(ptyId)?.incarnationId)
+-    if (isUserQuitExitStatus(exitCode) && stops.length === 0) {
++    if (isUserQuitExitStatus(exitCode)) {
+       for (const paneKey of this.collectAgentStatusPaneKeysForPty(ptyId)) {
+         this.retireAgentHookCompatibilityAuthorityFn?.(paneKey, {
+           userEnded: commandStartedAt ?? 0
