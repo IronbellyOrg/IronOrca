@@ -10,3 +10,17 @@ diff --git a/src/shared/settings/default-global-settings-fork.ts b/src/shared/se
      agentHibernationDefaultedOn: true,
      experimentalAgentDashboardPopout: true
    }
+diff --git a/src/main/runtime/terminal/lifecycle/pty-controller-inventory-refresh.ts b/src/main/runtime/terminal/lifecycle/pty-controller-inventory-refresh.ts
+--- a/src/main/runtime/terminal/lifecycle/pty-controller-inventory-refresh.ts
++++ b/src/main/runtime/terminal/lifecycle/pty-controller-inventory-refresh.ts
+@@ -63,9 +63,7 @@ export abstract class OrcaRuntimeWithRefreshPtyWorktreeRecordsWithControllerInve
+       return null
+     }
+     if (listing.stale) {
+-      // Several terminals ending one after another can each outdate a listing; only a deadline ends that.
+-      const mayRetry = !retryStale || (deadline !== undefined && Date.now() < deadline)
+-      if (targetWorktreeId !== null && mayRetry) {
++      if (targetWorktreeId !== null && !retryStale) {
+         return this.refreshPtyWorktreeRecordsWithControllerInventory(
+           resolvedWorktrees,
+           targetWorktreeId,
