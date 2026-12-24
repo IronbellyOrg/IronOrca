@@ -24,3 +24,15 @@ diff --git a/src/main/runtime/terminal/lifecycle/pty-controller-inventory-refres
          return this.refreshPtyWorktreeRecordsWithControllerInventory(
            resolvedWorktrees,
            targetWorktreeId,
+diff --git a/src/main/agent-hooks/installation/scripts/hook-process-capture.ts b/src/main/agent-hooks/installation/scripts/hook-process-capture.ts
+--- a/src/main/agent-hooks/installation/scripts/hook-process-capture.ts
++++ b/src/main/agent-hooks/installation/scripts/hook-process-capture.ts
+@@ -71,8 +71,6 @@ export function buildHookProcessCapture(
+     '            orca_agent_stat_fields ${orca_agent_stat##*) }',
+     '          fi ;; esac ;; esac ;; esac',
+     '    IFS= read -r orca_agent_boot 2>/dev/null < /proc/sys/kernel/random/boot_id',
+-    // Why: dash reads byte by byte, and a Sysbox container's boot_id ends after the first byte.
+-    '    [ "${#orca_agent_boot}" -eq 36 ] || orca_agent_boot=$(exec cat /proc/sys/kernel/random/boot_id 2>/dev/null)',
+     '    case "$orca_agent_start" in ""|*[!0-9]*) ;; *)',
+     '      [ -z "$orca_agent_boot" ] || orca_agent_process="{\\"pid\\":$orca_agent_pid,\\"platform\\":\\"linux\\",\\"startTime\\":\\"$orca_agent_boot:$orca_agent_start\\"}" ;; esac',
+     // Bash sets OSTYPE on macOS; other shells still ask uname.
