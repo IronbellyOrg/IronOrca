@@ -4,7 +4,9 @@
       "break": {
         "expect_fail": [
           "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration is on with the marker and a 30 minute idle window for a brand-new profile",
-          "src/shared/settings/agent-hibernation-settings.test.ts::normalizeAgentHibernationDefaultOn ships on with the marker already set and the 30 minute idle window"
+          "src/shared/settings/agent-hibernation-settings.test.ts::normalizeAgentHibernationDefaultOn ships on with the marker already set and the 30 minute idle window",
+          "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end one during the check and one during its retry",
+          "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end one during each of three checks"
         ],
         "patch": "agent-sleep.patch"
       },
@@ -17,7 +19,10 @@
         "a654ff4f5a29951e0081299df262b6a3e610e3a3",
         "ab93033888c325cc94ab661902b6245099189c82",
         "dae7325d69a1130209b42f3e1df1097ea7893946",
-        "ef00b1659417a3cf2bb9ec6df5468a0c9b9510df"
+        "ef00b1659417a3cf2bb9ec6df5468a0c9b9510df",
+        "efd70871e64624723cb9c36882cb78518f81aaf5",
+        "f6e51fb6a604a3c34f60ecb3cfefefc2dbeb88c9",
+        "7b09b162770b7da2f5a2aaa503174221a30799ce"
       ],
       "files": [
         "src/main/persistence/applying-settings/default-on-migration-guards.ts",
@@ -38,7 +43,9 @@
         "src/main/persistence/loading-store/profile-loading/normalize-loaded-profile-state.ts",
         "src/shared/settings/global-settings-fork-fields.ts",
         "src/shared/settings/default-global-settings-fork.ts",
-        "src/renderer/src/web/testing/web-preload-api-test-harness.ts"
+        "src/renderer/src/web/testing/web-preload-api-test-harness.ts",
+        "src/main/runtime/terminal/lifecycle/pty-controller-inventory-refresh.ts",
+        "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts"
       ],
       "id": "agent-sleep",
       "known_conflicts": [
@@ -49,7 +56,8 @@
         }
       ],
       "live": [
-        "Agent sleep is on in a new profile with a 30 minute idle window; an opted-out profile stays off; an idle coordinator with an open worker is not put to sleep"
+        "Agent sleep is on in a new profile with a 30 minute idle window; an opted-out profile stays off; an idle coordinator with an open worker is not put to sleep",
+        "Sleep from the workspace menu succeeds with several terminals open, and Claude comes back on wake"
       ],
       "sensitive": false,
       "tests": {
@@ -94,7 +102,12 @@
           "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-coordinator.aidev02.test.ts::agent sleep coordinator end to end with workers (aidev02 agent-sleep) hibernates an idle coordinator that has no worker on the second stable tick",
           "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-coordinator.aidev02.test.ts::agent sleep coordinator end to end with workers (aidev02 agent-sleep) does not hibernate a coordinator while a worker dispatch is open",
           "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-coordinator.aidev02.test.ts::agent sleep coordinator end to end with workers (aidev02 agent-sleep) hibernates a coordinator whose worker settled, its re-check seeing that worker",
-          "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-coordinator.aidev02.test.ts::agent sleep coordinator end to end with workers (aidev02 agent-sleep) does not hibernate a coordinator whose worker opens a dispatch before the re-check"
+          "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-coordinator.aidev02.test.ts::agent sleep coordinator end to end with workers (aidev02 agent-sleep) does not hibernate a coordinator whose worker opens a dispatch before the re-check",
+          "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end all before the check",
+          "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end one during the check",
+          "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end one during the check and one during its retry",
+          "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end one during each of three checks",
+          "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another stops asking at the deadline when every listing is outdated"
         ],
         "survival": [
           "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration asks for a save only because the marker is missing",
@@ -137,7 +150,12 @@
           "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-coordinator.aidev02.test.ts::agent sleep coordinator end to end with workers (aidev02 agent-sleep) does not hibernate a coordinator while a worker dispatch is open",
           "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-coordinator.aidev02.test.ts::agent sleep coordinator end to end with workers (aidev02 agent-sleep) hibernates a coordinator whose worker settled, its re-check seeing that worker",
           "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-coordinator.aidev02.test.ts::agent sleep coordinator end to end with workers (aidev02 agent-sleep) does not hibernate a coordinator whose worker opens a dispatch before the re-check",
-          "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-planner-coordinator.test.ts::coordinator re-check while a worker names the pane hands the re-check the workers that name the pane so its guard sees them"
+          "src/renderer/src/lib/agent-session/hibernation/agent-hibernation-planner-coordinator.test.ts::coordinator re-check while a worker names the pane hands the re-check the workers that name the pane so its guard sees them",
+          "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end all before the check",
+          "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end one during the check",
+          "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end one during the check and one during its retry",
+          "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end one during each of three checks",
+          "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another stops asking at the deadline when every listing is outdated"
         ]
       },
       "title": "Agent sleep"
@@ -3006,6 +3024,14 @@
     {
       "behavior": "agent-sleep",
       "path": "src/renderer/src/web/testing/web-preload-api-test-harness.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/main/runtime/terminal/lifecycle/pty-controller-inventory-refresh.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts"
     }
   ],
   "schema": "aidev02.ownership.v1",
