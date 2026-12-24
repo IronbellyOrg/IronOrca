@@ -6,7 +6,8 @@
           "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration is on with the marker and a 30 minute idle window for a brand-new profile",
           "src/shared/settings/agent-hibernation-settings.test.ts::normalizeAgentHibernationDefaultOn ships on with the marker already set and the 30 minute idle window",
           "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end one during the check and one during its retry",
-          "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end one during each of three checks"
+          "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end one during each of three checks",
+          "src/main/agent-hooks/installation/scripts/hook-process-capture.test.ts::Claude hook process capture on Linux names the live agent when the shell reads only the first letter of the boot id"
         ],
         "patch": "agent-sleep.patch"
       },
@@ -22,7 +23,10 @@
         "ef00b1659417a3cf2bb9ec6df5468a0c9b9510df",
         "efd70871e64624723cb9c36882cb78518f81aaf5",
         "f6e51fb6a604a3c34f60ecb3cfefefc2dbeb88c9",
-        "7b09b162770b7da2f5a2aaa503174221a30799ce"
+        "7b09b162770b7da2f5a2aaa503174221a30799ce",
+        "62ad4d34d734199b3ca9627922909e13ed4fd48a",
+        "082174b701908116a618ac86fc28935e730328d3",
+        "b9b07e6c78d5d1dfd190b3e9dc7df5d0a215f488"
       ],
       "files": [
         "src/main/persistence/applying-settings/default-on-migration-guards.ts",
@@ -45,7 +49,9 @@
         "src/shared/settings/default-global-settings-fork.ts",
         "src/renderer/src/web/testing/web-preload-api-test-harness.ts",
         "src/main/runtime/terminal/lifecycle/pty-controller-inventory-refresh.ts",
-        "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts"
+        "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts",
+        "src/main/agent-hooks/installation/scripts/hook-process-capture.ts",
+        "src/main/agent-hooks/installation/scripts/hook-process-capture.test.ts"
       ],
       "id": "agent-sleep",
       "known_conflicts": [
@@ -107,7 +113,8 @@
           "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end one during the check",
           "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end one during the check and one during its retry",
           "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end one during each of three checks",
-          "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another stops asking at the deadline when every listing is outdated"
+          "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another stops asking at the deadline when every listing is outdated",
+          "src/main/agent-hooks/installation/scripts/hook-process-capture.test.ts::Claude hook process capture on Linux names the live agent when the shell reads only the first letter of the boot id"
         ],
         "survival": [
           "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration asks for a save only because the marker is missing",
@@ -155,7 +162,8 @@
           "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end one during the check",
           "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end one during the check and one during its retry",
           "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end one during each of three checks",
-          "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another stops asking at the deadline when every listing is outdated"
+          "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another stops asking at the deadline when every listing is outdated",
+          "src/main/agent-hooks/installation/scripts/hook-process-capture.test.ts::Claude hook process capture on Linux names the live agent when the shell reads only the first letter of the boot id"
         ]
       },
       "title": "Agent sleep"
@@ -3032,6 +3040,14 @@
     {
       "behavior": "agent-sleep",
       "path": "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/main/agent-hooks/installation/scripts/hook-process-capture.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/main/agent-hooks/installation/scripts/hook-process-capture.test.ts"
     }
   ],
   "schema": "aidev02.ownership.v1",

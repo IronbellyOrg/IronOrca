@@ -184,3 +184,33 @@ describe('Claude hook process capture cache', () => {
     }
   )
 })
+
+describe('Claude hook process capture on Linux', () => {
+  it.skipIf(process.platform !== 'linux')(
+    'names the live agent when the shell reads only the first letter of the boot id',
+    async () => {
+      const home = await mkdtemp(join(tmpdir(), 'orca-boot-id-'))
+      try {
+        const firstLetter = join(home, 'boot_id')
+        await writeFile(firstLetter, 'd')
+        const scriptPath = join(home, 'claude-hook.sh')
+        // A Sysbox container answers dash's one-byte reads like this, and `cat` in full.
+        const capture = buildHookProcessCapture()
+          .join('\n')
+          .replace('< /proc/sys/kernel/random/boot_id', `< ${quotePosixShell(firstLetter)}`)
+        await writeFile(scriptPath, `${capture}\nprintf "%s" "$orca_agent_process"`)
+        const result = await runProcess({
+          program: '/bin/sh',
+          args: ['-c', `${HOOK_PARENT_CAPTURE}/bin/sh ${quotePosixShell(scriptPath)}`],
+          env: { HOME: home, PATH: '/usr/bin:/bin', ORCA_PANE_KEY: 'presence-test-pane' },
+          timeoutMs: 5000
+        })
+        expect(await probeAgentProcessPresence(readAgentProcessIdentity(result.stdout))).toBe(
+          'live'
+        )
+      } finally {
+        await rm(home, { recursive: true, force: true })
+      }
+    }
+  )
+})
