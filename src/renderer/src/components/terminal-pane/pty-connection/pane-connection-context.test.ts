@@ -46,7 +46,7 @@ describe('pane connection context for the floating terminal', () => {
     setWebFloatingRuntimeOwnerResolver(() => 'env-web')
     const session = floatingSession()
 
-    initializePaneConnectionContext(session)
+    initializePaneConnectionContext(session, useAppStore.getState())
 
     expect(session.terminalWorktreeRoute).toEqual({ runtimeEnvironmentId: 'env-web' })
     expect(session.explicitRuntimeEnvironmentId).toBe('env-web')
@@ -59,7 +59,7 @@ describe('pane connection context for the floating terminal', () => {
     setWebFloatingRuntimeOwnerResolver(() => null)
     const session = floatingSession()
 
-    initializePaneConnectionContext(session)
+    initializePaneConnectionContext(session, useAppStore.getState())
 
     expect(session.terminalWorktreeRoute).toEqual({ runtimeEnvironmentId: null })
     expect(session.explicitRuntimeEnvironmentId).toBeNull()

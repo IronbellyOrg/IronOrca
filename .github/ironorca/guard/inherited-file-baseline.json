@@ -1,9 +1,9 @@
 {
   "schema": "ironorca-inherited-file-baseline/1",
   "basis": {
-    "commit": "9e391d93703592dabfb638e4a057bd48c2c52d3e",
-    "fileCount": 112,
-    "workflowCount": 59
+    "commit": "5a2408883302b8630fb6552c7cfda6ee25221fda",
+    "fileCount": 118,
+    "workflowCount": 61
   },
   "entries": [
     {
@@ -14,7 +14,7 @@
     {
       "path": ".github/CONTRIBUTING.md",
       "mode": "100644",
-      "blob": "e17aa4be914149f83784186f59fe5f92d3dcc70e"
+      "blob": "7e7d6636499bb4e390347ca76066f638cef721fe"
     },
     {
       "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
@@ -44,7 +44,7 @@
     {
       "path": ".github/actions/build-bun-aot-runtime-asset/action.yml",
       "mode": "100644",
-      "blob": "2a39a1a2f56c9e7b1aea404a4640a574741e9663"
+      "blob": "c979b6c9e95c610a8781f04a0fb9bdfa34afc5be"
     },
     {
       "path": ".github/actions/build-mobile-web-bundle/action.yml",
@@ -107,6 +107,11 @@
       "blob": "7d8c1f94b5dde51587ff6c65e2b060514c6fb2a7"
     },
     {
+      "path": ".github/actions/desktop-rust-cache/action.yml",
+      "mode": "100644",
+      "blob": "cbc2e0b1ac78f7401c8aa3a3dd22ae5e59e3c9aa"
+    },
+    {
       "path": ".github/actions/download-pinned-orca-release/action.yml",
       "mode": "100644",
       "blob": "b6dbe86aa6c95f8a31971e420e51f524812fdc5d"
@@ -119,7 +124,12 @@
     {
       "path": ".github/actions/install-node-dependencies/action.yml",
       "mode": "100644",
-      "blob": "bcc66e22dfa8eabbf4310862da1bd892f471a56b"
+      "blob": "a80af43fd749b9936f50f4f91e0a2f90d84554f4"
+    },
+    {
+      "path": ".github/actions/install-node-dependencies/complete-checkout.sh",
+      "mode": "100644",
+      "blob": "ff066083daef8868198c3d450592466d9d327547"
     },
     {
       "path": ".github/actions/install-signpath-module/action.yml",
@@ -130,6 +140,11 @@
       "path": ".github/actions/prepare-dependency-audit/action.yml",
       "mode": "100644",
       "blob": "b65813e037310665412cf3f2a62bf335cf7b9597"
+    },
+    {
+      "path": ".github/actions/prepare-dev-windows-rust/action.yml",
+      "mode": "100644",
+      "blob": "43aedf7b101c91fce22c8cb250ca61a44fa3359a"
     },
     {
       "path": ".github/actions/prepare-headless-compiler/action.yml",
@@ -149,7 +164,7 @@
     {
       "path": ".github/actions/prepare-native-runtime/action.yml",
       "mode": "100644",
-      "blob": "6cc800b27da002c27c3c25f1047f50cffeef53d0"
+      "blob": "55e6aeaf85c2b8ef2967e10bdd6c1fb61a1bf040"
     },
     {
       "path": ".github/actions/prepare-orcad-prebuilds/action.yml",
@@ -157,29 +172,29 @@
       "blob": "1c888f93fe6a5136357e1c6192c3a062bf9aae24"
     },
     {
+      "path": ".github/actions/prepare-unit-transforms/action.yml",
+      "mode": "100644",
+      "blob": "e006f49de9987b00cbdb4e05e4c8afc5102b82e5"
+    },
+    {
       "path": ".github/actions/prepare-wayland-clipboard/action.yml",
       "mode": "100644",
-      "blob": "3195e416dbbea8003b7bb6917c18798f1dbc77a4"
+      "blob": "59657db1f107d61223bf7ba7a610858d75a234ca"
     },
     {
       "path": ".github/actions/prepare-wayland-clipboard/build-or-validate.sh",
       "mode": "100755",
-      "blob": "ffd59908509311dcb5419805782c22eadc7feacf"
-    },
-    {
-      "path": ".github/actions/prepare-windows-agent-hook/action.yml",
-      "mode": "100644",
-      "blob": "0fe6ba0fa72369f5811bb66c55a9118ece1e1ae9"
+      "blob": "abe86c156cefcefc453bb46f0e3ba46e3f2c3a8a"
     },
     {
       "path": ".github/actions/prepare-windows-cli-launcher/action.yml",
       "mode": "100644",
-      "blob": "907fc02927a9cdc172dd2ee6e90d0388d8fa17df"
+      "blob": "bb8b91397fd94b2a7ae5b7336855dca3577ca3b4"
     },
     {
       "path": ".github/actions/prepare-windows-package-rust/action.yml",
       "mode": "100644",
-      "blob": "f9b2f061500250a9d82250bb15efa65d281069da"
+      "blob": "1268c09bf724e5c0e8077126357970349a693e45"
     },
     {
       "path": ".github/actions/prepare-xterm-dependencies/action.yml",
@@ -219,12 +234,12 @@
     {
       "path": ".github/pull_request_template.md",
       "mode": "100644",
-      "blob": "4242e740bf195edb133bb0f6375c099af61f5dac"
+      "blob": "4cb0583d987a8ab36bd2552713e8d6d96b0d5a3d"
     },
     {
-      "path": ".github/scripts/check-pr-performance-section.mjs",
+      "path": ".github/scripts/check-pr-sections.mjs",
       "mode": "100644",
-      "blob": "79cdf0631d74a617669fa3c9169a87686075fe9a"
+      "blob": "232778b1282f3b67950efc83a2cef0844d402b96"
     },
     {
       "path": ".github/scripts/check-pull-request-job-timeouts.mjs",
@@ -247,6 +262,11 @@
       "blob": "d431a0398091cb03b0977aff60ba13c172db5be8"
     },
     {
+      "path": ".github/scripts/install-desktop-dependencies.sh",
+      "mode": "100644",
+      "blob": "92a9a405f48b95b5ce97ccdd44ef87c1ae14ee47"
+    },
+    {
       "path": ".github/scripts/install-ubuntu-apt-packages.sh",
       "mode": "100644",
       "blob": "b5790f3f90dcfee84a83b59626445c51ff679f4e"
@@ -264,7 +284,7 @@
     {
       "path": ".github/scripts/render-readme-downloads-badge.mjs",
       "mode": "100644",
-      "blob": "d66b69a095b789b399a25902caa2fe91433d6f2d"
+      "blob": "d124a3c142ec103612a5231b650dce7d3662710a"
     },
     {
       "path": ".github/scripts/use-ubuntu-apt-mirror.sh",
@@ -274,7 +294,7 @@
     {
       "path": ".github/workflows/adhoc-mac-build.yml",
       "mode": "100644",
-      "blob": "832bd13bbd2110b264fad3bfdfef712d8c5cd970",
+      "blob": "003d844e748e1bd8e8e640fe6775c72b1b96f0b4",
       "workflow": {
         "onForm": "map",
         "triggers": ["workflow_dispatch"],
@@ -341,7 +361,7 @@
             "permissions": {
               "contents": "read"
             },
-            "if": "!cancelled() && github.repository == 'stablyai/orca' && needs.orcad-template-support.result == 'success' && needs.release-javascript.result == 'success'",
+            "if": "!cancelled() && github.repository == 'stablyai/orca' && needs.orcad-template-support.result == 'success' && (needs.orcad-template.result == 'success' || needs.orcad-template-support.outputs.ships != 'true') && needs.release-javascript.result == 'success'",
             "continueOnError": null,
             "usesSecrets": true
           },
@@ -349,12 +369,12 @@
             "id": "build-adhoc-mac-arch",
             "name": "build-adhoc-mac-arch",
             "runsOn": "${{ matrix.arch == 'x64' && 'macos-15-intel' || 'macos-15' }}",
-            "timeoutMinutes": 150,
+            "timeoutMinutes": 180,
             "permissions": {
               "contents": "read",
               "actions": "read"
             },
-            "if": "!cancelled() && github.repository == 'stablyai/orca' && needs.orcad-template-support.result == 'success' && (needs.orcad-template.result == 'success' || needs.orcad-template-support.outputs.ships != 'true') && needs.release-javascript.result == 'success' && needs.prepare-adhoc-mac-release.result == 'success'",
+            "if": "!cancelled() && github.repository == 'stablyai/orca' && needs.orcad-template-support.result == 'success' && needs.release-javascript.result == 'success'",
             "continueOnError": null,
             "usesSecrets": true
           },
@@ -393,7 +413,7 @@
               "contents": "read",
               "actions": "read"
             },
-            "if": "!cancelled() && needs.orcad-template-support.result == 'success' && needs.build-adhoc-win.result == 'success'",
+            "if": "!cancelled() && needs.orcad-template-support.result == 'success' && needs.build-adhoc-win.result == 'success' && needs.build-adhoc-mac-arch.result == 'success'",
             "continueOnError": null,
             "usesSecrets": true
           },
@@ -419,7 +439,7 @@
               "contents": "read",
               "actions": "read"
             },
-            "if": "!cancelled() && needs.orcad-template-support.result == 'success' && needs.build-adhoc-linux.result == 'success'",
+            "if": "!cancelled() && needs.orcad-template-support.result == 'success' && needs.build-adhoc-linux.result == 'success' && needs.build-adhoc-mac-arch.result == 'success'",
             "continueOnError": null,
             "usesSecrets": true
           }
@@ -641,7 +661,7 @@
     {
       "path": ".github/workflows/ci-cache-warmup-platform-jobs.yml",
       "mode": "100644",
-      "blob": "991da284c36529f5869811b3a3c37349157f6525",
+      "blob": "f38eb019b2a845431e7fe1d8a788c742ddcbc611",
       "workflow": {
         "onForm": "map",
         "triggers": ["workflow_call"],
@@ -727,7 +747,7 @@
     {
       "path": ".github/workflows/ci-cache-warmup-platforms.yml",
       "mode": "100644",
-      "blob": "6c5cb07a9f157ea04ded8d8074bff75ceffd36ac",
+      "blob": "24007225d9591c6a5f009f43b955def65cd370f1",
       "workflow": {
         "onForm": "map",
         "triggers": ["push", "pull_request"],
@@ -760,9 +780,44 @@
       }
     },
     {
+      "path": ".github/workflows/ci-cache-warmup-unit-transforms.yml",
+      "mode": "100644",
+      "blob": "0796927c50183d3e066b9974a3fbe393e9623290",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["push", "pull_request"],
+        "hasPathsKey": true,
+        "pullRequestTypes": [
+          "opened",
+          "synchronize",
+          "reopened",
+          "ready_for_review",
+          "converted_to_draft"
+        ],
+        "pushBranches": ["main"],
+        "concurrency": {
+          "group": "ci-unit-transforms-${{ github.ref }}",
+          "cancelInProgress": true
+        },
+        "jobs": [
+          {
+            "id": "warm",
+            "name": "Warm unit transforms",
+            "runsOn": "ubuntu-24.04-arm",
+            "timeoutMinutes": 10,
+            "permissions": null,
+            "if": "github.event_name != 'pull_request' || github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
       "path": ".github/workflows/ci-cache-warmup.yml",
       "mode": "100644",
-      "blob": "c01b73f757a96b634a04f2465ed3e53b2b643f32",
+      "blob": "aae5d4d0cdf17e35f691c41b0cc06ea67e9d5da2",
       "workflow": {
         "onForm": "map",
         "triggers": ["schedule", "workflow_dispatch", "push", "pull_request"],
@@ -834,6 +889,32 @@
       }
     },
     {
+      "path": ".github/workflows/ci-typecheck-cache.yml",
+      "mode": "100644",
+      "blob": "9d617b1e8bbd88fd8d4c6e9637dfb79ce8c61da6",
+      "workflow": {
+        "onForm": "map",
+        "triggers": ["schedule", "workflow_dispatch", "push"],
+        "hasPathsKey": true,
+        "pullRequestTypes": null,
+        "pushBranches": ["main"],
+        "concurrency": null,
+        "jobs": [
+          {
+            "id": "warm",
+            "name": "warm",
+            "runsOn": "ubuntu-24.04-arm",
+            "timeoutMinutes": 10,
+            "permissions": null,
+            "if": "github.ref == 'refs/heads/main'",
+            "continueOnError": null,
+            "usesSecrets": false
+          }
+        ],
+        "usesSecrets": false
+      }
+    },
+    {
       "path": ".github/workflows/ci-xterm-cache.yml",
       "mode": "100644",
       "blob": "6a5bf4b69c1b7548730c4d9336826cba4a90316c",
@@ -865,7 +946,7 @@
     {
       "path": ".github/workflows/cloud-verify.yml",
       "mode": "100644",
-      "blob": "ae6a610062598d54921f771176203be2c950d49c",
+      "blob": "a4076560278c265a7cdc1078489ba0eb06db2474",
       "workflow": {
         "onForm": "map",
         "triggers": ["pull_request", "push"],
@@ -930,7 +1011,7 @@
     {
       "path": ".github/workflows/computer-e2e.yml",
       "mode": "100644",
-      "blob": "5de8ddad288ec163fbde0f566cd8fddaec5c67cf",
+      "blob": "64a76046ee3da640dbc803d2753842f924baf703",
       "workflow": {
         "onForm": "map",
         "triggers": ["pull_request", "workflow_dispatch", "schedule"],
@@ -987,7 +1068,7 @@
     {
       "path": ".github/workflows/computer-macos-native.yml",
       "mode": "100644",
-      "blob": "3db2b531ed0dee032e5cb5810827be48f9c43a65",
+      "blob": "7801b256e316f44d5d78ea9a88e3f25361b3ce9c",
       "workflow": {
         "onForm": "map",
         "triggers": ["pull_request", "workflow_dispatch", "schedule"],
@@ -1024,7 +1105,7 @@
     {
       "path": ".github/workflows/computer-task-benchmark.yml",
       "mode": "100644",
-      "blob": "99c7d35fb8bd256a31a3c6ad0d85ef1f0e3e51ad",
+      "blob": "bf425ca5a9ea8f6e1b837cd77780b5728dd756e3",
       "workflow": {
         "onForm": "map",
         "triggers": ["pull_request", "workflow_dispatch"],
@@ -1069,7 +1150,7 @@
     {
       "path": ".github/workflows/dependency-security.yml",
       "mode": "100644",
-      "blob": "8ffc73e9cdb53a04f7505ba56b8a1cfe4b5eb5c3",
+      "blob": "b53cbbc23a5ff1099a48b3112d6f55a0fd5ea58d",
       "workflow": {
         "onForm": "map",
         "triggers": ["pull_request", "workflow_call", "workflow_dispatch"],
@@ -1114,7 +1195,7 @@
     {
       "path": ".github/workflows/dev-channel-linux-build.yml",
       "mode": "100644",
-      "blob": "655e3dad8aa388fe09663eedea993c8c17a4ab96",
+      "blob": "8a9defa3f9254789be8beaa14c7718d61b630c17",
       "workflow": {
         "onForm": "map",
         "triggers": ["workflow_call", "workflow_dispatch"],
@@ -1146,7 +1227,7 @@
     {
       "path": ".github/workflows/dev-channel-linux-publish.yml",
       "mode": "100644",
-      "blob": "c490685be07f014607e9ec0d4444613cea1b97fb",
+      "blob": "a5dd6416792a6fdc2b29a9f50d7b5290c123e385",
       "workflow": {
         "onForm": "map",
         "triggers": ["workflow_call"],
@@ -1175,7 +1256,7 @@
     {
       "path": ".github/workflows/dev-channel-win-build.yml",
       "mode": "100644",
-      "blob": "39531af1499dae008d98e75a326b5303322e760c",
+      "blob": "ec13f15d17d7c17dcb646c09e43e6ebd41119b3b",
       "workflow": {
         "onForm": "map",
         "triggers": ["workflow_call", "workflow_dispatch"],
@@ -1291,7 +1372,7 @@
     {
       "path": ".github/workflows/e2e.yml",
       "mode": "100644",
-      "blob": "10278acd24a1c183927cc501fbd4aedeac136916",
+      "blob": "d42f3a641d6f4dd459732a896776ba9d594531ef",
       "workflow": {
         "onForm": "map",
         "triggers": ["workflow_call", "workflow_dispatch", "schedule"],
@@ -1378,7 +1459,7 @@
     {
       "path": ".github/workflows/hourly-mac-build.yml",
       "mode": "100644",
-      "blob": "6116a23175abebf730277a26cb6da7d974c4ffb6",
+      "blob": "591ca55f860543e28fb4e880c4ab322f85ad72e2",
       "workflow": {
         "onForm": "map",
         "triggers": ["schedule", "workflow_dispatch"],
@@ -1507,7 +1588,20 @@
               "contents": "read",
               "actions": "read"
             },
-            "if": "!cancelled() && needs.build-hourly-linux.result == 'success' && needs.build-hourly-mac.outputs.published == 'true'",
+            "if": "!cancelled() && github.run_attempt == 1 && needs.build-hourly-linux.result == 'success' && needs.build-hourly-mac-arch.result == 'success'",
+            "continueOnError": null,
+            "usesSecrets": true
+          },
+          {
+            "id": "retry-hourly-linux",
+            "name": "retry-hourly-linux",
+            "runsOn": null,
+            "timeoutMinutes": null,
+            "permissions": {
+              "contents": "read",
+              "actions": "read"
+            },
+            "if": "!cancelled() && github.run_attempt > 1 && needs.publish-hourly-linux.result != 'success' && needs.build-hourly-linux.result == 'success' && needs.build-hourly-mac.outputs.published == 'true'",
             "continueOnError": null,
             "usesSecrets": true
           }
@@ -1544,7 +1638,7 @@
     {
       "path": ".github/workflows/journal-file-lock.yml",
       "mode": "100644",
-      "blob": "a9bb5cfd50a4970190098576fda8bc466391f669",
+      "blob": "73b5798358c3567aca262a4fa1f99b607cd09a7d",
       "workflow": {
         "onForm": "map",
         "triggers": ["pull_request", "workflow_dispatch"],
@@ -1666,7 +1760,7 @@
     {
       "path": ".github/workflows/mobile-android-release.yml",
       "mode": "100644",
-      "blob": "2686521df20d6e229875fe402b72ed9630ebe4d0",
+      "blob": "eda7925c9866151249871a6e2b828e385db552ca",
       "workflow": {
         "onForm": "map",
         "triggers": ["push", "workflow_dispatch"],
@@ -1731,7 +1825,7 @@
     {
       "path": ".github/workflows/mobile-ios-release.yml",
       "mode": "100644",
-      "blob": "33736c3d4dfa0d4e5e1ae7a106f5e4bf99dec4ee",
+      "blob": "176ac1ab1cbec88e2c99dac6905a6f35461607d8",
       "workflow": {
         "onForm": "map",
         "triggers": ["push", "workflow_dispatch"],
@@ -1754,6 +1848,18 @@
             "usesSecrets": true
           },
           {
+            "id": "ios-symbols-release",
+            "name": "Publish source maps and symbols",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": 10,
+            "permissions": {
+              "contents": "write"
+            },
+            "if": null,
+            "continueOnError": true,
+            "usesSecrets": false
+          },
+          {
             "id": "ios-distribute",
             "name": "Distribute to external TestFlight testers",
             "runsOn": "ubuntu-latest",
@@ -1770,7 +1876,7 @@
     {
       "path": ".github/workflows/mobile-native-fingerprint.yml",
       "mode": "100644",
-      "blob": "61599e364785b14ab6388a2f6ebf0882f97e7038",
+      "blob": "8ccd4f4df3ff3c5dfe8d49cb8978b6995c5adef5",
       "workflow": {
         "onForm": "map",
         "triggers": ["pull_request"],
@@ -1805,7 +1911,7 @@
     {
       "path": ".github/workflows/mobile.yml",
       "mode": "100644",
-      "blob": "36c7db29403add899cb7016c503a95bda219c8fb",
+      "blob": "6ecafa3dbdc5e3666661b35ab4bfb43dd03e91b5",
       "workflow": {
         "onForm": "map",
         "triggers": ["pull_request", "push"],
@@ -1826,6 +1932,16 @@
           {
             "id": "verify",
             "name": "Mobile verify",
+            "runsOn": "ubuntu-24.04-arm",
+            "timeoutMinutes": 180,
+            "permissions": null,
+            "if": "github.event_name == 'pull_request' && github.event.pull_request.draft != true",
+            "continueOnError": null,
+            "usesSecrets": false
+          },
+          {
+            "id": "test-types",
+            "name": "Mobile test typecheck",
             "runsOn": "ubuntu-24.04-arm",
             "timeoutMinutes": 180,
             "permissions": null,
@@ -1899,7 +2015,7 @@
     {
       "path": ".github/workflows/node-server-tests.yml",
       "mode": "100644",
-      "blob": "7026f357b9954fb753793254445cc2a854a3e368",
+      "blob": "edf5bd5bf4612770c3cbd6276ba2843192dfee02",
       "workflow": {
         "onForm": "map",
         "triggers": ["pull_request", "workflow_dispatch", "workflow_call", "schedule"],
@@ -1950,9 +2066,10 @@
             "runsOn": "${{ matrix.os }}",
             "timeoutMinutes": 35,
             "permissions": {
-              "contents": "read"
+              "contents": "read",
+              "actions": "read"
             },
-            "if": "${{ !cancelled() && needs.changes.outputs.should_run != 'false' && needs.changes.outputs.qualification != 'false' && needs.mobile_web_bundle.result == 'success' && (github.event_name != 'pull_request' || github.event.pull_request.draft != true) }}",
+            "if": "${{ !cancelled() && needs.changes.outputs.should_run != 'false' && needs.changes.outputs.qualification != 'false' && (github.event_name != 'pull_request' || github.event.pull_request.draft != true) }}",
             "continueOnError": null,
             "usesSecrets": false
           },
@@ -1998,7 +2115,7 @@
     {
       "path": ".github/workflows/orca-server-artifact.yml",
       "mode": "100644",
-      "blob": "abb2f385a373012ab5204f397dfeff98370fc684",
+      "blob": "9e73b256465c68c2a1a384ec8a4311ef80d57122",
       "workflow": {
         "onForm": "map",
         "triggers": ["pull_request", "schedule", "workflow_dispatch", "workflow_call"],
@@ -2030,7 +2147,7 @@
     {
       "path": ".github/workflows/performance-contracts.yml",
       "mode": "100644",
-      "blob": "2aae8da91f70b9470485cc5c7b704d4029ba0730",
+      "blob": "394aa87c5a2379074b42bc2b891cbb82ff266a3e",
       "workflow": {
         "onForm": "map",
         "triggers": ["schedule", "workflow_dispatch", "pull_request"],
@@ -2065,7 +2182,7 @@
     {
       "path": ".github/workflows/pi-owner-runtime.yml",
       "mode": "100644",
-      "blob": "da85f5b6637f0c0aa5a83db605a4e4731f08e8f5",
+      "blob": "6db4816e2aa735f7bd584abeb5298d56548c42a9",
       "workflow": {
         "onForm": "map",
         "triggers": ["pull_request", "workflow_dispatch"],
@@ -2100,7 +2217,7 @@
     {
       "path": ".github/workflows/pi-provider-runtime.yml",
       "mode": "100644",
-      "blob": "a3dbbcdcbbf7ba8b26594a7c6cf372b5800ca588",
+      "blob": "6c8a439d2d82c626e77833e8949c9bb7429bcd64",
       "workflow": {
         "onForm": "map",
         "triggers": ["pull_request"],
@@ -2135,7 +2252,7 @@
     {
       "path": ".github/workflows/pr-description.yml",
       "mode": "100644",
-      "blob": "88a4f72a766a17d5f6e41e570cc7bd4bc72361bd",
+      "blob": "0b59ec3f50c6a9ac59f5ea417fcc935c7cb0ba91",
       "workflow": {
         "onForm": "map",
         "triggers": ["pull_request"],
@@ -2149,7 +2266,7 @@
         "jobs": [
           {
             "id": "performance",
-            "name": "Performance section",
+            "name": "Required sections",
             "runsOn": "ubuntu-slim",
             "timeoutMinutes": 2,
             "permissions": null,
@@ -2164,7 +2281,7 @@
     {
       "path": ".github/workflows/pr.yml",
       "mode": "100644",
-      "blob": "642828df38b2c849c888b7be5636f39316ae50e1",
+      "blob": "db14f53c59e13bc01457feabe510d62b1dbe504f",
       "workflow": {
         "onForm": "map",
         "triggers": ["pull_request"],
@@ -2185,7 +2302,7 @@
           {
             "id": "code_paths",
             "name": "detect changes and check repository guards",
-            "runsOn": "ubuntu-slim",
+            "runsOn": "ubuntu-24.04-arm",
             "timeoutMinutes": 5,
             "permissions": {
               "contents": "read",
@@ -2373,7 +2490,7 @@
             "permissions": {
               "contents": "read"
             },
-            "if": "!cancelled() && needs.code_paths.result == 'success' && needs.code_paths.outputs.e2e_should_run == 'true' && (\n  needs.preflight.result == 'success' ||\n  (\n    needs.preflight.result == 'skipped' &&\n    needs.code_paths.outputs.static_analysis == 'false' &&\n    needs.code_paths.outputs.typecheck == 'false'\n  )\n)",
+            "if": "needs.code_paths.outputs.e2e_should_run == 'true'",
             "continueOnError": null,
             "usesSecrets": false
           },
@@ -2463,7 +2580,7 @@
     {
       "path": ".github/workflows/qualified-orcad-template.yml",
       "mode": "100644",
-      "blob": "770734afac2e139b77801e06ec13c82db0176d08",
+      "blob": "2fc5650fdcd169fd0df7feca2840f4e87a443965",
       "workflow": {
         "onForm": "map",
         "triggers": ["workflow_call"],
@@ -2541,7 +2658,7 @@
     {
       "path": ".github/workflows/release-cut.yml",
       "mode": "100644",
-      "blob": "98feb792975e0972d80c87def0a0fb36cfb396a4",
+      "blob": "41f1ada599fdc968b1a926166da1fb47cbe8e57e",
       "workflow": {
         "onForm": "map",
         "triggers": ["workflow_dispatch"],
@@ -2718,6 +2835,19 @@
             "usesSecrets": true
           },
           {
+            "id": "prepare-mac",
+            "name": "prepare-mac",
+            "runsOn": "ubuntu-latest",
+            "timeoutMinutes": null,
+            "permissions": {
+              "actions": "write",
+              "contents": "read"
+            },
+            "if": "!cancelled() && github.run_attempt == 1 && needs.cut.result == 'success' && needs.cut.outputs.should_release == 'true' && needs.create-release.result == 'success'",
+            "continueOnError": null,
+            "usesSecrets": true
+          },
+          {
             "id": "build-mac",
             "name": "build-mac",
             "runsOn": "ubuntu-latest",
@@ -2726,7 +2856,7 @@
               "actions": "write",
               "contents": "read"
             },
-            "if": "!cancelled() && needs.cut.result == 'success' && needs.cut.outputs.should_release == 'true' && needs.create-release.result == 'success' && needs.release-javascript.result == 'success'",
+            "if": "!cancelled() && needs.cut.result == 'success' && needs.cut.outputs.should_release == 'true' && needs.create-release.result == 'success' && needs.release-javascript.result == 'success' && (github.run_attempt != 1 || needs.prepare-mac.result == 'success')",
             "continueOnError": null,
             "usesSecrets": true
           },
@@ -2734,7 +2864,7 @@
             "id": "verify-mac-build",
             "name": "verify-mac-build",
             "runsOn": "ubuntu-latest",
-            "timeoutMinutes": 120,
+            "timeoutMinutes": 145,
             "permissions": {
               "actions": "read",
               "contents": "read"
@@ -2840,7 +2970,7 @@
     {
       "path": ".github/workflows/release-javascript.yml",
       "mode": "100644",
-      "blob": "d21729324f3b98a81ef012c6473a50f0dd106c86",
+      "blob": "f9ff6c3136e185315f531dbcb678657d6abf80c9",
       "workflow": {
         "onForm": "map",
         "triggers": ["workflow_call"],
@@ -2866,7 +2996,7 @@
     {
       "path": ".github/workflows/release-mac-build.yml",
       "mode": "100644",
-      "blob": "2c9ff1af348b78bf806b93dc20ec408757c3039e",
+      "blob": "8328c7c145316055f571bdd1c41270fee5d5abcf",
       "workflow": {
         "onForm": "map",
         "triggers": ["workflow_dispatch"],
@@ -2895,7 +3025,7 @@
             "id": "build-mac-arch",
             "name": "build-mac-arch",
             "runsOn": "${{ matrix.arch == 'x64' && 'macos-15-intel' || 'macos-15' }}",
-            "timeoutMinutes": 95,
+            "timeoutMinutes": "${{ inputs.prepare_attempt != '' && 120 || 95 }}",
             "permissions": {
               "actions": "read",
               "contents": "write"
@@ -2984,7 +3114,7 @@
     {
       "path": ".github/workflows/release-windows-azure-twin.yml",
       "mode": "100644",
-      "blob": "257298a06f60f73d0b479a34e1715dc9c9539092",
+      "blob": "644ecf3b62593ece791194c33d6d1c8ac6381aab",
       "workflow": {
         "onForm": "map",
         "triggers": ["workflow_dispatch"],
@@ -3042,7 +3172,7 @@
               "contents": "read",
               "actions": "read"
             },
-            "if": "!cancelled() && needs.preflight.result == 'success' && needs.preflight.outputs.already_published != 'true' && needs.release-javascript.result == 'success' && (needs.orcad-template.result == 'success' ||\n  (needs.orcad-template.result == 'skipped' && needs.preflight.outputs.ships_orcad_template == 'false'))",
+            "if": "!cancelled() && needs.preflight.result == 'success' && needs.preflight.outputs.already_published != 'true'",
             "continueOnError": null,
             "usesSecrets": true
           },
@@ -3055,7 +3185,7 @@
               "contents": "read",
               "actions": "read"
             },
-            "if": "!cancelled() && needs.preflight.result == 'success' && needs.preflight.outputs.already_published != 'true' && needs.build-unsigned.result == 'success'",
+            "if": "!cancelled() && needs.preflight.result == 'success' && needs.preflight.outputs.already_published != 'true' && needs.release-javascript.result == 'success' && (needs.orcad-template.result == 'success' ||\n  (needs.orcad-template.result == 'skipped' && needs.preflight.outputs.ships_orcad_template == 'false')) &&\nneeds.build-unsigned.result == 'success'",
             "continueOnError": null,
             "usesSecrets": false
           },
@@ -3103,7 +3233,7 @@
     {
       "path": ".github/workflows/rust-native.yml",
       "mode": "100644",
-      "blob": "87882950b1dde2d67cd34c265a7b7cb29d0df7f1",
+      "blob": "3baba5b52dd2efc40d4c5229ccf109a7f3c1aeb5",
       "workflow": {
         "onForm": "map",
         "triggers": ["push", "pull_request", "workflow_dispatch"],
@@ -3138,7 +3268,7 @@
     {
       "path": ".github/workflows/unit-plan.yml",
       "mode": "100644",
-      "blob": "6ac464f3b4cb0860cc7c96697f09a68842122fa2",
+      "blob": "8c692ea65ac6c032ac1e2b13a857e6d9cfd0f3cc",
       "workflow": {
         "onForm": "map",
         "triggers": ["workflow_call"],
@@ -3164,7 +3294,7 @@
     {
       "path": ".github/workflows/unit-selection-evidence.yml",
       "mode": "100644",
-      "blob": "38f9042e0c2915bcfa711d225e94121e0eaf9344",
+      "blob": "d8004fb8ac92712b471d4e78bcb29ba80ea0d945",
       "workflow": {
         "onForm": "map",
         "triggers": ["workflow_call"],
@@ -3190,7 +3320,7 @@
     {
       "path": ".github/workflows/unit-tests.yml",
       "mode": "100644",
-      "blob": "4011c81519516cb23c90aca91f7e768cc0fa6366",
+      "blob": "07c8f5319be45e877c9e79e2ad550f9e56517fde",
       "workflow": {
         "onForm": "map",
         "triggers": ["workflow_call"],
@@ -3216,7 +3346,7 @@
     {
       "path": ".github/workflows/win-orcad-serve-switch-e2e.yml",
       "mode": "100644",
-      "blob": "47ff01ca9d8d2d1bfa82e60d098adb14def578b5",
+      "blob": "243d148cc4fb238d6fc9137bd0bb09d65e6cfc06",
       "workflow": {
         "onForm": "map",
         "triggers": ["pull_request", "workflow_dispatch"],
@@ -3345,7 +3475,7 @@
     {
       "path": ".github/workflows/windows-typecheck-parity.yml",
       "mode": "100644",
-      "blob": "dfce31c0ea080189fc0914b7c89310cca696f7eb",
+      "blob": "547c38c26830268646387c6b38fc361c5f7a403b",
       "workflow": {
         "onForm": "map",
         "triggers": ["pull_request", "workflow_dispatch"],
@@ -3365,7 +3495,7 @@
         "jobs": [
           {
             "id": "parity",
-            "name": "Windows compiler diagnostics and file selection",
+            "name": "Windows compiler diagnostics and file selection (${{ matrix.group }})",
             "runsOn": "windows-2025",
             "timeoutMinutes": 40,
             "permissions": null,
@@ -3380,7 +3510,7 @@
     {
       "path": ".github/workflows/windows-wsl-e2e.yml",
       "mode": "100644",
-      "blob": "50faf02caa2ad837faeccba612bc1ebc58e670d2",
+      "blob": "aee625b17fce518fb595e8af7a48373d5786e981",
       "workflow": {
         "onForm": "map",
         "triggers": ["workflow_dispatch", "workflow_call"],
