@@ -24,8 +24,15 @@ function mountTerminal(): void {
   } as unknown as RegisteredTerminalTab)
 }
 
+const frame = (): Promise<number> => new Promise((resolve) => requestAnimationFrame(resolve))
+
+// The observer runs before the next frame and asks for the one after it.
 const frames = (): Promise<void> =>
-  act(() => new Promise<void>((resolve) => setTimeout(resolve, 80)))
+  act(async () => {
+    await frame()
+    await frame()
+    await frame()
+  })
 
 async function openTip(): Promise<void> {
   render(<FeatureTipsModal />)
