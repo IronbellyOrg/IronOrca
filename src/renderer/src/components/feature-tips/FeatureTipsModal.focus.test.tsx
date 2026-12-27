@@ -17,11 +17,10 @@ function mountTerminal(): void {
   const container = document.body.appendChild(document.createElement('div'))
   input = container.appendChild(document.createElement('textarea'))
   const pane = { container, terminal: { focus: () => input.focus(), textarea: input } }
-  unregister = registerRuntimeTerminalTab({
-    tabId: 'tab-1',
-    worktreeId,
-    getManager: () => ({ getActivePane: () => pane, getPanes: () => [pane] })
-  } as unknown as RegisteredTerminalTab)
+  const getManager = () => ({ getActivePane: () => pane, getPanes: () => [pane] })
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: focusing a tab reads only these fields.
+  const tab = { tabId: 'tab-1', worktreeId, getManager } as unknown as RegisteredTerminalTab
+  unregister = registerRuntimeTerminalTab(tab)
 }
 
 const frame = (): Promise<number> => new Promise((resolve) => requestAnimationFrame(resolve))
