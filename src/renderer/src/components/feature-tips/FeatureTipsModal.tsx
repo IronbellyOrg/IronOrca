@@ -30,11 +30,13 @@ import {
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { useTranslate } from '@/i18n/use-translate'
+import { queueWorkspaceActivationTerminalFocus } from '@/lib/workspace/activation/workspace-activation-terminal-focus'
 import { formatCliUserFacingDetail } from '@/lib/cli/cli-user-facing-detail'
 import { SessionSearchTipDialog } from './SessionSearchTipDialog'
 import { useSessionSearchTipSetup } from './use-session-search-tip-setup'
 import { VoiceDictationTipDialog } from './VoiceDictationTipDialog'
 import { appStoreActions } from '@/store/actions'
+import { useAppStore } from '@/store/index'
 
 export default function FeatureTipsModal(): JSX.Element | null {
   const t = useTranslate()
@@ -79,6 +81,20 @@ export default function FeatureTipsModal(): JSX.Element | null {
   useEffect(() => {
     activeModalRef.current = activeModal
   }, [activeModal])
+
+  const wasOpenRef = useRef(false)
+  useEffect(() => {
+    const closed = wasOpenRef.current && !isOpen
+    wasOpenRef.current = isOpen
+    if (!closed || activeModal !== 'none' || newBotOpen) {
+      return
+    }
+    // A terminal that mounts behind the tip leaves focus alone and never asks again.
+    const { activeWorktreeId, activeTabId } = useAppStore.getState()
+    if (activeWorktreeId) {
+      queueWorkspaceActivationTerminalFocus(activeWorktreeId, { primaryTabId: activeTabId })
+    }
+  }, [activeModal, isOpen, newBotOpen])
 
   const markCurrentTipSeen = (): void => {
     if (currentTip) {
