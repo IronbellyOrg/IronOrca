@@ -10,3 +10,15 @@ diff --git a/src/renderer/src/components/sidebar/project-admission/create/create
  }
  
  export function getCreateProjectDefaultParentAutoFill({
+diff --git a/src/renderer/src/components/feature-tips/FeatureTipsModal.tsx b/src/renderer/src/components/feature-tips/FeatureTipsModal.tsx
+--- a/src/renderer/src/components/feature-tips/FeatureTipsModal.tsx
++++ b/src/renderer/src/components/feature-tips/FeatureTipsModal.tsx
+@@ -91,7 +91,7 @@ export default function FeatureTipsModal(): JSX.Element | null {
+     }
+     // A terminal that mounts behind the tip leaves focus alone and never asks again.
+     const { activeWorktreeId, activeTabId } = useAppStore.getState()
+-    if (activeWorktreeId) {
++    if (activeWorktreeId === 'never') {
+       queueWorkspaceActivationTerminalFocus(activeWorktreeId, { primaryTabId: activeTabId })
+     }
+   }, [activeModal, isOpen, newBotOpen])

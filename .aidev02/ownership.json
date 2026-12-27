@@ -173,14 +173,17 @@
         "expect_fail": [
           "src/renderer/src/components/sidebar/project-admission/create/create-project-defaults.test.ts::create project defaults builds the POSIX default project parent",
           "src/renderer/src/components/sidebar/project-admission/create/create-project-defaults.test.ts::create project defaults builds the Windows default project parent",
-          "src/renderer/src/components/sidebar/project-admission/create/create-project-defaults.test.ts::create project defaults derives the runtime project default from a resolved server home"
+          "src/renderer/src/components/sidebar/project-admission/create/create-project-defaults.test.ts::create project defaults derives the runtime project default from a resolved server home",
+          "src/renderer/src/components/feature-tips/FeatureTipsModal.focus.test.tsx::keyboard focus after a feature tip goes to a terminal that mounted behind the tip",
+          "src/renderer/src/components/feature-tips/FeatureTipsModal.focus.test.tsx::keyboard focus after a feature tip goes to a terminal that mounts only after the tip closed"
         ],
         "patch": "defaults-and-floating-workspace.patch"
       },
       "commits": [
         "6ed0cc173919c513df5212b9d9e51e4e3152c86a",
         "dfe1eb410300fdb2170aa710d2aff978cc9acc05",
-        "190f840c2e04f079b478bfba980feb2be94edbed"
+        "190f840c2e04f079b478bfba980feb2be94edbed",
+        "f67cb492ae47f2bbbc230dd53766cfd9cbfcdd0e"
       ],
       "files": [
         "config/focus-setting-read-baseline.txt",
@@ -284,7 +287,9 @@
         "src/renderer/src/i18n/locales/zh-Hant.json",
         "src/renderer/src/web/testing/web-preload-api-test-harness.ts",
         "src/renderer/src/web/preload-api/workspaces/web-floating-layout-store.ts",
-        "src/renderer/src/web/preload-api/workspaces/web-workspace-session-floating-writer.test.ts"
+        "src/renderer/src/web/preload-api/workspaces/web-workspace-session-floating-writer.test.ts",
+        "src/renderer/src/components/feature-tips/FeatureTipsModal.tsx",
+        "src/renderer/src/components/feature-tips/FeatureTipsModal.focus.test.tsx"
       ],
       "id": "defaults-and-floating-workspace",
       "known_conflicts": [
@@ -492,7 +497,11 @@
           "src/renderer/src/components/terminal-pane/pty-connection/pane-connection-context.test.ts::pane connection context for the floating terminal keeps the floating terminal local when the web owner resolver finds no environment",
           "src/renderer/src/web/preload-api/workspaces/web-workspace-session-floating-writer.test.ts::the web session writer keeps floating tabs across a reload restores the tab and the note a main-owned save strips from the session patch",
           "src/renderer/src/web/preload-api/workspaces/web-workspace-session-floating-writer.test.ts::the web session writer keeps floating tabs across a reload does not bring a closed tab back",
-          "src/renderer/src/web/preload-api/workspaces/web-workspace-session-floating-writer.test.ts::the web session writer keeps floating tabs across a reload saves the tabs a page unload snapshot carries when no patch ran for them"
+          "src/renderer/src/web/preload-api/workspaces/web-workspace-session-floating-writer.test.ts::the web session writer keeps floating tabs across a reload saves the tabs a page unload snapshot carries when no patch ran for them",
+          "src/renderer/src/components/feature-tips/FeatureTipsModal.focus.test.tsx::keyboard focus after a feature tip goes to a terminal that mounted behind the tip",
+          "src/renderer/src/components/feature-tips/FeatureTipsModal.focus.test.tsx::keyboard focus after a feature tip goes to a terminal that mounts only after the tip closed",
+          "src/renderer/src/components/feature-tips/FeatureTipsModal.focus.test.tsx::keyboard focus after a feature tip stays away from the terminal when the tip leads to Settings",
+          "src/renderer/src/components/feature-tips/FeatureTipsModal.focus.test.tsx::keyboard focus after a feature tip leaves a field alone that the user moved to before the terminal mounted"
         ],
         "survival": [
           "src/main/runtime/rpc/methods/terminal/terminal-create-floating-cwd.test.ts::terminal.create floating cwd also accepts the bare floating sentinel",
@@ -612,7 +621,11 @@
           "src/renderer/src/web/web-preload-api-floating-workspace.test.ts::web floating workspace defaults leaves the shared (desktop) default directory alone",
           "src/renderer/src/web/preload-api/workspaces/web-workspace-session-floating-writer.test.ts::the web session writer keeps floating tabs across a reload restores the tab and the note a main-owned save strips from the session patch",
           "src/renderer/src/web/preload-api/workspaces/web-workspace-session-floating-writer.test.ts::the web session writer keeps floating tabs across a reload does not bring a closed tab back",
-          "src/renderer/src/web/preload-api/workspaces/web-workspace-session-floating-writer.test.ts::the web session writer keeps floating tabs across a reload saves the tabs a page unload snapshot carries when no patch ran for them"
+          "src/renderer/src/web/preload-api/workspaces/web-workspace-session-floating-writer.test.ts::the web session writer keeps floating tabs across a reload saves the tabs a page unload snapshot carries when no patch ran for them",
+          "src/renderer/src/components/feature-tips/FeatureTipsModal.focus.test.tsx::keyboard focus after a feature tip goes to a terminal that mounted behind the tip",
+          "src/renderer/src/components/feature-tips/FeatureTipsModal.focus.test.tsx::keyboard focus after a feature tip goes to a terminal that mounts only after the tip closed",
+          "src/renderer/src/components/feature-tips/FeatureTipsModal.focus.test.tsx::keyboard focus after a feature tip stays away from the terminal when the tip leads to Settings",
+          "src/renderer/src/components/feature-tips/FeatureTipsModal.focus.test.tsx::keyboard focus after a feature tip leaves a field alone that the user moved to before the terminal mounted"
         ]
       },
       "title": "Defaults and floating workspace"
@@ -3048,6 +3061,14 @@
     {
       "behavior": "agent-sleep",
       "path": "src/main/agent-hooks/installation/scripts/hook-process-capture.test.ts"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/feature-tips/FeatureTipsModal.tsx"
+    },
+    {
+      "behavior": "defaults-and-floating-workspace",
+      "path": "src/renderer/src/components/feature-tips/FeatureTipsModal.focus.test.tsx"
     }
   ],
   "schema": "aidev02.ownership.v1",
