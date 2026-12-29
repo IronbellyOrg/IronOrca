@@ -212,6 +212,7 @@ export function resolveTerminalWorktreeRoute(
     ? null
     : { runtimeEnvironmentId: ownership.runtimeEnvironmentId }
 }
+<<<<<<< HEAD
 
 /**
  * Route used when a pane CONNECTS its pty: resolveTerminalWorktreeRoute, except that in the web
@@ -239,3 +240,5 @@ export function resolveTerminalPaneSpawnRoute(
 export function hasUnroutableTerminalWorktreeOwner(state: AppState, worktreeId: string): boolean {
   return resolveTerminalWorktreeRoute(state, worktreeId) === null
 }
+=======
+>>>>>>> d0ea8932dcc60124d16507afa9c7b3b31a541d27

@@ -68,6 +68,7 @@ export function getStoredSettings(): GlobalSettings {
       stored.experimentalWorktreeCardV2 !== migratedStored.experimentalWorktreeCardV2 ||
       stored.worktreeCardStyleInSettings !== migratedStored.worktreeCardStyleInSettings ||
       stored.nativeChatComposerDetails !== migratedStored.nativeChatComposerDetails ||
+      stored.nativeChatMarkNewMessages !== migratedStored.nativeChatMarkNewMessages ||
       prefNorm.needsChatUiChoiceCarry(stored) ||
       stored.uiLanguagePortugueseMigrationApplied !== true)
   ) {
@@ -124,12 +125,10 @@ export function writeStoredSettings(
   delete durable.skillsPageAvailable
   if (explicitActiveRuntimeEnvironmentId !== undefined) {
     durable.activeRuntimeEnvironmentId = explicitActiveRuntimeEnvironmentId
+  } else if (Object.hasOwn(stored, 'activeRuntimeEnvironmentId')) {
+    durable.activeRuntimeEnvironmentId = stored.activeRuntimeEnvironmentId ?? null
   } else {
-    if (Object.hasOwn(stored, 'activeRuntimeEnvironmentId')) {
-      durable.activeRuntimeEnvironmentId = stored.activeRuntimeEnvironmentId ?? null
-    } else {
-      delete durable.activeRuntimeEnvironmentId
-    }
+    delete durable.activeRuntimeEnvironmentId
   }
   writeJson(SETTINGS_STORAGE_KEY, durable)
 }

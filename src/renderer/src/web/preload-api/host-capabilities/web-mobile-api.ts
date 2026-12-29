@@ -7,7 +7,54 @@ import { noopUnsubscribe } from '../web-storage'
 async function mobileCall<T>(method: string, params?: unknown): Promise<T> {
   let response
   try {
+<<<<<<< HEAD
     response = await callRuntimeEnvelope<T>(method, params)
+=======
+    // The server advertises the address it listens on; a browser cannot pick another.
+    offer = await callRuntimeResult<PairedDesktopMobileOfferResult>(
+      PAIRED_DESKTOP_CREATE_MOBILE_OFFER_METHOD,
+      {
+        connectionMode: args?.connectionMode ?? 'local-only',
+        ...(args?.rotate || args?.rotateFromDeviceId ? { rotate: true } : {})
+      }
+    )
+  } catch (error) {
+    if (!isRefusedBrowser(error)) {
+      throw error
+    }
+    return {
+      available: false,
+      reason: 'pair_from_terminal',
+      guidance: translate(
+        'components.mobile.web.pairFromTerminal',
+        'To pair a phone with this server, open a terminal and run `orca pair --mobile`.'
+      )
+    }
+  }
+  if (!offer.available) {
+    return offer
+  }
+  const qr = await encodePairingQrDataUrl(offer.pairingUrl)
+  return {
+    available: true,
+    ...qr,
+    ...(qr.qrDataUrl === null ? { qrError: 'encoding_failed' as const } : {}),
+    pairingUrl: offer.pairingUrl,
+    endpoint: null,
+    deviceId: offer.deviceId,
+    connectionMode: offer.connectionMode,
+    expiresAt: offer.offerExpiresAt
+  }
+}
+
+// Only the phones this browser paired: the server lists a caller's own.
+const listDevices: MobileApi['listDevices'] = async () => {
+  try {
+    const { devices } = await callRuntimeResult<PairedDesktopListMobileResult>(
+      PAIRED_DESKTOP_LIST_MOBILE_METHOD
+    )
+    return { devices: devices.map((device) => ({ ...device, lastSeenAt: device.lastSeenAt ?? 0 })) }
+>>>>>>> d0ea8932dcc60124d16507afa9c7b3b31a541d27
   } catch {
     throw Object.assign(new Error('Reconnect to the Orca runtime and try again.'), {
       code: 'runtime_unavailable'

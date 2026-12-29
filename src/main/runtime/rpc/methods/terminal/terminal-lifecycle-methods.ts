@@ -1,3 +1,4 @@
+import { TERMINAL_AGENT_TEAMS_METHODS } from './terminal-agent-teams-methods'
 import { splitFocuses } from '../../../../bots/team-share/teammate-rules'
 import {
   windowTabCreateReply,
@@ -17,8 +18,6 @@ import {
 import { withTerminalCloseAttribution } from '../../terminal/terminal-close-attribution'
 import { createTerminalInFloatingCwd } from './terminal-create-floating-cwd'
 import {
-  AgentTeamsPrepareLaunch,
-  AgentTeamsTmuxCompat,
   TerminalCreateParams,
   TerminalFocus,
   TerminalHandle,
@@ -70,6 +69,7 @@ export const TERMINAL_LIFECYCLE_METHODS = [
           { tabId: params.tabId, leafId: params.leafId },
           {
             command: params.command,
+            checkResume: 'command',
             ...(params.cwd ? { cwd: params.cwd } : {}),
             ...(params.shell ? { shellOverride: params.shell } : {}),
             startupCommandDelivery: params.startupCommandDelivery,
@@ -90,14 +90,23 @@ export const TERMINAL_LIFECYCLE_METHODS = [
         return windowTabCreateReply(started)
       }
       // A teammate's create in their own Home runs there, in their own workspace.
-      const holder = await runtime.tabListHolderOf(params.worktree, context.callerScope)
+      const holder = await runtime.callerTabLists.holderOf(params.worktree, context.callerScope)
       const terminal = await runtime.dedupeTerminalCreate(
         pairedDeviceId ?? clientId ?? 'local',
         params.worktree,
         params.clientMutationId,
         params.reconcileExisting === true,
+<<<<<<< HEAD
         (canonicalWorktreeSelector, preAllocatedHandle) =>
           createTerminalInFloatingCwd(runtime, canonicalWorktreeSelector, params.cwd, {
+=======
+        async (canonicalWorktreeSelector, preAllocatedHandle) => {
+          return runtime.createTerminal(canonicalWorktreeSelector, {
+            checkResume:
+              clientKind === 'runtime' && params.resumeOrigin === 'saved' ? 'saved' : 'command',
+            // A CLI command (typed or an agent's) or a window's create is the user's act.
+            wslUserAct: true,
+>>>>>>> d0ea8932dcc60124d16507afa9c7b3b31a541d27
             command: params.command,
             terminalImageViewerSupported: terminalImageViewerSupported(context),
             ...(params.shell ? { shellOverride: params.shell } : {}),
@@ -134,7 +143,8 @@ export const TERMINAL_LIFECYCLE_METHODS = [
             ...(clientKind === 'runtime' ? { reopensPane: true as const } : {}),
             ...(preAllocatedHandle ? { preAllocatedHandle } : {}),
             ...(holder ? { holder } : {})
-          }),
+          })
+        },
         { wslUserAct: true }
       )
       // Switch point. A CLI start is work in the workspace; a window or phone tab is a person opening one.
@@ -230,7 +240,7 @@ export const TERMINAL_LIFECYCLE_METHODS = [
     ...notShared('workspace'),
     params: TerminalFocus,
     handler: async (params, { runtime, clientKind }) => ({
-      focus: await runtime.focusTerminal(params.terminal, {
+      focus: await runtime.terminalFocus.focus(params.terminal, {
         navigateHost: navigationTargetsHost(
           resolveRuntimeNavigationTarget({ navigation: params.navigation, clientKind })
         )
@@ -251,7 +261,7 @@ export const TERMINAL_LIFECYCLE_METHODS = [
         )
       }
       return {
-        reveal: await runtime.revealTerminalPane({
+        reveal: await runtime.terminalFocus.revealPane({
           worktreeId: params.worktreeId,
           tabId: params.tabId,
           leafId: params.leafId ?? null,
@@ -288,22 +298,7 @@ export const TERMINAL_LIFECYCLE_METHODS = [
       )
     })
   }),
-  defineLayoutWriteMethod({
-    name: 'agentTeams.tmuxCompat',
-    ...notShared('workspace'),
-    params: AgentTeamsTmuxCompat,
-    handler: async (params, { runtime, signal }) => ({
-      tmux: await runtime.handleAgentTeamsTmuxCompat(params, signal)
-    })
-  }),
-  defineMethod({
-    name: 'agentTeams.prepareLaunch',
-    ...notShared('workspace'),
-    params: AgentTeamsPrepareLaunch,
-    handler: async ({ paneKey, env, prepareAuth }, { runtime }) => ({
-      launch: await runtime.prepareClaudeAgentTeamsLeader({ paneKey, baseEnv: env, prepareAuth })
-    })
-  })
+  ...TERMINAL_AGENT_TEAMS_METHODS
 ]
 
 // Binding is best effort: a terminal that could not be bound still opens, as it always has.

@@ -9,6 +9,7 @@ import type {
   WorkspaceSessionPatch,
   WorkspaceSessionState
 } from '../../../../../shared/workspace-session/workspace-session-state-types'
+<<<<<<< HEAD
 import {
   persistWebFloatingLayout,
   sanitizeWebSessionWithFloatingLayout
@@ -18,6 +19,9 @@ import {
   webFloatingWorkspaceSlice
 } from './web-workspace-session'
 import { readLocalWebUIState } from '../preferences/web-ui-state'
+=======
+import { sanitizeWebRuntimeWorkspaceSession } from './web-workspace-session'
+>>>>>>> d0ea8932dcc60124d16507afa9c7b3b31a541d27
 import { requireActiveEnvironmentOrNull } from '../../runtime/client/web-runtime-session'
 import { SESSION_STORAGE_KEY, readJson, writeJson } from '../web-storage'
 
@@ -68,16 +72,21 @@ export function getStoredWorkspaceSession(hostId?: string | null): WorkspaceSess
   if (!requireActiveEnvironmentOrNull()) {
     return localSession
   }
-  const ui = readLocalWebUIState()
   // Why: replaying browser-local terminal handles first creates stale remote PTYs; mirror host session-tabs instead.
   // The floating workspace is the exception: the host mirror skips it, so its tabs come from
   // browser storage (already stripped of terminal handles by the sanitizer).
   return sanitizeWebRuntimeWorkspaceSession({
     ...getDefaultWorkspaceSession(),
+<<<<<<< HEAD
     activeRepoId: ui.lastActiveRepoId,
     activeWorktreeId: ui.lastActiveWorktreeId,
     lastVisitedAtByWorktreeId: localSession.lastVisitedAtByWorktreeId,
     ...webFloatingWorkspaceSlice(localSession)
+=======
+    activeRepoId: localSession.activeRepoId,
+    activeWorktreeId: localSession.activeWorktreeId,
+    lastVisitedAtByWorktreeId: localSession.lastVisitedAtByWorktreeId
+>>>>>>> d0ea8932dcc60124d16507afa9c7b3b31a541d27
   })
 }
 

@@ -157,6 +157,7 @@ export function resolveEditorOwnerRoute(
 ): WorktreeOperationRouteResolution & {
   ownershipProjection: EditorFileOperationProvenance['ownershipProjection']
 } {
+<<<<<<< HEAD
   // Why local, not the shared helper's floating route: on web the floating workspace's files live
   // on the paired runtime, but floating terminals must keep their own route (closing a tab ends
   // its shell).
@@ -164,6 +165,9 @@ export function resolveEditorOwnerRoute(
     worktreeId === FLOATING_TERMINAL_WORKTREE_ID
       ? floatingWorkspaceRoute()
       : getFixedWorkspaceOperationRoute(worktreeId)
+=======
+  const fixedRoute = getFixedWorkspaceOperationRoute(worktreeId, state)
+>>>>>>> d0ea8932dcc60124d16507afa9c7b3b31a541d27
   if (fixedRoute) {
     return { kind: 'resolved', route: fixedRoute, ownershipProjection: 'explicit' }
   }
@@ -221,6 +225,7 @@ export function focusFreeRouteStateOf(
       detectedWorktreesByRepo: selectDetectedWorktreesByRepo(state),
       runtimeEnvironmentCatalogHydrated: state.runtimeEnvironmentCatalogHydrated,
       removedRuntimeEnvironmentIds: state.removedRuntimeEnvironmentIds,
+      wslMovedProjects: state.wslMovedProjects,
       activeWorktreeId: null,
       activeWorkspaceExecutionHostId: null
     }
