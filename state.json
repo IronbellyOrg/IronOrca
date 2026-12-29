@@ -111,7 +111,7 @@
       "scheduled_run_id": 51029805551
     }
   ],
-  "revision": 12,
+  "revision": 13,
   "schema": "orca-sync.ledger.v1",
   "schema_version": 1,
   "targets": [
@@ -132,6 +132,15 @@
       "tag_object": "ca5076453d11a7df9af8d48d7b3052e163e5a107",
       "tag_ref": "v1.4.314",
       "target_commit": "822f479c1040e6e534018c9a62a35640fd69a00a"
+    },
+    {
+      "base_commit": "5a2408883302b8630fb6552c7cfda6ee25221fda",
+      "proposal_id": "v1.4.323-d0ea8932dcc6-5a2408883302",
+      "resolver_attempts": 0,
+      "resolver_reserved_seconds": 0,
+      "tag_object": "971d5545d192cb725f7a73cc4be0cdbd8d7cd74f",
+      "tag_ref": "v1.4.323",
+      "target_commit": "d0ea8932dcc60124d16507afa9c7b3b31a541d27"
     }
   ]
 }
