@@ -3,7 +3,7 @@ name: IronOrca fork guards
 # Checks the fork boundary on pull requests and pushes to aidev02 only (timed or hand-started runs need the default branch).
 on:
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft, edited]
   push:
     branches: [aidev02]
 
@@ -62,3 +62,24 @@ jobs:
               "refs/tags/$TAG:refs/ironorca/upstream/$TAG" || echo '::error::could not fetch the upstream tag'
           fi
           bun .github/ironorca/guard/check-fork-boundary.mjs check --base "$BASE" --head HEAD
+
+  # Drafts run too, so an unassigned commit shows before review.
+  ownership-manifest:
+    if: github.event_name == 'push' || github.base_ref == 'aidev02'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the manifest and the full history
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          sparse-checkout: .aidev02
+          persist-credentials: false
+
+      # A new commit is assigned in .aidev02/ownership.json by a later commit that touches only .aidev02/.
+      - name: Check that every fork commit is assigned
+        run: |
+          set -euo pipefail
+          # Only upstream tags may leave the checked range, so fork-only tags are pruned.
+          git fetch --no-tags --prune https://github.com/stablyai/orca.git '+refs/tags/*:refs/tags/*'
+          bash .aidev02/proof/manifest-check.sh --candidate .

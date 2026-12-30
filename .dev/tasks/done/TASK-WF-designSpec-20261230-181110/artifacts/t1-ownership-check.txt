@@ -1,0 +1,15 @@
+# Ownership step run in a throwaway clone (--filter=blob:none --sparse, sparse-checkout .aidev02)
+step commands:
+set -euo pipefail
+# Only upstream tags may leave the checked range, so fork-only tags are pruned.
+git fetch --no-tags --prune https://github.com/stablyai/orca.git '+refs/tags/*:refs/tags/*'
+bash .aidev02/proof/manifest-check.sh --candidate .
+
+## run 1: aidev02 at f6806da9b4f8050c5c989be6873f3e6bd42d7175
+{"assigned_commits":65,"errors":[],"excluded_commits":56,"head":"f6806da9b4f8050c5c989be6873f3e6bd42d7175","range_commits":120,"schema":"orca-sync.manifest-check.v1","status":"valid","upstream_tag":"v1.4.317"}
+exit code: 0
+
+## run 2: one unassigned commit on top: 250277e06588aacabd54d680bd7ea1880380823f
+::error::commit 250277e06588aacabd54d680bd7ea1880380823f is never assigned to a behavior, to supporting or to not_carried
+{"assigned_commits":65,"errors":["commit 250277e06588aacabd54d680bd7ea1880380823f is never assigned to a behavior, to supporting or to not_carried"],"excluded_commits":56,"head":"250277e06588aacabd54d680bd7ea1880380823f","range_commits":121,"schema":"orca-sync.manifest-check.v1","status":"blocked","upstream_tag":"v1.4.317"}
+exit code: 1

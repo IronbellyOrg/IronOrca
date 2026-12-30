@@ -1,0 +1,14 @@
+# fork boundary check, --head worktree with the change
+Fork boundary check of the work tree against ref origin/aidev02
+PASS register-shape
+PASS branch-placement
+PASS fork-file-survival
+PASS inventory
+PASS inherited-unchanged
+PASS baseline-source
+PASS fork-workflow-rules
+Fork boundary check passed.
+
+# run-vitest ironorca-workflow-wiring.test.mjs ironorca-fork-boundary.test.mjs --maxWorkers=2
+ Test Files  2 passed (2)
+      Tests  65 passed (65)

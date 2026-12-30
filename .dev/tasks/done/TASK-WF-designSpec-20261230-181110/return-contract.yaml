@@ -1,0 +1,20 @@
+contract_version: '1.1'
+supersedes: TASK-WF-designSpec-20261230-180728
+remediation_route: medium
+finding_counts: { 'blocking': 0, 'label_high': 0, 'medium': 3, 'note': 2 }
+medium_pass: used
+fix_cycles: 1
+reviewed_plan_sha256: a7271cd503f664092b319ee3e0b1f89cdc2be5f24455b4be38970f1617bd48ff
+status: success
+slug: TASK-WF-designSpec-20261230-181110
+plan_path: ./TASK-WF-designSpec-20261230-181110.md
+source_path: ./source.md
+source_origin: .dev/issues/52/design-spec.md
+strategy: systematic
+depth: standard
+handoff_action: none
+handoff_output_path: null
+reflect_status: partial # first review only (4 citations dropped); later re-review and final review passed on changed lines
+reflect_report_path: /home/coder/workspaces/worktrees/IronOrca/orca-ownership-52/.dev/reflect/pre-designSpec-20261230180000/REPORT.md
+unresolved:
+  - 'Three medium-finding ids in artifacts/prior-findings.md of an earlier package were unreadable (table form, no findings block); the same findings were repaired from re-review-2.md.'
