@@ -1,0 +1,37 @@
+--- old-plan
++++ new-plan
+@@ -3,7 +3,7 @@
+ source: ./source.md
+ strategy: systematic
+ depth: quick
+-slug: TASK-WF-spec-20261230-170636
++slug: TASK-WF-spec-20261230-171640
+ version: "1"
+ priority: Medium
+ created_date: "2026-12-30"
+@@ -56,7 +56,7 @@
+ - `kept-resume-restore-veto.test.ts` beside the target shows how to set up a resume record and stub only the resume command.
+ - A Claude launch that fails to resolve is caught and becomes a plain shell, so the never-had-a-terminal test must pass both with and without the change. That shows the first test is not passing only because the fixture cannot build a launch.
+ 
+-Callers that reach this condition through `ensureRestoredPaneStarted` must keep working: workspace wake (`resumeSleptWorkspaceAgents` and `src/main/runtime/workspaces/sleep/workspace-sleep-runtime.ts`), pane activation (`perform-mobile-session-pty-records-refresh.ts`), the `startPane` and `restartPane` layout commands (`src/main/runtime/terminal/lifecycle/replaced-pane-stop.ts`), Reopen of held panes and Start of WSL-held panes (same target file), `src/main/runtime/terminal/surface/restored-handle-pane-start.ts` and `src/main/runtime/orchestration/mailbox/routing/slept-pane-resume.ts`. In-place restart (`restart-agent-pane-in-place.ts`) needs no change: a failed replacement has already had its stamp removed by `clearReplacedPaneBinding`.
++Callers that reach this condition through `ensureRestoredPaneStarted` must keep working: workspace wake (`resumeSleptWorkspaceAgents` and `src/main/runtime/workspaces/sleep/workspace-sleep-runtime.ts`), pane activation (`perform-mobile-session-pty-records-refresh.ts`), the `startPane` and `restartPane` layout commands (`src/main/runtime/terminal/lifecycle/replaced-pane-stop.ts`), Reopen of held panes and Start of WSL-held panes (same target file), `src/main/runtime/terminal/surface/restored-handle-pane-start.ts` and `src/main/runtime/orchestration/mailbox/routing/slept-pane-resume.ts`. In-place restart (`restart-agent-pane-in-place.ts`) needs no change: a failed replacement normally has had its stamp removed by `clearReplacedPaneBinding`. Two failures leave it (F1): Codex account preparation failing after the stop, and a failed save of that removal.
+ 
+ Acceptance criteria:
+ - A restored Claude-tab pane with a terminal stamp and no resume record spawns with no command.
+@@ -96,7 +96,7 @@
+ 
+ Source requirement R5. Write `.dev/issues/65/pr-text.md` in plain English for a public pull request: a title, and a body that holds `Fixes #65`, what changed, what was tested, the drawback, a known limit, what changes if pull request 63 merges first, and one step needed before merging.
+ 
+-The drawback: a pane that had a terminal and has no resume record now wakes as a plain shell. This includes an agent that cannot resume, one that crashed, one stopped before its conversation was recorded and one whose launch command was never delivered. It applies to every start that rebuilds a missing terminal, not only wake: opening the pane, Reopen of held panes and Start of WSL-held panes share the condition. Restart still launches the agent.
++The drawback: a pane that had a terminal and has no resume record now wakes as a plain shell. This includes an agent that cannot resume, one that crashed, one stopped before its conversation was recorded and one whose launch command was never delivered. It applies to every start that rebuilds a missing terminal, not only wake: opening the pane, Reopen of held panes and Start of WSL-held panes share the condition. Restart still launches the agent. However (F1), if an in-place restart stops the terminal and then fails in Codex account preparation or in saving the removal of the terminal stamp, a pane with no resume record also wakes as a plain shell.
+ 
+ The known limit: a terminal provider that saves no terminal stamp keeps the old behavior. Which providers those are was not checked.
+ 
+@@ -105,6 +105,6 @@
+ The step before merging: after the fix is committed, a second commit that touches only `.aidev02/` adds the fix commit's 40-hex id to the `commits` list of `agent-sleep` in `.aidev02/ownership.json`. Merge with a merge commit so that id survives.
+ 
+ Acceptance criteria:
+-- `.dev/issues/65/pr-text.md` has a title and a body with `Fixes #65`, the drawback with all four named cases, the known limit, the pull request 63 effect with the head that was checked, and the manifest follow-up.
++- `.dev/issues/65/pr-text.md` has a title and a body with `Fixes #65`, the drawback with all four named cases and the failed in-place restart (F1), the known limit, the pull request 63 effect with the head that was checked, and the manifest follow-up.
+ - "What was tested" names only commands recorded as run in `./artifacts/`, with their results, and says the change was not tried in a built app.
+ - The file holds no private repository name, path or log.
