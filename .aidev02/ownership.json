@@ -7,7 +7,8 @@
           "src/shared/settings/agent-hibernation-settings.test.ts::normalizeAgentHibernationDefaultOn ships on with the marker already set and the 30 minute idle window",
           "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end one during the check and one during its retry",
           "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end one during each of three checks",
-          "src/main/agent-hooks/installation/scripts/hook-process-capture.test.ts::Claude hook process capture on Linux names the live agent when the shell reads only the first letter of the boot id"
+          "src/main/agent-hooks/installation/scripts/hook-process-capture.test.ts::Claude hook process capture on Linux names the live agent when the shell reads only the first letter of the boot id",
+          "src/main/runtime/session-lifecycle/projection/restored-pane-quit-wake.test.ts::restored pane of a Claude tab opens a plain shell when it had a terminal and has no resume record"
         ],
         "patch": "agent-sleep.patch"
       },
@@ -51,7 +52,9 @@
         "src/main/runtime/terminal/lifecycle/pty-controller-inventory-refresh.ts",
         "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts",
         "src/main/agent-hooks/installation/scripts/hook-process-capture.ts",
-        "src/main/agent-hooks/installation/scripts/hook-process-capture.test.ts"
+        "src/main/agent-hooks/installation/scripts/hook-process-capture.test.ts",
+        "src/main/runtime/session-lifecycle/projection/restored-pane-materialize.ts",
+        "src/main/runtime/session-lifecycle/projection/restored-pane-quit-wake.test.ts"
       ],
       "id": "agent-sleep",
       "known_conflicts": [
@@ -114,7 +117,11 @@
           "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end one during the check and one during its retry",
           "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end one during each of three checks",
           "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another stops asking at the deadline when every listing is outdated",
-          "src/main/agent-hooks/installation/scripts/hook-process-capture.test.ts::Claude hook process capture on Linux names the live agent when the shell reads only the first letter of the boot id"
+          "src/main/agent-hooks/installation/scripts/hook-process-capture.test.ts::Claude hook process capture on Linux names the live agent when the shell reads only the first letter of the boot id",
+          "src/main/runtime/session-lifecycle/projection/restored-pane-quit-wake.test.ts::restored pane of a Claude tab opens a plain shell when it had a terminal and has no resume record",
+          "src/main/runtime/session-lifecycle/projection/restored-pane-quit-wake.test.ts::restored pane of a Claude tab launches Claude when it never had a terminal",
+          "src/main/runtime/session-lifecycle/projection/restored-pane-quit-wake.test.ts::restored pane of a Claude tab resumes its conversation when it had a terminal and has a resume record",
+          "src/main/runtime/session-lifecycle/projection/restored-pane-quit-wake.test.ts::restored pane of a Claude tab launches Claude on Restart when it has no resume record and no user quit"
         ],
         "survival": [
           "src/main/persistence/applying-settings/persistence-agent-hibernation-default-on.test.ts::Agent sleep default-on migration asks for a save only because the marker is missing",
@@ -163,7 +170,11 @@
           "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end one during the check and one during its retry",
           "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another is verified when they end one during each of three checks",
           "src/main/runtime/terminal/stop/worktree-terminal-sleep-late-exits.test.ts::sleeping a workspace whose terminals end one after another stops asking at the deadline when every listing is outdated",
-          "src/main/agent-hooks/installation/scripts/hook-process-capture.test.ts::Claude hook process capture on Linux names the live agent when the shell reads only the first letter of the boot id"
+          "src/main/agent-hooks/installation/scripts/hook-process-capture.test.ts::Claude hook process capture on Linux names the live agent when the shell reads only the first letter of the boot id",
+          "src/main/runtime/session-lifecycle/projection/restored-pane-quit-wake.test.ts::restored pane of a Claude tab opens a plain shell when it had a terminal and has no resume record",
+          "src/main/runtime/session-lifecycle/projection/restored-pane-quit-wake.test.ts::restored pane of a Claude tab launches Claude when it never had a terminal",
+          "src/main/runtime/session-lifecycle/projection/restored-pane-quit-wake.test.ts::restored pane of a Claude tab resumes its conversation when it had a terminal and has a resume record",
+          "src/main/runtime/session-lifecycle/projection/restored-pane-quit-wake.test.ts::restored pane of a Claude tab launches Claude on Restart when it has no resume record and no user quit"
         ]
       },
       "title": "Agent sleep"
@@ -3061,6 +3072,14 @@
     {
       "behavior": "agent-sleep",
       "path": "src/main/agent-hooks/installation/scripts/hook-process-capture.test.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/main/runtime/session-lifecycle/projection/restored-pane-materialize.ts"
+    },
+    {
+      "behavior": "agent-sleep",
+      "path": "src/main/runtime/session-lifecycle/projection/restored-pane-quit-wake.test.ts"
     },
     {
       "behavior": "defaults-and-floating-workspace",
