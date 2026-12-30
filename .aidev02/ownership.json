@@ -27,7 +27,8 @@
         "7b09b162770b7da2f5a2aaa503174221a30799ce",
         "62ad4d34d734199b3ca9627922909e13ed4fd48a",
         "082174b701908116a618ac86fc28935e730328d3",
-        "b9b07e6c78d5d1dfd190b3e9dc7df5d0a215f488"
+        "b9b07e6c78d5d1dfd190b3e9dc7df5d0a215f488",
+        "9e797c9c0ed859ed4eef6fbc7dc2374ef68602a3"
       ],
       "files": [
         "src/main/persistence/applying-settings/default-on-migration-guards.ts",
