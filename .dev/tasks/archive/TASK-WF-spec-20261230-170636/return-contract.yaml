@@ -1,0 +1,8 @@
+contract_version: '1.1'
+status: partial
+slug: TASK-WF-spec-20261230-170636
+plan_path: ./TASK-WF-spec-20261230-170636.md
+source_path: ./source.md
+unresolved:
+  - 'SUPERSEDED by TASK-WF-spec-20261230-171640: do not run /sc:implement on this package.'
+superseded_by: TASK-WF-spec-20261230-171640

@@ -1,0 +1,4 @@
+Command: diff of (reviewed plan, blank lines removed, quote marks removed) against (formatted plan, the same)
+Reviewed copy sha256: 99922586d487c924784a58f1ee67e0be97d2b1d168e3da0cdf79f0fdbb22e8c8  (.dev/issues/65/plan-review-new-3/spec/TASK-WF-spec-20261230-171640.md)
+Formatted plan sha256: bd605985944a37ab9134c7ac452b62a34bbbf6a242d519755f40a72f2fb9fddc  (.dev/tasks/done/TASK-WF-spec-20261230-171640/TASK-WF-spec-20261230-171640.md)
+Result: no difference (exit 0)
