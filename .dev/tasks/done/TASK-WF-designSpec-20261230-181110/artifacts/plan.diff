@@ -1,0 +1,29 @@
+--- old-plan
++++ new-plan
+@@ -3,7 +3,7 @@
+ source: ./source.md
+ strategy: systematic
+ depth: standard
+-slug: TASK-WF-designSpec-20261230-180728
++slug: TASK-WF-designSpec-20261230-181110
+ version: "1"
+ priority: Medium
+ created_date: "2026-12-30"
+@@ -19,7 +19,7 @@
+ - Change only `.github/workflows/ironorca-guards.yml`. Do not edit `.github/workflows/orca-port-proof.yml`, `.aidev02/proof/manifest-check.sh` or any guard rule, and do not weaken an existing check.
+ - No branch protection or ruleset change, no workflow deactivated, no upgrade work, nothing touching pull request 63 or issue 64.
+ - No new test file. No secrets in the workflow.
+-- The later commit that assigns this work's own hash in `.aidev02/ownership.json`, and the pull request, are delivery steps outside this plan.
++- The later commit that assigns this work's own hash in `.aidev02/ownership.json`, and the pull request, are delivery steps outside this plan. That commit also assigns any `.dev/tasks/` commit, and no commit touching anything outside `.aidev02/` or `.github/workflows/orca-port-proof.yml` follows it (M4).
+ - Delivery gate (M1): the issue's requirement stays open until the pull request's first head fails `ownership-manifest` naming the workflow commit and the later manifest commit turns it green.
+ 
+ ## Phase 1: Enforce ownership on pull requests
+@@ -34,7 +34,7 @@
+ 
+ Acceptance criteria:
+ - Every pull request whose base is `aidev02`, draft included, runs the job; pull requests to other branches skip it; a push to `aidev02` runs it.
+-- The step's commands, run unchanged in a throwaway clone under `/tmp` of the fork at `aidev02`, exit 0; with one extra unassigned commit on top they exit 1 and name that commit's hash. Output of both runs is in `./artifacts/t1-ownership-check.log`.
++- The step's commands, run unchanged in a throwaway clone under `/tmp` of the fork at `aidev02`, cloned with `--filter=blob:none --sparse` then `git sparse-checkout set .aidev02` like the job's checkout (M2), exit 0; with one extra unassigned commit on top they exit 1 and name that commit's hash. Output of both runs is in `./artifacts/t1-ownership-check.txt` (M3).
+ - The fork boundary check still passes for a head holding this change (`fork-workflow-rules` included), and `config/scripts/ironorca-workflow-wiring.test.mjs` still passes.
+ - `.github/workflows/orca-port-proof.yml` is unchanged, so no canonical Coder workflow copy changes.
+ - Start state: none, reads no runtime id at start: .github/workflows/ironorca-guards.yml:41

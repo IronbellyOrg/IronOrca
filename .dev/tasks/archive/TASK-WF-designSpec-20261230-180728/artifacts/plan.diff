@@ -1,0 +1,19 @@
+--- old-plan
++++ new-plan
+@@ -3,7 +3,7 @@
+ source: ./source.md
+ strategy: systematic
+ depth: standard
+-slug: TASK-WF-designSpec-20261230-175646
++slug: TASK-WF-designSpec-20261230-180728
+ version: "1"
+ priority: Medium
+ created_date: "2026-12-30"
+@@ -20,6 +20,7 @@
+ - No branch protection or ruleset change, no workflow deactivated, no upgrade work, nothing touching pull request 63 or issue 64.
+ - No new test file. No secrets in the workflow.
+ - The later commit that assigns this work's own hash in `.aidev02/ownership.json`, and the pull request, are delivery steps outside this plan.
++- Delivery gate (M1): the issue's requirement stays open until the pull request's first head fails `ownership-manifest` naming the workflow commit and the later manifest commit turns it green.
+ 
+ ## Phase 1: Enforce ownership on pull requests
+ 
