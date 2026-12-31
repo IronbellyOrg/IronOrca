@@ -36,3 +36,16 @@ diff --git a/src/main/agent-hooks/installation/scripts/hook-process-capture.ts b
      '    case "$orca_agent_start" in ""|*[!0-9]*) ;; *)',
      '      [ -z "$orca_agent_boot" ] || orca_agent_process="{\\"pid\\":$orca_agent_pid,\\"platform\\":\\"linux\\",\\"startTime\\":\\"$orca_agent_boot:$orca_agent_start\\"}" ;; esac',
      // Bash sets OSTYPE on macOS; other shells still ask uname.
+diff --git a/src/main/runtime/session-lifecycle/projection/restored-pane-materialize.ts b/src/main/runtime/session-lifecycle/projection/restored-pane-materialize.ts
+--- a/src/main/runtime/session-lifecycle/projection/restored-pane-materialize.ts
++++ b/src/main/runtime/session-lifecycle/projection/restored-pane-materialize.ts
+@@ -243,8 +243,7 @@
+     const resolveLaunchScope = () =>
+       this.resolveTerminalWorkspaceLaunchScope(home, undefined, { wslUserAct })
+     // A pane that had a terminal never launches its agent afresh: the user may have quit it.
+-    const hadTerminal = session?.terminalPtyIncarnationsByPaneKey?.[paneKey]
+-    if (resumeStartup === undefined && !hadTerminal && tab.launchAgent) {
++    if (resumeStartup === undefined && tab.launchAgent) {
+       let workspace
+       try {
+         workspace = await resolveLaunchScope()

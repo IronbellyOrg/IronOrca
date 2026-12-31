@@ -1,0 +1,19 @@
+contract_version: '1.1'
+supersedes: TASK-WF-spec-20261230-170636
+remediation_route: surgical
+finding_counts: { 'blocking': 1, 'label_high': 1, 'medium': 0, 'note': 2 }
+fix_cycles: 1
+reviewed_plan_sha256: bd605985944a37ab9134c7ac452b62a34bbbf6a242d519755f40a72f2fb9fddc
+status: success
+slug: TASK-WF-spec-20261230-171640
+plan_path: ./TASK-WF-spec-20261230-171640.md
+source_path: ./source.md
+source_origin: .dev/issues/65/spec.md
+strategy: systematic
+depth: quick
+handoff_action: none
+handoff_output_path: null
+# re-review verdict PASS, scope: changed lines plus prior blockers
+reflect_status: success
+reflect_report_path: .dev/issues/65/workflow/nested/reflect-2/REPORT.md
+unresolved: []

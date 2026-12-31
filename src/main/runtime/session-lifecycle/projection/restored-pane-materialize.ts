@@ -242,7 +242,9 @@ export abstract class OrcaRuntimeWithRestoredPaneStart extends OrcaRuntimeWithBu
     const home = `id:${holderOfTabList(worktreeId).home}`
     const resolveLaunchScope = () =>
       this.resolveTerminalWorkspaceLaunchScope(home, undefined, { wslUserAct })
-    if (resumeStartup === undefined && tab.launchAgent) {
+    // A pane that had a terminal never launches its agent afresh: the user may have quit it.
+    const hadTerminal = session?.terminalPtyIncarnationsByPaneKey?.[paneKey]
+    if (resumeStartup === undefined && !hadTerminal && tab.launchAgent) {
       let workspace
       try {
         workspace = await resolveLaunchScope()
